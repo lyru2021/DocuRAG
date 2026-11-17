@@ -15,7 +15,7 @@ class DuplicateToolError(ValueError):
     """工具名称重复注册。"""
 
 
-@dataclass(frozen=True)
+@dataclass(frozen=True) #防止工具定义在注册后被改写
 class RegisteredTool:
     """描述工具名称、参数模型及受控执行函数。"""
 

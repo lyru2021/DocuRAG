@@ -56,13 +56,18 @@ def test_graph_runs_expected_nodes():
 
 
 def test_graph_reports_insufficient_evidence():
-    """没有实际证据时不得生成虚构结论。"""
+    """有合法检索计划但未检索到证据时，不得生成虚构结论。
+
+    原用例用 "Compare two papers"（不含文档 ID），实际命中规划失败分支，
+    测的不是“证据不足”。规划失败现在有独立状态，故改用带真实文档 ID 的问题，
+    让本用例回到它本来的语义。
+    """
 
     graph = build_research_graph()
 
     result = graph.invoke(
         initial_research_state(
-            "Compare two papers"
+            "Compare document 31 and document 32 for deepfake detection"
         )
     )
 
@@ -130,7 +135,11 @@ def test_graph_runs_are_independent():
     assert second["tool_calls"] == 0
     
 def test_graph_skips_retrieval_when_planning_fails():
-    """检索规划失败时，不应进入检索节点。"""
+    """检索规划失败时，不应进入检索节点。
+
+    规划失败曾把状态覆盖成 insufficient_evidence，让调用方无法区分
+    “问题需要改写”与“检索过了但没有证据”。现在状态保留为 planning_failed。
+    """
 
     graph = build_research_graph()
 
@@ -140,7 +149,7 @@ def test_graph_skips_retrieval_when_planning_fails():
         )
     )
 
-    assert result["status"] == "insufficient_evidence"
+    assert result["status"] == "planning_failed"
 
     assert [
         item["step"]

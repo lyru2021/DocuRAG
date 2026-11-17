@@ -485,7 +485,12 @@ def test_agent_http_deduplicates_evidence(client, db_session):
 
 
 def test_agent_http_does_not_trust_fabricated_citations(client):
-    """模型仅在回答文本中声明的引用不算数据库证据。"""
+    """模型仅在回答文本中声明的引用不算数据库证据，且回答必须被降级。
+
+    旧断言期望 `status == "completed"`：当时后端只校验证据列表，
+    回答正文里的伪造引用会以"成功"原样返回。A2 起这类回答
+    必须以 `partial_evidence` 返回并附带核验明细。
+    """
 
     from app.main import app
     from app.api.agent import get_llm_adapter
@@ -518,8 +523,194 @@ def test_agent_http_does_not_trust_fabricated_citations(client):
 
     data = response.json()
 
-    assert data["status"] == "completed"
+    assert data["status"] == "partial_evidence"
     assert data["evidence"] == []
+
+    audit = data["citation_audit"]
+
+    assert audit["has_any_citation"] is True
+    assert audit["total_claims"] == 1
+    assert audit["supported"] == 0
+    assert len(audit["unsupported"]) == 1
+
+    claim = audit["unsupported"][0]
+
+    assert claim["document_id"] == 999999
+    assert claim["chunk_id"] == 888888
+    assert claim["page_start"] == 42
+
+    # 原文必须保留，只在末尾追加固定警告。
+    assert data["answer"].startswith("According to document 999999")
+    assert "请勿直接采信" in data["answer"]
+
+
+def test_agent_http_flags_unsupported_page(client, db_session):
+    """证据页码为 4-5 时，回答声明第 9 页必须计入 page_mismatched。"""
+
+    from app.main import app
+    from app.api.agent import get_llm_adapter
+    from app.agent.llm_adapter import LLMResponse
+    from app.agent.mock_llm import MockLLMAdapter
+    from app.agent.tool_schemas import ToolCall
+
+    document, chunk = create_agent_evidence(db_session)
+
+    mock = MockLLMAdapter([
+        LLMResponse(
+            response_type="tool_calls",
+            tool_calls=[
+                ToolCall(
+                    call_id="page_audit_1",
+                    name="get_evidence",
+                    arguments={
+                        "document_id": document.id,
+                        "chunk_id": chunk.id,
+                    },
+                )
+            ],
+            provider="mock",
+            model="mock-function-calling",
+        ),
+        LLMResponse(
+            response_type="final_answer",
+            content=(
+                f"According to document {document.id}, "
+                "page 9 contains the details."
+            ),
+            provider="mock",
+            model="mock-function-calling",
+        ),
+    ])
+
+    app.dependency_overrides[get_llm_adapter] = lambda: mock
+
+    try:
+        response = client.post(
+            "/agent/query",
+            json={"question": "Which page has the details?"},
+        )
+    finally:
+        app.dependency_overrides.pop(get_llm_adapter, None)
+
+    assert response.status_code == 200
+
+    data = response.json()
+
+    assert data["status"] == "partial_evidence"
+    assert len(data["evidence"]) == 1
+
+    audit = data["citation_audit"]
+
+    assert audit["supported"] == 0
+    assert len(audit["page_mismatched"]) == 1
+    assert audit["page_mismatched"][0]["page_start"] == 9
+    assert audit["unsupported"] == []
+
+
+def test_agent_http_clean_answer_stays_completed(client):
+    """不含引用的回答保持 completed，且明确告知核验未发现引用。"""
+
+    from app.main import app
+    from app.api.agent import get_llm_adapter
+    from app.agent.llm_adapter import LLMResponse
+    from app.agent.mock_llm import MockLLMAdapter
+
+    mock = MockLLMAdapter([
+        LLMResponse(
+            response_type="final_answer",
+            content="No verified evidence was found for this question.",
+            provider="mock",
+            model="mock-function-calling",
+        )
+    ])
+
+    app.dependency_overrides[get_llm_adapter] = lambda: mock
+
+    try:
+        response = client.post(
+            "/agent/query",
+            json={"question": "Find supporting evidence"},
+        )
+    finally:
+        app.dependency_overrides.pop(get_llm_adapter, None)
+
+    assert response.status_code == 200
+
+    data = response.json()
+
+    assert data["status"] == "completed"
+    assert data["answer"] == (
+        "No verified evidence was found for this question."
+    )
+
+    audit = data["citation_audit"]
+
+    assert audit is not None
+    assert audit["has_any_citation"] is False
+    assert audit["total_claims"] == 0
+
+
+def test_agent_http_logs_citation_audit_without_answer_text(
+    client,
+    caplog,
+):
+    """核验结果写结构化日志，但不得泄露回答正文。"""
+
+    import json
+    import logging
+
+    from app.main import app
+    from app.api.agent import get_llm_adapter
+    from app.agent.llm_adapter import LLMResponse
+    from app.agent.mock_llm import MockLLMAdapter
+
+    content = "According to document 999999, page 42, this is proven."
+
+    mock = MockLLMAdapter([
+        LLMResponse(
+            response_type="final_answer",
+            content=content,
+            provider="mock",
+            model="mock-function-calling",
+        )
+    ])
+
+    app.dependency_overrides[get_llm_adapter] = lambda: mock
+
+    try:
+        with caplog.at_level(logging.INFO):
+            response = client.post(
+                "/agent/query",
+                headers={"X-Request-ID": "citation-audit-001"},
+                json={"question": "Find supporting evidence"},
+            )
+    finally:
+        app.dependency_overrides.pop(get_llm_adapter, None)
+
+    assert response.status_code == 200
+
+    audit_logs = [
+        json.loads(record.message)
+        for record in caplog.records
+        if record.name == "docurag.agent.citations"
+    ]
+
+    assert any(
+        item["event"] == "agent_citation_audit"
+        and item["request_id"] == "citation-audit-001"
+        and item["unsupported_count"] == 1
+        and item["total_claims"] == 1
+        for item in audit_logs
+    )
+
+    log_text = "\n".join(
+        record.message
+        for record in caplog.records
+        if record.name == "docurag.agent.citations"
+    )
+
+    assert content not in log_text
+    assert "999999" not in log_text
 
 
 def test_agent_http_rejects_missing_evidence(client):

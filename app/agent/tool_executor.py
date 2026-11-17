@@ -12,10 +12,15 @@ from app.agent.tool_registry import (
     UnknownToolError,
 )
 from app.agent.tool_schemas import ToolCall
+from app.core.logging_config import ensure_stream_handler
 from app.core.request_logging import request_id_context
 
 
-logger = logging.getLogger("docurag.agent.tools")
+# uvicorn 只配置自己的 logger，root 停在 WARNING。
+# 不挂 handler 的话，工具审计日志在生产环境会被整条丢弃。
+logger = ensure_stream_handler(
+    logging.getLogger("docurag.agent.tools")
+)
 
 @dataclass(frozen=True)
 class ToolExecutionResult:
@@ -38,7 +43,13 @@ class ToolExecutionResult:
 
 
 class ToolExecutor:
-    """仅运行注册表中的工具，限制单次对话调用数量。"""
+    """仅运行注册表中的工具，限制单次对话调用数量。
+
+    预算按「模型提出的工具调用」计数，而不是按内部实现计数：
+    `search_chunks` 的 `mode="hybrid"` 内部会同时跑 literal 与 FTS 两个
+    Retriever，但 `call_count` 只递增 1 次。所以不要把内部 Retriever
+    注册成独立工具——那会放大预算，也会让模型绕过白名单直接选检索后端。
+    """
 
     def __init__(
         self,
@@ -130,7 +141,7 @@ class ToolExecutor:
                 start,
                 error_type=type(exc).__name__,
             )
-
+        
         # 不截断 JSON，以免生成无法解析的工具响应。
         if len(serialized) > self.max_output_chars:
             return self._result(

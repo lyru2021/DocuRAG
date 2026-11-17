@@ -21,6 +21,8 @@ DocuRAG ingests academic PDFs, extracts page-linked text, splits it into searcha
 
 Vector embeddings / pgvector similarity retrieval, OCR for image-only or scanned PDFs, production-grade multi-user authorization and document ownership, and independently validated semantic correctness of research answers are **not** currently established features. The PostgreSQL Docker image includes pgvector, but image support alone does not imply vector retrieval is implemented.
 
+The absence of vector retrieval is a **deliberate design decision**, not an unfinished task. The evaluated query workload is terminology-shaped, where term-matching retrieval already reaches full evidence recall; see [Retrieval quality evaluation](#retrieval-quality-evaluation) for the measurements behind this choice.
+
 ## Architecture
 
 ```mermaid
@@ -220,7 +222,36 @@ The launcher verifies a dedicated `docurag_test` PostgreSQL database before appl
 
 The GitHub Actions workflow provisions PostgreSQL and Redis services, installs dependencies, checks syntax, runs Alembic migrations on a clean test database (including `pg_trgm` setup), and executes the suite with `LLM_PROVIDER=mock`. The latest reported workflow completed successfully. The previously reported local baseline was **466 passing tests**; the exact count may change as tests are added.
 
-### Day 13 Docker demonstration (synthetic data)
+## Retrieval quality evaluation
+
+DocuRAG does **not** use vector or embedding-based retrieval. Retrieval is served by PostgreSQL literal substring matching, full-text search (`websearch_to_tsquery` against a GIN-indexed `tsvector`), and Reciprocal Rank Fusion over both paths.
+
+This is a deliberate choice rather than a missing feature. The evaluated query set is terminology-shaped ("Log-Mel spectrograms", "temperature scaling", "AUC"), a workload where exact term matching already reaches full evidence recall. An embedding pathway would add indexing cost, storage, and query latency without measurable gain on this workload. The trade-off is that **semantic or paraphrased queries are out of scope**, and this is stated rather than implied.
+
+### Measured results (Day 10)
+
+Corpus: 2 parsed English papers (documents 31 and 32). Task: 15 keyword evidence-location questions. Two chunking configurations (300/50 and 500/50), top-K = 5. Raw per-question JSON with SHA-256 integrity checks lives in `evaluation/results/`.
+
+| Chunk | Strategy | Recall@5 | Hit@5 | MRR@5 | Mean latency (ms) |
+|---|---|---:|---:|---:|---:|
+| 300/50 | literal | 0.9333 | 0.9333 | 0.8667 | 9.54 |
+| 300/50 | fts | 0.8667 | 0.8667 | 0.6500 | 7.18 |
+| 300/50 | hybrid | 0.9333 | 0.9333 | 0.8500 | 6.93 |
+| 500/50 | literal | 1.0000 | 1.0000 | 0.9667 | 8.82 |
+| 500/50 | fts | 0.9333 | 0.9333 | 0.6722 | 3.73 |
+| 500/50 | hybrid | 1.0000 | 1.0000 | 0.9333 | 4.06 |
+
+Metrics are computed by `app/evaluation/metrics.py`. `evidence_recall_at_k` is the fraction of gold evidence character spans fully covered by a retrieved chunk; `hit_at_k` requires every span of a question to be covered; `mrr_at_k` is the reciprocal of the rank at which coverage completes. Latency covers PostgreSQL retrieval calls and Python fusion only, excluding file I/O.
+
+### How to read these numbers
+
+- Literal matching ranks best on this question set. Hybrid RRF improves evidence coverage over FTS alone, but does not beat literal on ranking position.
+- Full-text search trails literal mainly because the index uses the `simple` text search configuration, which performs no stemming — "models" does not match "model", "datasets" does not match "dataset". Migrating to the `english` configuration is a tracked follow-up.
+- **This benchmark is small and saturated.** 15 questions over 2 papers, all keyword-style, is not sufficient evidence of retrieval quality. Recall@5 of 1.0000 means the set is too easy to discriminate between strategies, not that retrieval is solved. Expanding the question set and corpus is required before these numbers should be quoted as a quality claim.
+
+See [Day 10 retrieval report](evaluation/results/README_day10.md) for per-question rank differences and the full limitations list.
+
+## Day 13 Docker demonstration (synthetic data)
 
 An end-to-end engineering demonstration used a **synthetic, unpublished PDF**. Observed results:
 
@@ -257,10 +288,12 @@ The synthetic PDF can be regenerated for testing; it is not an authentic scienti
 
 ## Further documentation
 
+- [Day 10 retrieval report](evaluation/results/README_day10.md)
 - [Day 12 evaluation report](docs/day12_report.md)
+- [Upgrade roadmap (Day 14 – Day 27)](docs/upgrade-plan.md)
 - [Development log](docs/development-log.md)
 - Interactive API reference: <http://127.0.0.1:8000/docs> (when running locally)
 
 ## Development status
 
-DocuRAG is an engineering and research-learning project. Its deployment, ingestion, bounded tool-chain, database retrieval, and CI have been exercised; semantic answer quality, vector retrieval, OCR, and per-user authorization remain areas for future work.
+DocuRAG is an engineering and research-learning project. Its deployment, ingestion, bounded tool-chain, database retrieval, and CI have been exercised. Vector retrieval is intentionally out of scope rather than pending; semantic answer quality, OCR, and per-user authorization remain areas for future work.

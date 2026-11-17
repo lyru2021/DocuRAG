@@ -89,6 +89,19 @@ def test_planner_rejects_excessive_documents():
         )
 
 
+def test_extracts_underscore_document_id():
+    """模型回答常见 document_id=31 写法，规划器必须同样识别。
+
+    该正则由规划器与回答核验共用，放宽时必须有测试同时锁住两边。
+    """
+
+    ids = extract_document_ids(
+        "见 document_id=31 与 document_id=32 的实验设置"
+    )
+
+    assert ids == [31, 32]
+
+
 def test_planner_does_not_treat_year_as_document_id():
     """年份不能被误认为论文数据库 ID。"""
 
@@ -171,3 +184,35 @@ def test_planner_handles_five_research_questions(
         task["arguments"]["query"] == expected_query
         for task in plan
     )
+
+
+def test_initial_plan_keeps_literal_mode():
+    """初检固定 literal，补检才升级 hybrid（见 research_supplement）。
+
+    这条锁住"literal 召回不足 → 混合检索兜底"的因果链：
+    如果初检也改成 hybrid，补检的增益就无法归因。
+    """
+
+    plan = build_retrieval_plan(
+        "Compare the detection methods used "
+        "in document 31 and document 32."
+    )
+
+    assert [
+        task["arguments"]["mode"]
+        for task in plan
+    ] == ["literal", "literal"]
+
+
+def test_planner_raises_planning_error_for_unknown_intent():
+    """无法识别检索意图时必须抛规划错误，而不是裸 ValueError。
+
+    裸 ValueError 不会被 plan_node 捕获，会让整个 Graph 抛出；
+    “消融实验”故意不在现有意图白名单里，用来锁死这个回归。
+    """
+
+    with pytest.raises(ResearchPlanningError):
+        build_retrieval_plan(
+            "Compare document 31 and document 32 "
+            "on their ablation studies"
+        )

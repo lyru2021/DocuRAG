@@ -3,6 +3,7 @@
 from typing import Literal
 
 from pydantic import BaseModel, Field
+from app.agent.answer_citations import CitationAudit
 from app.agent.evidence import AgentEvidence
 
 
@@ -30,6 +31,7 @@ class AgentQueryResponse(BaseModel):
 
     status: Literal[
         "completed",
+        "partial_evidence",
         "llm_limit_exceeded",
         "tool_limit_exceeded",
         "llm_error",
@@ -40,6 +42,7 @@ class AgentQueryResponse(BaseModel):
         "llm_refusal",
         "llm_protocol_error",
         "tool_batch_limit_exceeded",
+        "budget_exceeded",
     ]
     answer: str | None
     llm_calls: int
@@ -50,3 +53,4 @@ class AgentQueryResponse(BaseModel):
     error_type: str | None = None
     tools: list[AgentToolRecord] = Field(default_factory=list)
     evidence: list[AgentEvidence] = Field(default_factory=list)
+    citation_audit: CitationAudit | None = None

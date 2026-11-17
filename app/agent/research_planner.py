@@ -10,8 +10,10 @@ class ResearchPlanningError(ValueError):
 
 
 # 只识别带明确文档语义的 ID，避免把年份、模型编号当论文 ID。
+# 同时接受 "document 31" / "Document ID=32" / "document_id=31" 三种写法：
+# 模型回答里常见下划线形式，漏掉会让引用核验漏检。
 DOCUMENT_PATTERN = re.compile(
-    r"(?:document(?:\s+id)?|doc(?:\s+id)?|论文(?:\s*id)?|文档(?:\s*id)?)"
+    r"(?:document(?:\s*_?\s*id)?|doc(?:\s*_?\s*id)?|论文(?:\s*id)?|文档(?:\s*id)?)"
     r"\s*(?:=|:|：|#)?\s*(\d+)",
     flags=re.IGNORECASE,
 )
@@ -110,7 +112,12 @@ def choose_retrieval_query(question: str) -> str:
     )):
         return "spectrogram"
 
-    raise ValueError("Cannot determine a reliable retrieval query")
+    # 必须抛规划错误而不是裸 ValueError：
+    # 调用方（research_graph.plan_node）只捕获 ResearchPlanningError，
+    # 裸 ValueError 会穿透整个 Graph，把“问题看不懂”变成 500。
+    raise ResearchPlanningError(
+        "Cannot determine a reliable retrieval query"
+    )
 
 def build_retrieval_plan(
     question: str,

@@ -49,6 +49,20 @@ class Settings(BaseSettings):
     # 单次模型请求超时，单位：秒。
     OPENAI_TIMEOUT_SECONDS: float = Field(default=30.0, ge=1.0, le=120.0)
 
+    # 模型调用重试：仅对限流、超时与 5xx 生效，4xx 业务错误不重试。
+    # 这里是"重试次数"，总尝试次数为 LLM_MAX_RETRIES + 1。
+    LLM_MAX_RETRIES: int = Field(default=3, ge=0, le=10)
+
+    # 指数退避的初始等待秒数；设为 0 时退避关闭（测试用）。
+    LLM_RETRY_INITIAL_WAIT_SECONDS: float = Field(
+        default=0.5,
+        ge=0.0,
+        le=30.0,
+    )
+
+    # 单轮 Agent 对话的 token 硬预算；超过后不再发起新的模型调用。
+    AGENT_MAX_TOTAL_TOKENS: int = Field(default=60000, ge=1)
+
     model_config = SettingsConfigDict(
         env_file=os.getenv("ENV_FILE", ".env"),
         env_file_encoding="utf-8",

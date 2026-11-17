@@ -82,7 +82,7 @@ class SearchChunksArgs(StrictToolArgs):
         max_length=300,
     )
 
-    mode: Literal["literal", "fts"] = "literal"
+    mode: Literal["literal", "fts", "hybrid"] = "literal"
 
     document_id: int | None = Field(
         default=None,

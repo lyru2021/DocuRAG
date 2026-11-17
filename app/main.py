@@ -13,6 +13,7 @@ from app.api.tasks import router as tasks_router
 from app.api.search import router as search_router
 from app.api.search_orchestrated import router as orchestrated_search_router
 from app.api.agent import router as agent_router
+from app.api.agent_research import router as agent_research_router
 from app.core.request_logging import RequestLoggingMiddleware
 from app.core.auth import require_api_key
 
@@ -27,8 +28,10 @@ app = FastAPI(
 app.add_middleware(RequestLoggingMiddleware)
 
 # 所有业务路由统一要求 API Key；/health 保持匿名。
+# 新增路由必须加进这个 tuple —— 漏掉不会报错，只会静默暴露一个未鉴权接口。
 for router in (
     agent_router,
+    agent_research_router,
     documents_router,
     uploads_router,
     search_router,

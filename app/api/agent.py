@@ -1,5 +1,7 @@
 """提供科研 Agent 单轮问答接口及可替换的模型依赖。"""
 
+import json
+import logging
 
 from fastapi import APIRouter, Depends
 
@@ -17,10 +19,21 @@ from app.schemas.agent import (
     AgentToolRecord,
 )
 from app.agent.tool_db import make_production_tool_session
+from app.agent.answer_citations import (
+    audit_answer_citations,
+    citation_warning,
+)
 from app.agent.evidence import collect_evidence
+from app.agent.llm_usage import record_llm_usage
 from app.core.config import get_settings
+from app.core.logging_config import ensure_stream_handler
+from app.core.request_logging import request_id_context
 from app.agent.openai_adapter import OpenAIAdapter
 
+
+logger = ensure_stream_handler(
+    logging.getLogger("docurag.agent.citations")
+)
 
 router = APIRouter(prefix="/agent", tags=["agent"])
 
@@ -63,6 +76,11 @@ def get_llm_adapter() -> LLMAdapter:
             model=settings.OPENAI_MODEL,
             api_key=api_key,
             timeout=settings.OPENAI_TIMEOUT_SECONDS,
+            max_retries=settings.LLM_MAX_RETRIES,
+            retry_initial_wait=(
+                settings.LLM_RETRY_INITIAL_WAIT_SECONDS
+            ),
+            usage_recorder=record_llm_usage,
         )
     if settings.LLM_PROVIDER == "deepseek":
         if settings.DEEPSEEK_API_KEY is None:
@@ -86,6 +104,11 @@ def get_llm_adapter() -> LLMAdapter:
             api_key=api_key,
             base_url="https://api.deepseek.com",
             timeout=settings.DEEPSEEK_TIMEOUT_SECONDS,
+            max_retries=settings.LLM_MAX_RETRIES,
+            retry_initial_wait=(
+                settings.LLM_RETRY_INITIAL_WAIT_SECONDS
+            ),
+            usage_recorder=record_llm_usage,
         )
 
     raise RuntimeError(
@@ -118,6 +141,7 @@ def get_research_agent(
             max_output_chars=10000,
         ),
         max_llm_calls=6,
+        max_total_tokens=get_settings().AGENT_MAX_TOTAL_TOKENS,
     )
 
 
@@ -126,13 +150,51 @@ def query_agent(
     request: AgentQueryRequest,
     agent: ResearchAgent = Depends(get_research_agent),
 ) -> AgentQueryResponse:
-    """执行一轮受控科研 Agent 问答。"""
+    """执行一轮受控科研 Agent 问答，并核验回答正文中的引用。"""
 
     result = agent.run(request.question)
 
+    evidence = collect_evidence(result.tool_results)
+
+    status = result.status
+    answer = result.answer
+    audit = None
+
+    # 失败状态没有回答正文，也就没有可核验的引用。
+    if answer is not None:
+        audit = audit_answer_citations(answer, evidence)
+
+        unsupported = (
+            len(audit.unsupported)
+            + len(audit.page_mismatched)
+        )
+
+        # 只降级不升级：模型跑完（completed）不等于回答可信。
+        if unsupported:
+            status = "partial_evidence"
+            answer = answer + citation_warning(unsupported)
+
+        # 只记录核验统计，不记录回答正文。
+        logger.info(
+            json.dumps(
+                {
+                    "event": "agent_citation_audit",
+                    "request_id": request_id_context.get(),
+                    "status": status,
+                    "total_claims": audit.total_claims,
+                    "supported": audit.supported,
+                    "unsupported_count": len(audit.unsupported),
+                    "page_mismatched_count": len(
+                        audit.page_mismatched
+                    ),
+                },
+                ensure_ascii=False,
+            )
+        )
+
     return AgentQueryResponse(
-        status=result.status,
-        answer=result.answer,
+        status=status,
+        answer=answer,
         llm_calls=result.llm_calls,
         tool_calls=result.tool_calls,
         input_tokens=result.input_tokens,
@@ -149,5 +211,6 @@ def query_agent(
             )
             for item in result.tool_results
         ],
-        evidence=collect_evidence(result.tool_results),
+        evidence=evidence,
+        citation_audit=audit,
     )

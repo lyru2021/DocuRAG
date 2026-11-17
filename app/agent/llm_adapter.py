@@ -1,6 +1,6 @@
 """定义可替换的 LLM 调用协议及标准化响应结构。"""
 
-from typing import Literal, Protocol, runtime_checkable
+from typing import Any, Literal, Protocol, runtime_checkable
 
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
@@ -15,6 +15,15 @@ class LLMUsage(BaseModel):
     total_tokens: int = Field(default=0, ge=0)
 
 
+class ProviderState(BaseModel):
+    """仅供同一 Provider 回放的原生输出，不作为回答或日志内容。"""
+
+    model_config = ConfigDict(extra="forbid")
+
+    provider: Literal["openai", "deepseek"]
+    items: list[dict[str, Any]] = Field(repr=False)
+
+
 class LLMResponse(BaseModel):
     """统一表示模型回答或工具调用请求。"""
 
@@ -27,6 +36,10 @@ class LLMResponse(BaseModel):
 
     content: str | None = None
     tool_calls: list[ToolCall] = Field(default_factory=list)
+    # 原生 reasoning 可能包含敏感状态，显式禁止常规序列化和 repr 输出。
+    provider_state: ProviderState | None = Field(
+        default=None, exclude=True, repr=False,
+    )
 
     provider: str
     model: str
@@ -67,9 +80,13 @@ class LLMMessage(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
     role: Literal["system", "user", "assistant", "tool"]
-    content: str
+    content: str = ""
 
     tool_call_id: str | None = None
+    tool_calls: list[ToolCall] = Field(default_factory=list)
+    provider_state: ProviderState | None = Field(
+        default=None, exclude=True, repr=False,
+    )
 
 
 @runtime_checkable

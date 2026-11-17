@@ -51,6 +51,65 @@ def make_executor(max_calls=5):
     return ToolExecutor(registry, max_calls=max_calls)
 
 
+def make_mode_capture_executor(modes, max_calls=5):
+    """记录每次工具调用的 mode，用于验证初检/补检的策略差异。"""
+
+    registry = ToolRegistry()
+
+    def handler(args):
+        modes.append(args.mode)
+
+        return [{
+            "document_id": args.document_id,
+            "chunk_id": (
+                args.document_id * 100
+                + (1 if args.query == "detection" else 2)
+            ),
+            "title": f"Paper {args.document_id}",
+            "page_start": 1,
+            "page_end": 1,
+            "content": (
+                "The model was evaluated on a dataset. "
+                "Results demonstrate improved detection."
+            ),
+        }]
+
+    registry.register(
+        RegisteredTool(
+            name="search_chunks",
+            description="Search paper evidence",
+            args_model=SearchChunksArgs,
+            handler=handler,
+        )
+    )
+
+    return ToolExecutor(registry, max_calls=max_calls)
+
+
+def test_supplement_tasks_use_hybrid_mode():
+    """补检任务必须以 hybrid 下发：初检 literal 不够时才升级策略。"""
+
+    tasks = plan_supplementary_tasks({31: ["method"]})
+
+    assert tasks[0]["arguments"]["mode"] == "hybrid"
+
+
+def test_graph_upgrades_to_hybrid_only_when_supplementing():
+    """图执行时初检仍是 literal，只有补检改走 hybrid。"""
+
+    modes = []
+
+    executor = make_mode_capture_executor(modes)
+
+    build_research_graph(executor).invoke(
+        initial_research_state(QUESTION)
+    )
+
+    assert modes[:2] == ["literal", "literal"]
+
+    assert "hybrid" in modes[2:]
+
+
 def test_supplement_planner_targets_missing_fields():
     """补检任务只针对明确缺失的字段。"""
 
@@ -128,8 +187,11 @@ def test_supplement_preserves_original_evidence():
     }
 
     assert ids == {31, 32}
-    assert result["status"] == "insufficient_evidence"
-    assert result["answer"] == "未找到充分证据"
+    assert result["status"] == "partial_evidence"
+    assert "候选原文" in result["answer"]
+    assert "尚无通过引文核验" in result["answer"]
+    assert "**模型陈述：**" not in result["answer"]
+    assert all(not row["quote_verified_facts"] for row in result["evidence_matrix"])
 
 
 def test_supplement_round_robin_between_papers():

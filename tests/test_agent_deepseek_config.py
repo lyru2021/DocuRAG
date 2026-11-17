@@ -11,6 +11,8 @@ from app.api import agent as agent_api
 def make_settings(key="test-key"):
     """创建测试专用的 DeepSeek 配置。"""
 
+    # 字段必须与 `get_llm_adapter` 实际读取的配置项保持一致；
+    # 用非默认值才能证明重试参数真的被透传。
     return SimpleNamespace(
         LLM_PROVIDER="deepseek",
         DEEPSEEK_API_KEY=(
@@ -18,6 +20,8 @@ def make_settings(key="test-key"):
         ),
         DEEPSEEK_MODEL="deepseek-flash",
         DEEPSEEK_TIMEOUT_SECONDS=30.0,
+        LLM_MAX_RETRIES=4,
+        LLM_RETRY_INITIAL_WAIT_SECONDS=0.25,
     )
 
 
@@ -61,6 +65,8 @@ def test_deepseek_uses_correct_configuration(monkeypatch):
     assert captured["model"] == "deepseek-flash"
     assert captured["base_url"] == "https://api.deepseek.com"
     assert captured["timeout"] == 30.0
+    assert captured["max_retries"] == 4
+    assert captured["retry_initial_wait"] == 0.25
 
 
 def test_deepseek_blank_key_is_rejected(monkeypatch):

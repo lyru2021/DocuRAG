@@ -1,10 +1,11 @@
 """不发送真实网络请求，验证 Responses API 协议转换。"""
 
-import json
 from types import SimpleNamespace
+from openai.types.responses import ResponseFunctionToolCall
 
 from app.agent.llm_adapter import LLMMessage
 from app.agent.openai_adapter import OpenAIAdapter
+from app.agent.tool_schemas import ToolCall
 
 
 class FakeResponses:
@@ -19,7 +20,8 @@ class FakeResponses:
         self.last_request = kwargs
 
         return SimpleNamespace(
-            output=self.output,
+            status="completed",
+            output=[ResponseFunctionToolCall(**vars(item)) for item in self.output],
             output_text=self.output_text,
             usage=SimpleNamespace(
                 input_tokens=20,
@@ -97,13 +99,10 @@ def test_adapter_preserves_call_id():
     messages = [
         LLMMessage(
             role="assistant",
-            content=json.dumps([
-                {
-                    "call_id": "call_123",
-                    "name": "search_chunks",
-                    "arguments": {"query": "graph"},
-                }
-            ]),
+            tool_calls=[ToolCall(
+                call_id="call_123", name="search_chunks",
+                arguments={"query": "graph"},
+            )],
         ),
         LLMMessage(
             role="tool",

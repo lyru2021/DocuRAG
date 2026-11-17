@@ -181,7 +181,11 @@ def test_unknown_tool_is_not_executed():
 
 
 def test_graph_runs_retrieval_only_for_valid_plan():
-    """规划失败不得触发数据库工具执行。"""
+    """规划失败不得触发数据库工具执行。
+
+    规划失败不再被回答节点覆盖成 insufficient_evidence，
+    否则调用方无法区分“问题不合法”与“检索后无证据”。
+    """
 
     calls = []
 
@@ -195,6 +199,6 @@ def test_graph_runs_retrieval_only_for_valid_plan():
         )
     )
 
-    assert result["status"] == "insufficient_evidence"
+    assert result["status"] == "planning_failed"
     assert result["tool_calls"] == 0
     assert calls == []

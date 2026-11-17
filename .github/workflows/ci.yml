@@ -111,6 +111,11 @@ jobs:
           engine.dispose()
           PY
 
+      - name: Repeat synthetic PDF demo with real Celery Worker
+        timeout-minutes: 3
+        run: |
+          python -m scripts.smoke_dynamic_demo --runs 2 --timeout 30
+
       - name: Run automated tests
         run: |
           python -m scripts.run_tests -q --tb=short

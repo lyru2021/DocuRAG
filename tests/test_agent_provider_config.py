@@ -17,6 +17,8 @@ def fake_settings(
 ):
     """构造不读取真实环境密钥的测试配置。"""
 
+    # 字段必须与 `get_llm_adapter` 实际读取的配置项保持一致；
+    # 用非默认值才能证明重试参数真的被透传，而不是恰好等于默认值。
     return SimpleNamespace(
         LLM_PROVIDER=provider,
         OPENAI_API_KEY=(
@@ -26,6 +28,8 @@ def fake_settings(
         ),
         OPENAI_MODEL="test-model",
         OPENAI_TIMEOUT_SECONDS=5.0,
+        LLM_MAX_RETRIES=2,
+        LLM_RETRY_INITIAL_WAIT_SECONDS=0.0,
     )
 
 
@@ -102,6 +106,8 @@ def test_openai_provider_receives_configuration(monkeypatch):
     assert captured["model"] == "test-model"
     assert captured["api_key"] == "test-secret-only"
     assert captured["timeout"] == 5.0
+    assert captured["max_retries"] == 2
+    assert captured["retry_initial_wait"] == 0.0
 
 
 def test_invalid_provider_configuration_is_rejected():

@@ -164,4 +164,9 @@ def test_full_graph_rechecks_new_evidence():
     # 两次提取的模型用量应累计。
     assert result["extraction_usage"]["total_tokens"] == 140
 
-    assert result["answer"] == "未找到充分证据"
+    assert result["status"] == "partial_evidence"
+    assert "The paper uses a transformer model." in result["answer"]
+    assert "transformer model" in result["answer"]
+    assert "Document 31, Chunk 3102, p.2" in result["answer"]
+    assert "引用已核验，陈述待审核" in result["answer"]
+    assert "证据不足：暂无经过原文匹配的字段事实。" in result["answer"]

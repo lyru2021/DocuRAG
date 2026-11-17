@@ -11,6 +11,11 @@ FIELD_QUERIES = {
     "conclusion": "results",
 }
 
+# 初检由 `research_planner` 固定为 literal（可解释、可复现），
+# 补检改用 hybrid：这样"literal 召回不足 → RRF 混合检索兜底"是一条有因果的链路，
+# 而不是让模型在两种检索模式之间随意挑选。
+SUPPLEMENT_MODE = "hybrid"
+
 
 def plan_supplementary_tasks(
     missing_fields: dict[int, list[str]],
@@ -62,7 +67,7 @@ def plan_supplementary_tasks(
                 "tool_name": "search_chunks",
                 "arguments": {
                     "query": query,
-                    "mode": "literal",
+                    "mode": SUPPLEMENT_MODE,
                     "document_id": document_id,
                     "limit": 5,
                 },

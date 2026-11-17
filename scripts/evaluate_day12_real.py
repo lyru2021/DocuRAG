@@ -29,50 +29,46 @@ from app.models.document import Document
 
 
 QUESTIONS = [
-    "Compare the detection methods used in document 31 and document 32.",
-    "Compare the datasets and experimental conditions in document 31 and document 32.",
-    "Compare the evaluation metrics reported in document 31 and document 32.",
-    "Compare the main experimental findings in document 31 and document 32.",
-    "Compare the similarities and differences in deepfake detection between document 31 and document 32.",
+    "Compare the detection methods used in document {first} and document {second}.",
+    "Compare the datasets and experimental conditions in document {first} and document {second}.",
+    "Compare the evaluation metrics reported in document {first} and document {second}.",
+    "Compare the main experimental findings in document {first} and document {second}.",
+    "Compare the similarities and differences in deepfake detection between document {first} and document {second}.",
 ]
 
 
-def check_documents():
-    """执行只读预检，确认两篇目标论文存在且已解析。"""
-
-    with SessionLocal() as db:
-        rows = db.execute(
-            select(
-                Document.id,
-                Document.title,
-                Document.parse_status,
-            ).where(
-                Document.id.in_([31, 32])
+def check_documents(filenames, db=None):
+    """按精确文件名定位两篇论文，缺失、歧义、未解析时拒绝猜测 ID。"""
+    if len(filenames) != 2 or len(set(filenames)) != 2 or not all(filenames):
+        raise ValueError("Two distinct corpus filenames are required")
+    if db is None:
+        with SessionLocal() as session:
+            return check_documents(filenames, session)
+    documents = {}
+    for filename in filenames:
+        rows = list(db.scalars(
+            select(Document).where(Document.filename == filename)
+        ))
+        if len(rows) != 1:
+            raise RuntimeError(
+                f"Corpus {filename!r}: expected exactly one document, found {len(rows)}"
             )
-        ).all()
-
-    documents = {
-        row.id: {
-            "title": row.title,
-            "parse_status": row.parse_status,
+        document = rows[0]
+        if document.parse_status != "parsed":
+            raise RuntimeError(f"Corpus {filename!r} is not parsed")
+        documents[document.id] = {
+            "title": document.title,
+            "filename": filename,
+            "content_hash": document.content_hash,
+            "parse_status": document.parse_status,
         }
-        for row in rows
-    }
-
-    for document_id in (31, 32):
-        info = documents.get(document_id)
-
-        if info is None:
-            raise RuntimeError(
-                f"Document {document_id} does not exist"
-            )
-
-        if info["parse_status"] != "parsed":
-            raise RuntimeError(
-                f"Document {document_id} is not parsed"
-            )
-
     return documents
+
+
+def make_questions(documents):
+    """保持题目语义与输入语料顺序，仅替换实际生成的数据库标识。"""
+    first, second = documents
+    return [question.format(first=first, second=second) for question in QUESTIONS]
 
 
 def make_graph():
@@ -265,6 +261,15 @@ def main():
 
     parser = argparse.ArgumentParser()
     parser.add_argument(
+        "--papers", nargs=2, required=True,
+        metavar=("FIRST_FILENAME", "SECOND_FILENAME"),
+    )
+    parser.add_argument(
+        "--check-corpus", action="store_true",
+        help="Read-only corpus preflight without model calls",
+    )
+    parser.add_argument("--enable-paid-call", action="store_true")
+    parser.add_argument(
         "--all",
         action="store_true",
         help="Run all five research questions",
@@ -283,13 +288,20 @@ def main():
     )
     args = parser.parse_args()
 
+    documents = check_documents(args.papers)
+    if args.check_corpus:
+        print(json.dumps(documents, ensure_ascii=False, indent=2))
+        return
+    if not args.enable_paid_call:
+        parser.error("Real evaluation requires --enable-paid-call; use --check-corpus for free preflight")
+    questions = make_questions(documents)
+
     output_dir = args.output_dir or (
         Path("evaluation/results")
-        / f"day12_real_{datetime.now():%Y%m%d_%H%M%S}"
+        / f"day12_real_{datetime.now():%Y%m%d_%H%M%S_%f}"
     )
-    output_dir.mkdir(parents=True, exist_ok=True)
-
-    documents = check_documents()
+    # 拒绝复用已存在目录，避免覆盖历史评估结果和人工审核记录。
+    output_dir.mkdir(parents=True, exist_ok=False)
 
     print("PostgreSQL papers:", documents)
     print(
@@ -299,9 +311,9 @@ def main():
     print("Output directory:", output_dir)
 
     selected = (
-        list(enumerate(QUESTIONS, start=1))
+        list(enumerate(questions, start=1))
         if args.all
-        else [(args.question, QUESTIONS[args.question - 1])]
+        else [(args.question, questions[args.question - 1])]
     )
 
     summaries = []

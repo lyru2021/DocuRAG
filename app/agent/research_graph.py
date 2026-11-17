@@ -19,6 +19,8 @@ from app.agent.research_supplement import plan_supplementary_tasks
 from app.agent.research_supplement_node import make_supplement_node
 from app.agent.research_recheck_node import evidence_recheck_node, make_supplementary_fact_node
 from app.agent.research_final_matrix import final_matrix_node
+from app.agent.evidence_matrix_quotes import attach_verified_facts
+from app.agent.research_report import render_research_report
 
 def plan_node(state: ResearchState) -> dict:
     """生成跨论文检索计划，并记录规划结果。"""
@@ -67,16 +69,115 @@ def retrieve_node(state: ResearchState) -> dict:
 
 
 def answer_node(state: ResearchState) -> dict:
-    """在缺少证据时明确返回不足，而不是编造结论。"""
+    """按最终矩阵生成报告，仅将引文覆盖与语义审核状态分开汇总。"""
+
+    # 规划失败时根本没有执行检索。若继续走矩阵与报告链路，
+    # 状态会被覆盖成 insufficient_evidence，把“问题看不懂”伪装成“库中没有证据”。
+    if state["status"] == "planning_failed":
+        detail = next(
+            (
+                step["detail"]
+                for step in state["steps"]
+                if step["step"] == "plan"
+                and step["status"] == "failed"
+            ),
+            "",
+        )
+
+        answer = (
+            "无法为该问题生成可靠的检索计划，因此没有执行任何检索。"
+            "请在问题中明确写出至少两篇论文的 ID"
+            "（例如 document 31 和 document 32），"
+            "并说明要比较的研究维度"
+            "（方法、数据集、评价指标或结论）。"
+        )
+
+        if detail:
+            answer += f"\n规划失败原因：{detail}"
+
+        return {
+            "answer": answer,
+            "status": "planning_failed",
+            "steps": state["steps"] + [
+                {
+                    "step": "answer",
+                    "status": "skipped",
+                    "detail": "planning failed; nothing retrieved to report",
+                }
+            ],
+        }
+
+    # 同一来源出现不同正文或页码时，不能任意选一份记录证明引文真实。
+    sources = {}
+    conflicts = set()
+    for item in state["evidence"]:
+        key = (item["document_id"], item["chunk_id"])
+        signature = (item["content"], item["page_start"], item["page_end"])
+        if key in sources and sources[key] != signature:
+            conflicts.add(key)
+        sources[key] = signature
+
+    document_ids = {row["document_id"] for row in state["evidence_matrix"]}
+    evidence = [
+        item for item in state["evidence"]
+        if item["document_id"] in document_ids
+        and (item["document_id"], item["chunk_id"]) not in conflicts
+    ]
+
+    # 仅复核最终矩阵已接纳的事实，不能从中间 fact_verifications 恢复被拒绝的事实。
+    verifications = [
+        {
+            "status": "quote_verified",
+            "fact": {key: value for key, value in fact.items() if key != "verification_status"},
+        }
+        for row in state["evidence_matrix"]
+        for fact in row.get("quote_verified_facts", [])
+        if fact.get("verification_status") == "quote_verified"
+        and fact.get("document_id") == row["document_id"]
+    ]
+    matrix = attach_verified_facts(state["evidence_matrix"], verifications, evidence)
+    verifications = [
+        {
+            "status": "quote_verified",
+            "fact": {key: value for key, value in fact.items() if key != "verification_status"},
+        }
+        for row in matrix for fact in row["quote_verified_facts"]
+    ]
+    # 中间覆盖判断可能早于最终矩阵过滤；回答必须基于实际保留下来的引文。
+    judgement = judge_evidence_coverage({**state, "fact_verifications": verifications})
+
+    if verifications:
+        status = "quote_verified" if judgement.sufficient_quote_coverage else "partial_evidence"
+        summary = (
+            "引用已核验，字段覆盖充分；语义正确性仍需人工审核。"
+            if judgement.sufficient_quote_coverage
+            else "已找到部分有效证据；其余字段仍缺少已核验引文。"
+        )
+    elif evidence:
+        status = "partial_evidence"
+        summary = "已找到候选原文证据，但尚无通过引文核验的研究陈述。"
+    else:
+        status = "insufficient_evidence"
+        summary = "未找到充分证据"
+
+    answer = summary
+    if status != "insufficient_evidence":
+        answer += "\n\n" + render_research_report(state["question"], matrix)
+        if any(step["status"] == "failed" for step in state["steps"]):
+            answer += "\n部分步骤执行失败；以上仅展示已保留的证据，不能据此认定研究结论。\n"
+    if conflicts:
+        answer += "\n来源记录冲突：同一 Chunk 的正文或页码不一致，相关引文未用于回答。\n"
 
     return {
-        "answer": "未找到充分证据",
-        "status": "insufficient_evidence",
+        "answer": answer,
+        "status": status,
+        "evidence_matrix": matrix,
+        "evidence_judgement": judgement.model_dump(mode="json"),
         "steps": state["steps"] + [
             {
                 "step": "answer",
                 "status": "success",
-                "detail": "Insufficient evidence reported",
+                "detail": f"{status}; {len(verifications)} verified quotations retained",
             }
         ],
     }

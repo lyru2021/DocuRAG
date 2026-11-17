@@ -42,6 +42,8 @@ class AgentResult:
 
     status: Literal[
         "completed",
+        # 由 HTTP 层根据引文核验结果降级产生，Agent 自身不会返回该值。
+        "partial_evidence",
         "llm_limit_exceeded",
         "tool_limit_exceeded",
         "llm_error",
@@ -52,6 +54,9 @@ class AgentResult:
         "llm_refusal",
         "llm_protocol_error",
         "tool_batch_limit_exceeded",
+        # 单轮累计 token 触及硬预算，主动停止继续调用模型。
+        # HTTP 层仍返回 200：这不是故障，是预算保护生效。
+        "budget_exceeded",
     ]
     answer: str | None
     tool_results: list[ToolExecutionResult] = field(
@@ -75,6 +80,7 @@ class ResearchAgent:
         *,
         max_llm_calls: int = 6,
         max_tool_calls_per_response: int = 5,
+        max_total_tokens: int | None = None,
     ):
         if max_llm_calls < 1:
             raise ValueError("max_llm_calls must be positive")
@@ -82,7 +88,11 @@ class ResearchAgent:
         if max_tool_calls_per_response < 1:
             raise ValueError("max_tool_calls_per_response must be positive")
 
+        if max_total_tokens is not None and max_total_tokens < 1:
+            raise ValueError("max_total_tokens must be positive")
+
         self.max_tool_calls_per_response = max_tool_calls_per_response
+        self.max_total_tokens = max_total_tokens
 
         self.llm = llm
         self.executor = executor
@@ -91,7 +101,7 @@ class ResearchAgent:
     def run(self, question: str) -> AgentResult:
         """完成一次请求，不保存跨请求对话状态。"""
 
-        if not question.strip():
+        if not question.strip():    #检查用户问题是否为空
             raise ValueError("question must not be blank")
 
         messages = [
@@ -157,6 +167,21 @@ class ResearchAgent:
             output_tokens += response.usage.output_tokens
             total_tokens += response.usage.total_tokens
 
+            # 预算在"下一次调用之前"判：超过上限就不再向模型发请求，
+            # 也不执行这一轮的工具调用。
+            #
+            # 已经拿到的最终回答不丢——把付过费的答案扔掉既不省钱，
+            # 也没有换来任何安全收益。
+            if (
+                self.max_total_tokens is not None
+                and total_tokens >= self.max_total_tokens
+                and not response.is_final
+            ):
+                return finish(
+                    "budget_exceeded",
+                    error_type="TokenBudgetExceeded",
+                )
+
             if response.is_final:
                 return finish(
                     "completed",
@@ -171,17 +196,13 @@ class ResearchAgent:
                     "tool_batch_limit_exceeded"
                 )
 
-            # 记录工具请求，再按 call_id 逐一返回工具响应。
+            # 保留原生输出顺序（包括 reasoning），再按 call_id 返回工具结果。
+            # Mock 只需要显式 tool_calls，不再把调用伪装成普通回答文本。
             messages.append(
                 LLMMessage(
                     role="assistant",
-                    content=json.dumps(
-                        [
-                            call.model_dump(mode="json")
-                            for call in response.tool_calls
-                        ],
-                        ensure_ascii=False,
-                    ),
+                    tool_calls=response.tool_calls,
+                    provider_state=response.provider_state,
                 )
             )
 

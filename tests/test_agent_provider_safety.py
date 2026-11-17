@@ -1,6 +1,7 @@
 """验证 Provider 非正常输出和过量工具调用的安全处理。"""
 
 from types import SimpleNamespace
+from openai.types.responses import ResponseOutputMessage
 
 import pytest
 
@@ -86,13 +87,11 @@ def test_refusal_response_is_rejected():
     adapter = make_adapter(
         make_openai_response(
             output=[
-                SimpleNamespace(
+                ResponseOutputMessage(
+                    id="msg_refusal", role="assistant", status="completed",
                     type="message",
                     content=[
-                        SimpleNamespace(
-                            type="refusal",
-                            refusal="I cannot help.",
-                        )
+                        {"type": "refusal", "refusal": "I cannot help."}
                     ],
                 )
             ]
