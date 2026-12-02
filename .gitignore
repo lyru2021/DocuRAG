@@ -49,3 +49,17 @@ evaluation/results/day12_real_*/
 
 # Day 13 synthetic demonstration artifacts
 /evaluation/demo/*.pdf
+# Private keys and local Windows attachment metadata
+*.pem
+*.key
+*Zone.Identifier
+
+# Local-only research extracts, personal contact data and raw review artifacts
+/evaluation/results/abstention_v1.json
+/evaluation/results/agent_quality_aq-20261123-192908.json
+/evaluation/results/agent_quality_m6c_review_console.html
+/evaluation/results/agent_quality_m6c_review_packs.json
+/evaluation/results/agent_quality_m6c_review_workbook.md
+/evaluation/results/corpus_ingest_20261123_164202.json
+/evaluation/results/p11-acceptance/collector_candidates.json
+/evaluation/results/*.bak-*

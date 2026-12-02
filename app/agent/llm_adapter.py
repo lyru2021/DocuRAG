@@ -99,7 +99,12 @@ class LLMAdapter(Protocol):
     def generate(
         self,
         messages: list[LLMMessage],
-        tools: list[dict],
+        tools: list[dict] | None,
     ) -> LLMResponse:
-        """根据消息和工具描述生成模型响应。"""
+        """根据消息和工具描述生成模型响应。
+
+        ``tools=None`` 表示本次调用不提供任何工具（收尾作答场景），
+        与空列表的区别在于：Provider 端不会收到 tools 字段，
+        模型在协议层面就不可能发起工具调用。
+        """
         ...

@@ -1,0 +1,179 @@
+{
+ "validation_version": 1,
+ "phase": "M6-C",
+ "generated_at": "2026-11-23T12:23:42.168738+00:00",
+ "purpose": "审核材料准备 + 自动化校验（人工判断尚未开始）",
+ "checks": {
+  "run_id_consistent": {
+   "snapshot": "aq-20261123-192908",
+   "template": "aq-20261123-192908",
+   "report_meta": "aq-20261123-192908",
+   "passed": true
+  },
+  "dataset_sha256_consistent": {
+   "manifest": "080d38b499b2408d6a498140d8643fe9947cae7c9cb02d60996dac8a8be8c04b",
+   "snapshot": "080d38b499b2408d6a498140d8643fe9947cae7c9cb02d60996dac8a8be8c04b",
+   "dataset_recomputed": "080d38b499b2408d6a498140d8643fe9947cae7c9cb02d60996dac8a8be8c04b",
+   "template": "080d38b499b2408d6a498140d8643fe9947cae7c9cb02d60996dac8a8be8c04b",
+   "passed": true
+  },
+  "snapshot_hash_two_criteria": {
+   "m6b_recorded_text_normalized": "f28a979a4ae3d30deb1fe42d54cca82112f9e41eee2be19a5c992162c37dd9ed",
+   "text_normalized_now": "f28a979a4ae3d30deb1fe42d54cca82112f9e41eee2be19a5c992162c37dd9ed",
+   "byte_level_now": "00ed2cdbac5a3314ff38a921066a9a5f14d2ac5453d5346717595de61aff9d09",
+   "crlf_to_lf_normalized_hash": "f28a979a4ae3d30deb1fe42d54cca82112f9e41eee2be19a5c992162c37dd9ed",
+   "file_has_crlf": true,
+   "crlf_count": 14006,
+   "byte_unchanged_this_run": true,
+   "note": "M6-B 记录的是 read_text() 口径（文本模式把 CRLF 归一为 LF）；read_bytes() 得到的是原始字节口径。二者是同一文件的两种哈希算法，字节未变。今后复核必须固定口径，否则会误判快照被改动。",
+   "passed_text_normalized": true,
+   "passed_byte_stable": true,
+   "passed": true
+  },
+  "all_90_cases_map_to_runtime": {
+   "dataset_cases": 90,
+   "snapshot_cases": 90,
+   "template_rows": 90,
+   "review_packs": 90,
+   "dataset_ids_equal_snapshot_ids": true,
+   "template_ids_equal_snapshot_ids": true,
+   "all_have_answer_field": true,
+   "passed": true
+  },
+  "information_separation": {
+   "namespaces": [
+    "standard (dataset/M1)",
+    "agent_output (snapshot runtime)",
+    "retrieved_evidence (runtime + corpus)",
+    "auto_judgment (M2/M3)",
+    "human_review (PENDING, blank)"
+   ],
+   "each_pack_has_all_5": true,
+   "human_review_all_blank": true,
+   "passed": true
+  },
+  "evidence_original_locator_complete": {
+   "n_evidence_items": 751,
+   "n_with_db_locator_and_excerpt": 751,
+   "n_standard_anchors": 118,
+   "locator_fields": [
+    "document_id",
+    "chunk_id",
+    "page_start",
+    "page_end",
+    "chunk_index",
+    "start_char",
+    "end_char",
+    "excerpt"
+   ],
+   "passed": true
+  },
+  "human_review_binding": {
+   "load_review_csv_template_passed": true,
+   "negative_tests": {
+    "wrong_run_id": "rejected_ok",
+    "wrong_dataset_sha": "rejected_ok"
+   },
+   "passed": true
+  },
+  "recompute_from_no_provider": {
+   "review_available": true,
+   "review_progress": {
+    "total": 90,
+    "status_counts": {
+     "reviewed": 0,
+     "unreviewed": 90,
+     "disputed": 0
+    },
+    "not_evaluated": 90,
+    "needs_revision": 0,
+    "judgment_counts": {
+     "claim_support": {
+      "supported": 0,
+      "unsupported": 0,
+      "uncertain": 0,
+      "not_applicable": 0
+     },
+     "answer_completeness": {
+      "supported": 0,
+      "unsupported": 0,
+      "uncertain": 0,
+      "not_applicable": 0
+     },
+     "refusal_correctness": {
+      "supported": 0,
+      "unsupported": 0,
+      "uncertain": 0,
+      "not_applicable": 0
+     }
+    },
+    "reviewed_rate": {
+     "numerator": 0,
+     "denominator": 90,
+     "rate": 0.0,
+     "reportable": true
+    },
+    "deterministic": true,
+    "denominator_definition": "all cases of this evaluation run"
+   },
+   "semantic_quality": {
+    "n_records": 90,
+    "denominator_definition": "reviewed cases with decidable judgment (supported + unsupported) per field",
+    "claim_support": {
+     "supported": 0,
+     "unsupported": 0,
+     "n_decidable": 0,
+     "numerator": 0,
+     "denominator": 0,
+     "rate": null,
+     "reportable": false
+    },
+    "answer_completeness": {
+     "supported": 0,
+     "unsupported": 0,
+     "n_decidable": 0,
+     "numerator": 0,
+     "denominator": 0,
+     "rate": null,
+     "reportable": false
+    },
+    "refusal_correctness": {
+     "supported": 0,
+     "unsupported": 0,
+     "n_decidable": 0,
+     "numerator": 0,
+     "denominator": 0,
+     "rate": null,
+     "reportable": false
+    },
+    "limitations": [
+     "uncertain / not_applicable / unreviewed / disputed 记录不进入分母；",
+     "n < 10 时只报计数（reportable=False），不报百分比；",
+     "0 个可判定样本时 rate=None，报告写 n/a，不写 0.0。"
+    ]
+   },
+   "provider_invoked": false,
+   "note": "复用 harness.recompute_from_snapshot 纯函数（只读快照、不写文件、无 runner 入口）",
+   "passed": true
+  },
+  "freeze_integrity": {
+   "eval_code_modules_match_manifest": {
+    "metrics_module_sha256": true,
+    "diagnostics_module_sha256": true,
+    "report_module_sha256": true,
+    "human_review_module_sha256": true
+   },
+   "corpus_documents_fingerprint_match": true,
+   "corpus_chunks_fingerprint_match": true,
+   "document_rows": 127,
+   "total_chunks": 18219,
+   "passed": true
+  }
+ },
+ "limits": [
+  "快照把逐条 citation claim 明细压成了计数（total/supported/unsupported/page_mismatched），没有保留每处引文在回答中的字符区间；证据包用 answer token 提取 + chunk 原文摘录重建定位，不能等价于原审计明细。",
+  "证据原文是 DB chunks 表摘录（每条前 320 字符），不是论文 PDF 原页影像；页码来自入库时的 page_start/page_end。",
+  "自动判定（M2/M3）是弱代理，标为 auto_judgment，绝不等于人工结论。"
+ ],
+ "all_checks_passed": true
+}

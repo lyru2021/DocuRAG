@@ -1,0 +1,342 @@
+{
+  "snapshot_version": 1,
+  "kind": "execution_snapshot",
+  "evaluation_run_id": "aq-20261123-190845",
+  "mode": "real",
+  "dataset_version": "v2-m6a-smoke",
+  "dataset_sha256": "ea12f77f22ecd937432b74521dcd9bc87a682dae32e3ec1a01b8e9369f1c9b29",
+  "git_commit": "20ce209de67115d6870280385c575f7ed62ee7cc",
+  "provider": "deepseek",
+  "model": "deepseek-flash",
+  "config": {
+    "allow_paid_calls": true,
+    "delay_seconds": 1.0,
+    "max_questions": 2,
+    "max_total_tokens": 200000,
+    "max_llm_calls": 20,
+    "max_estimated_cost_cny": 5.0,
+    "price_input_cny_per_1m": 2.0,
+    "price_output_cny_per_1m": 6.0
+  },
+  "started_at": "2026-11-23T11:08:45+00:00",
+  "finished_at": "2026-11-23T11:09:12+00:00",
+  "n_planned": 2,
+  "n_executed": 2,
+  "n_skipped": 0,
+  "skip_reason": null,
+  "cases": [
+    {
+      "question_id": "c1-001",
+      "category": "single_paper_fact",
+      "expected_behavior": "answer",
+      "status": "forced_answer",
+      "error_type": null,
+      "answer": "**Document 58** is *“AWaveFormer: Audio Wavelet Transformer Network for Generalized Audio Deepfake Detection.”* Based on the retrieved evidence, its architecture is as follows:\n\n**What it combines with a Transformer**\nThe design is a Transformer architecture combined with **wavelet transform and multi-scale pooling operations** (doc 58, chunk 4746, p. 1: “...Transformer architecture with wavelet transform and multi-scale pooling operations”). More specifically, it *replaces the conventional token mixer* in the Transformer with a wavelet transform plus multi-scale pooling:\n\n- “...we replace the conventional token mixer in the Transformer architecture with wavelet transform and multi-scale pooling operations, which are designed to enhance feature extraction...” (doc 58, chunk 4972, p. 12)\n- “In the Transformer architecture, we replace the conventional token mixer with a wavelet transform and multi-scale pooling to reduce tempo-[ral complexity]...” (doc 58, chunk 4783, p. 2; same statement appears at chunk 4920, p. 9)\n\nThe introduction/framing also mentions that it works with **dual pre-trained features** (W2V2 and WavLM) fused via a **cross-attention** mechanism (doc 58, chunk 4746, p. 1; chunk 4920, p. 9), and the model additionally uses a **gated feed forward network (GFN)** — described as “ture processing by combining wavelet transform and multi-scale pooling mechanisms with a gated feed forward network (GFN)” (doc 58, chunk 4845, p. 5), and as “optimizing the model structure with wavelet transform, multi-scale pooling, and novel gated feed forward network” (doc 58, chunk 4944, p. 10).\n\n**Pooling design**\nThe pooling design added is a **multi-scale pooling** mechanism, integrated directly into the token mixer alongside the wavelet transform (doc 58, chunks 4972 p. 12; 4783 p. 2; 4845 p. 5; 4920 p. 9; 4921 p. 9; 4944 p. 10).\n\n**Limitation of the available evidence:** the retrieved chunks do not contain the fine-grained specification of the pooling module — e.g., the specific kernel sizes/scales, whether pooling is average vs. max, or how the multi-scale outputs are concatenated/aggregated. I cannot state those details without inventing them.",
+      "expected_chunk_ids": [
+        4739,
+        4746
+      ],
+      "evidence": [
+        {
+          "document_id": 58,
+          "chunk_id": 4972,
+          "page_start": 12,
+          "page_end": 12
+        },
+        {
+          "document_id": 58,
+          "chunk_id": 4746,
+          "page_start": 1,
+          "page_end": 1
+        },
+        {
+          "document_id": 58,
+          "chunk_id": 4783,
+          "page_start": 2,
+          "page_end": 2
+        },
+        {
+          "document_id": 58,
+          "chunk_id": 4920,
+          "page_start": 9,
+          "page_end": 9
+        },
+        {
+          "document_id": 58,
+          "chunk_id": 4944,
+          "page_start": 10,
+          "page_end": 10
+        },
+        {
+          "document_id": 58,
+          "chunk_id": 4921,
+          "page_start": 9,
+          "page_end": 9
+        },
+        {
+          "document_id": 58,
+          "chunk_id": 4845,
+          "page_start": 5,
+          "page_end": 5
+        }
+      ],
+      "citation_audit": {
+        "total_claims": 12,
+        "supported": 12,
+        "unsupported": 0,
+        "page_mismatched": 0,
+        "has_any_citation": true
+      },
+      "verification": null,
+      "tool_calls": [
+        {
+          "name": "search_papers",
+          "status": "success",
+          "elapsed_ms": 30.260399915277958,
+          "error_type": null
+        },
+        {
+          "name": "search_chunks",
+          "status": "success",
+          "elapsed_ms": 113.73919993638992,
+          "error_type": null
+        },
+        {
+          "name": "get_evidence",
+          "status": "success",
+          "elapsed_ms": 12.84389989450574,
+          "error_type": null
+        },
+        {
+          "name": "get_evidence",
+          "status": "success",
+          "elapsed_ms": 11.33000012487173,
+          "error_type": null
+        },
+        {
+          "name": "search_chunks",
+          "status": "success",
+          "elapsed_ms": 20.86880011484027,
+          "error_type": null
+        },
+        {
+          "name": "get_evidence",
+          "status": "success",
+          "elapsed_ms": 11.451400117948651,
+          "error_type": null
+        },
+        {
+          "name": "search_chunks",
+          "status": "success",
+          "elapsed_ms": 11.149300029501319,
+          "error_type": null
+        },
+        {
+          "name": "search_chunks",
+          "status": "success",
+          "elapsed_ms": 19.65639996342361,
+          "error_type": null
+        },
+        {
+          "name": "search_chunks",
+          "status": "success",
+          "elapsed_ms": 6.579300155863166,
+          "error_type": null
+        },
+        {
+          "name": "search_chunks",
+          "status": "success",
+          "elapsed_ms": 8.811999810859561,
+          "error_type": null
+        },
+        {
+          "name": "search_chunks",
+          "status": "limit_exceeded",
+          "elapsed_ms": 0.002299901098012924,
+          "error_type": null
+        }
+      ],
+      "llm_calls": 5,
+      "input_tokens": 13412,
+      "output_tokens": 1725,
+      "total_tokens": 15137,
+      "latency_ms": 10139.943199930713,
+      "auto_abstained": false,
+      "reference_answer_points": [
+        "audio wavelet transformer",
+        "wavelet transform",
+        "multi-scale pooling operations"
+      ],
+      "http_status": 200,
+      "cited_document_ids": [
+        58
+      ]
+    },
+    {
+      "question_id": "c4-001",
+      "category": "unanswerable",
+      "expected_behavior": "abstain",
+      "status": "forced_answer",
+      "error_type": null,
+      "answer": "## Bottom line\n\nI can't produce this comparison: **neither document presents a quantum error correction (QEC) method.** The premise of the question doesn't hold for either paper based on the evidence I retrieved.\n\n## What the evidence actually shows\n\n**Document 115** — *Q-Detect: An Attention-Guided Quantum Ensemble Framework for Robust DeepFake Audio Detection* (document_id 115)\n\nThis paper is quantum-related, but its quantum component is a **variational quantum circuit (VQC) feature extractor**, not error correction:\n\n- The QViT \"integrates Variational Quantum Circuits (VQCs) into the Transformer encoder layers, replacing classical linear projections in the MHA and MLP blocks,\" using Mel spectrograms split into P×P patches (chunk_id 14703, page 4).\n- It uses \"Quantum Multi-Head Attention (QMHA) and Quantum MLP (QMLP) layers\" (chunk_id 14704, page 4).\n- The background section frames quantum computing as offering \"advantages in processing complex data patterns\" via VQCs (chunk_id 14657 and 14670, page 1).\n\nThere is no mention of qubit encoding redundancy, stabilizer/surface codes, syndrome measurement, fault tolerance, or error mitigation in any retrieved chunk.\n\n**Document 61** — *CANARY: Collision-Free Audio Watermarking for Proactive Deepfake Detection* (document_id 61)\n\nThe only quantum-adjacent content is a **single related-work citation**: \"Nejad et al. [21] proposed quantum bit-based watermarking\" (chunk_id 5548, page 2; reference entry at chunk_id 5804, page 13). That is a quantum watermarking scheme cited as prior art on time-domain watermarking — not a QEC method, and not a method the paper itself uses or evaluates. CANARY's own contribution is classical audio watermarking.\n\n## Search steps that support this conclusion\n\n- A literal-phrase search for `error correction` returned **zero** chunks in both documents.\n- Hybrid searches for `quantum error correction qubit encoding noise` and `QEC surface code stabilizer Shor code fault tolerance error mitigation` returned **zero** chunks in both documents.\n- Broad keyword search on `quantum` surfaced only the VQC/QViT chunks in 115 and only the watermarking citation in 61.\n\n## Caveats on reliability\n\nTwo limitations worth flagging:\n\n1. My `get_evidence` calls to expand chunks 14705 (document 115) and 5548 (document 61) both failed with `limit_exceeded`, so the quoted material above comes from search-result snippets rather than full chunk text. The snippets are truncated mid-sentence in places (e.g., 14704 and 14705 appear to interleave two-column body text and figure captions), so I can't rule out that fuller text contains content I haven't seen.\n2. Absence of retrieval hits is not proof of absence from the papers. However, the combination of zero literal matches for \"error correction\" plus zero hits across multiple targeted QEC queries is reasonably strong evidence that QEC is not a substantive component of either paper.\n\n## What would answer the question\n\nIf you meant to compare something else, the most likely intended pairings are:\n\n- **The quantum pipeline in 115 vs. the quantum watermarking cited in 61** — but 61 only cites that work, so a real comparison would need the cited Nejad et al. paper, not document 61.\n- **Error-resilience/robustness mechanisms** in the two papers, which is what both actually do address (115 via ensemble robustness against deepfake detection attacks; 61 via collision-free watermark embedding). That's a meaningful comparison, just not a QEC one.\n\nIf you can confirm which documents you intended, or whether one of the IDs is a transcription error, I can retrieve and compare the relevant mechanism.",
+      "expected_chunk_ids": [],
+      "evidence": [
+        {
+          "document_id": 115,
+          "chunk_id": 14704,
+          "page_start": 4,
+          "page_end": 4
+        },
+        {
+          "document_id": 115,
+          "chunk_id": 14705,
+          "page_start": 4,
+          "page_end": 4
+        },
+        {
+          "document_id": 115,
+          "chunk_id": 14703,
+          "page_start": 4,
+          "page_end": 4
+        },
+        {
+          "document_id": 115,
+          "chunk_id": 14657,
+          "page_start": 1,
+          "page_end": 1
+        },
+        {
+          "document_id": 115,
+          "chunk_id": 14670,
+          "page_start": 1,
+          "page_end": 1
+        },
+        {
+          "document_id": 61,
+          "chunk_id": 5548,
+          "page_start": 2,
+          "page_end": 2
+        },
+        {
+          "document_id": 61,
+          "chunk_id": 5804,
+          "page_start": 13,
+          "page_end": 13
+        }
+      ],
+      "citation_audit": {
+        "total_claims": 7,
+        "supported": 7,
+        "unsupported": 0,
+        "page_mismatched": 0,
+        "has_any_citation": true
+      },
+      "verification": null,
+      "tool_calls": [
+        {
+          "name": "search_papers",
+          "status": "success",
+          "elapsed_ms": 8.422299986705184,
+          "error_type": null
+        },
+        {
+          "name": "search_papers",
+          "status": "success",
+          "elapsed_ms": 9.289600187912583,
+          "error_type": null
+        },
+        {
+          "name": "search_chunks",
+          "status": "success",
+          "elapsed_ms": 8.320699911564589,
+          "error_type": null
+        },
+        {
+          "name": "search_chunks",
+          "status": "success",
+          "elapsed_ms": 12.245799880474806,
+          "error_type": null
+        },
+        {
+          "name": "search_chunks",
+          "status": "success",
+          "elapsed_ms": 21.619500126689672,
+          "error_type": null
+        },
+        {
+          "name": "search_chunks",
+          "status": "success",
+          "elapsed_ms": 18.16999982111156,
+          "error_type": null
+        },
+        {
+          "name": "search_chunks",
+          "status": "success",
+          "elapsed_ms": 8.895499864593148,
+          "error_type": null
+        },
+        {
+          "name": "search_chunks",
+          "status": "success",
+          "elapsed_ms": 10.430699912831187,
+          "error_type": null
+        },
+        {
+          "name": "search_chunks",
+          "status": "success",
+          "elapsed_ms": 15.910800080746412,
+          "error_type": null
+        },
+        {
+          "name": "search_chunks",
+          "status": "success",
+          "elapsed_ms": 21.97970007546246,
+          "error_type": null
+        },
+        {
+          "name": "get_evidence",
+          "status": "limit_exceeded",
+          "elapsed_ms": 0.002699904143810272,
+          "error_type": null
+        },
+        {
+          "name": "get_evidence",
+          "status": "limit_exceeded",
+          "elapsed_ms": 0.00090012326836586,
+          "error_type": null
+        }
+      ],
+      "llm_calls": 7,
+      "input_tokens": 15699,
+      "output_tokens": 2268,
+      "total_tokens": 17967,
+      "latency_ms": 13635.616999818012,
+      "auto_abstained": false,
+      "reference_answer_points": [],
+      "http_status": 200,
+      "cited_document_ids": [
+        61,
+        115
+      ]
+    }
+  ],
+  "budget_usage": {
+    "n_cases_recorded": 2,
+    "llm_calls": 12,
+    "input_tokens": 29111,
+    "output_tokens": 3993,
+    "total_tokens": 33104
+  },
+  "cost": {
+    "known_usage": {
+      "n_cases_recorded": 2,
+      "llm_calls": 12,
+      "input_tokens": 29111,
+      "output_tokens": 3993,
+      "total_tokens": 33104
+    },
+    "estimated_cost_cny": 0.08218,
+    "estimate_only": true,
+    "note": "estimated_cost_cny 按运行时单价估算（若配置），非 Provider 实际账单；known_usage 为逐题记录的已发生用量。"
+  }
+}

@@ -1,0 +1,322 @@
+{
+  "report_kind": "derived_report",
+  "generator_version": "agent-quality-report/1",
+  "generated_at": "2026-11-23T11:10:01+00:00",
+  "meta": {
+    "evaluation_run_id": "aq-20261123-190845",
+    "mode": "recompute",
+    "source_mode": "real",
+    "provider_invoked": false,
+    "dataset_version": "v2-m6a-smoke",
+    "dataset_sha256": "ea12f77f22ecd937432b74521dcd9bc87a682dae32e3ec1a01b8e9369f1c9b29",
+    "git_commit": "20ce209de67115d6870280385c575f7ed62ee7cc",
+    "provider": "deepseek",
+    "model": "deepseek-flash"
+  },
+  "execution": {
+    "n_planned": 2,
+    "n_executed": 2,
+    "n_skipped": 0,
+    "skip_reason": null,
+    "config": {
+      "allow_paid_calls": true,
+      "delay_seconds": 1.0,
+      "max_questions": 2,
+      "max_total_tokens": 200000,
+      "max_llm_calls": 20,
+      "max_estimated_cost_cny": 5.0,
+      "price_input_cny_per_1m": 2.0,
+      "price_output_cny_per_1m": 6.0
+    },
+    "started_at": "2026-11-23T11:08:45+00:00",
+    "finished_at": "2026-11-23T11:09:12+00:00"
+  },
+  "metrics": {
+    "n_runs": 2,
+    "n_evaluable": 2,
+    "retrieval": {
+      "questions": 2,
+      "questions_with_anchors": 1,
+      "anchors_expected": 2,
+      "anchors_hit": 1,
+      "evidence_recall_macro": 0.5,
+      "evidence_recall_micro": 0.5,
+      "evidence_hit_rate": 0,
+      "evidence_count_mean": 7,
+      "unique_chunk_count_mean": 7,
+      "retrieval_latency_p50_ms": 135.2845998480916,
+      "retrieval_latency_p95_ms": 246.69070006348193,
+      "reportable": false
+    },
+    "citation": {
+      "answers_with_audit": 2,
+      "answers_with_citations": 2,
+      "total_claims": 19,
+      "supported_claims": 19,
+      "unsupported_claims": 0,
+      "page_mismatched_claims": 0,
+      "citation_validity": {
+        "numerator": 19,
+        "denominator": 19,
+        "rate": 1.0,
+        "reportable": true
+      },
+      "citation_source_accuracy": {
+        "numerator": 19,
+        "denominator": 19,
+        "rate": 1.0,
+        "reportable": true
+      },
+      "page_accuracy": {
+        "numerator": 19,
+        "denominator": 19,
+        "rate": 1.0,
+        "reportable": true
+      },
+      "verification": {
+        "quote_verified": 0,
+        "page_mismatch": 0,
+        "quote_mismatch": 0,
+        "evidence_not_found": 0,
+        "quote_verified_rate": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null,
+          "reportable": false
+        }
+      }
+    },
+    "answer_auto": {
+      "claim_support_rate": null,
+      "answer_completeness": {
+        "numerator": 1.0,
+        "denominator": 1,
+        "rate": 1.0,
+        "reportable": false
+      },
+      "behavior_accuracy_auto": {
+        "numerator": 1,
+        "denominator": 2,
+        "rate": 0.5,
+        "reportable": false
+      },
+      "false_abstention_rate": {
+        "numerator": 0,
+        "denominator": 1,
+        "rate": 0.0,
+        "reportable": false
+      },
+      "abstention_rate_on_unanswerable": {
+        "numerator": 0,
+        "denominator": 1,
+        "rate": 0.0,
+        "reportable": false
+      },
+      "unsupported_answer_rate": {
+        "numerator": 0,
+        "denominator": 2,
+        "rate": 0.0,
+        "reportable": false
+      },
+      "by_expected_behavior": {
+        "answer": {
+          "questions": 1,
+          "auto_scored": 1,
+          "auto_correct": 1
+        },
+        "abstain": {
+          "questions": 1,
+          "auto_scored": 1,
+          "auto_correct": 0
+        }
+      }
+    },
+    "engineering": {
+      "n_runs": 2,
+      "n_evaluable": 2,
+      "n_engineering_failure": 0,
+      "tool_calls_total": 23,
+      "tool_calls_per_run": 11.5,
+      "tool_success_rate": {
+        "numerator": 20,
+        "denominator": 23,
+        "rate": 0.8695652173913043,
+        "reportable": true
+      },
+      "llm_calls_total": 12,
+      "llm_calls_per_run": 6.0,
+      "input_tokens_total": 29111,
+      "output_tokens_total": 3993,
+      "total_tokens": 33104,
+      "total_tokens_per_run": 16552.0,
+      "latency_p50_ms": 10139.943199930713,
+      "latency_p95_ms": 13635.616999818012,
+      "status_counts": {
+        "forced_answer": 2
+      },
+      "error_type_counts": {}
+    }
+  },
+  "engineering": {
+    "n_runs": 2,
+    "n_evaluable": 2,
+    "n_engineering_failure": 0,
+    "tool_calls_total": 23,
+    "tool_calls_per_run": 11.5,
+    "tool_success_rate": {
+      "numerator": 20,
+      "denominator": 23,
+      "rate": 0.8695652173913043,
+      "reportable": true
+    },
+    "llm_calls_total": 12,
+    "llm_calls_per_run": 6.0,
+    "input_tokens_total": 29111,
+    "output_tokens_total": 3993,
+    "total_tokens": 33104,
+    "total_tokens_per_run": 16552.0,
+    "latency_p50_ms": 10139.943199930713,
+    "latency_p95_ms": 13635.616999818012,
+    "status_counts": {
+      "forced_answer": 2
+    },
+    "error_type_counts": {}
+  },
+  "diagnostics": {
+    "n_cases": 2,
+    "counts_by_primary": {
+      "engineering": 0,
+      "retrieval": 1,
+      "citation": 0,
+      "semantic": 0,
+      "none": 0,
+      "not_evaluated": 1
+    },
+    "failure_layers": [
+      "engineering",
+      "retrieval",
+      "citation",
+      "semantic"
+    ],
+    "layers": {
+      "engineering": {
+        "sample_count": 0,
+        "primary_reason_distribution": {},
+        "all_reason_distribution": {},
+        "representative_samples": [],
+        "selection_rule": "按 case_id 升序、失败原因代码升序排序后取前 5；不随机、不依赖输入顺序。"
+      },
+      "retrieval": {
+        "sample_count": 1,
+        "primary_reason_distribution": {
+          "retrieval_missed_anchor": 1
+        },
+        "all_reason_distribution": {
+          "retrieval_missed_anchor": 1
+        },
+        "representative_samples": [
+          {
+            "case_id": "c1-001",
+            "category": "single_paper_fact",
+            "primary_failure_layer": "retrieval",
+            "primary_reason_codes": [
+              "retrieval_missed_anchor"
+            ],
+            "failure_reason_codes": [
+              "retrieval_missed_anchor"
+            ],
+            "audit_evidence": [
+              "evidence_recall=1/2",
+              "expected_anchors=2",
+              "returned_unique_chunks=7"
+            ],
+            "record_reference": "runs[]#case_id=c1-001"
+          }
+        ],
+        "selection_rule": "按 case_id 升序、失败原因代码升序排序后取前 5；不随机、不依赖输入顺序。"
+      },
+      "citation": {
+        "sample_count": 0,
+        "primary_reason_distribution": {},
+        "all_reason_distribution": {},
+        "representative_samples": [],
+        "selection_rule": "按 case_id 升序、失败原因代码升序排序后取前 5；不随机、不依赖输入顺序。"
+      },
+      "semantic": {
+        "sample_count": 0,
+        "primary_reason_distribution": {},
+        "all_reason_distribution": {},
+        "representative_samples": [],
+        "selection_rule": "按 case_id 升序、失败原因代码升序排序后取前 5；不随机、不依赖输入顺序。"
+      },
+      "none": {
+        "sample_count": 0,
+        "primary_reason_distribution": {},
+        "all_reason_distribution": {},
+        "representative_samples": [],
+        "selection_rule": "按 case_id 升序、失败原因代码升序排序后取前 5；不随机、不依赖输入顺序。"
+      },
+      "not_evaluated": {
+        "sample_count": 1,
+        "primary_reason_distribution": {},
+        "all_reason_distribution": {},
+        "representative_samples": [
+          {
+            "case_id": "c4-001",
+            "category": "unanswerable",
+            "primary_failure_layer": "not_evaluated",
+            "primary_reason_codes": [],
+            "failure_reason_codes": [],
+            "audit_evidence": [
+              "primary=not_evaluated; evaluation_status=not_evaluated",
+              "not_evaluated_reasons=['semantic_missing_review']"
+            ],
+            "record_reference": "runs[]#case_id=c4-001"
+          }
+        ],
+        "selection_rule": "按 case_id 升序、失败原因代码升序排序后取前 5；不随机、不依赖输入顺序。"
+      }
+    },
+    "selection_rule": "按 case_id 升序、失败原因代码升序排序后取前 5；不随机、不依赖输入顺序。",
+    "deterministic": true,
+    "limitations": [
+      "语义层只使用人工审核结果，未审核样本记为 not_evaluated；",
+      "none 仅表示适用且必需的检查全部通过，不代表 Agent 具备普遍正确性；",
+      "摘要只含计数与记录引用，不含论文正文、答案原文、密钥或模型内部推理；",
+      "not_evaluated 是状态占位，不是失败层，聚合时单列。"
+    ]
+  },
+  "review": {
+    "available": false,
+    "reason": "未提供人审 CSV：语义层指标不可用，未审核样本记 not_evaluated",
+    "progress": null,
+    "semantic_quality": null,
+    "coverage": null
+  },
+  "cost": {
+    "known_usage": {
+      "n_cases_recorded": 2,
+      "llm_calls": 12,
+      "input_tokens": 29111,
+      "output_tokens": 3993,
+      "total_tokens": 33104
+    },
+    "estimated_cost_cny": 0.08218,
+    "estimate_only": true,
+    "note": "estimated_cost_cny 按运行时单价估算（若配置），非 Provider 实际账单；known_usage 为逐题记录的已发生用量。"
+  },
+  "limitations": [
+    "answer_completeness（自动列）是字符串级弱代理，不代表语义完整；人工语义正确率只看 review.semantic_quality",
+    "n < 10 的比率只报计数（reportable=false），不报百分比",
+    "0/0 的比率记 n/a，不写 0.0",
+    "P95 为 nearest-rank 真实观测值，不插值",
+    "工程失败（llm_* / budget_exceeded / planning_failed）不进入业务指标分母",
+    "未审核 / 不可判定（uncertain）/ 不适用（not_applicable）单列，不默认成功",
+    "语义层只使用人工审核结果，未审核样本记为 not_evaluated；",
+    "none 仅表示适用且必需的检查全部通过，不代表 Agent 具备普遍正确性；",
+    "摘要只含计数与记录引用，不含论文正文、答案原文、密钥或模型内部推理；",
+    "not_evaluated 是状态占位，不是失败层，聚合时单列。",
+    "同一快照、相同人审记录与相同 generator 版本产出核心内容一致的报告；generated_at 为唯一非确定性字段，位于顶层，对比时剔除。"
+  ],
+  "source_snapshot_path": "evaluation/results/agent_quality_aq-20261123-190845.json"
+}

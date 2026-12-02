@@ -27,7 +27,8 @@ class MockLLMAdapter:
 
         self.calls.append({
             "messages": list(messages),
-            "tools": list(tools),
+            # tools=None 表示收尾作答（不提供工具），与空列表同义记录。
+            "tools": list(tools or []),
         })
 
         if not self._responses:

@@ -172,7 +172,11 @@ def test_http_returns_200_when_budget_exceeded(client, monkeypatch):
 
     monkeypatch.setattr(
         "app.api.agent.get_settings",
-        lambda: SimpleNamespace(AGENT_MAX_TOTAL_TOKENS=1),
+        lambda: SimpleNamespace(
+            AGENT_MAX_TOTAL_TOKENS=1,
+            AGENT_MAX_TOOL_CALLS=10,
+            AGENT_MAX_LLM_CALLS=8,
+        ),
     )
 
     app.dependency_overrides[get_llm_adapter] = (

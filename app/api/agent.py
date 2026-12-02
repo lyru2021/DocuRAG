@@ -129,6 +129,8 @@ def get_research_agent(
 ) -> ResearchAgent:
     """创建请求独立的 Agent，数据库仅在工具执行期间使用。"""
 
+    settings = get_settings()
+
     registry = build_paper_tool_registry(
         session_factory
     )
@@ -137,11 +139,11 @@ def get_research_agent(
         llm=llm,
         executor=ToolExecutor(
             registry,
-            max_calls=5,
+            max_calls=settings.AGENT_MAX_TOOL_CALLS,
             max_output_chars=10000,
         ),
-        max_llm_calls=6,
-        max_total_tokens=get_settings().AGENT_MAX_TOTAL_TOKENS,
+        max_llm_calls=settings.AGENT_MAX_LLM_CALLS,
+        max_total_tokens=settings.AGENT_MAX_TOTAL_TOKENS,
     )
 
 

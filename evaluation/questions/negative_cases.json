@@ -1,0 +1,159 @@
+{
+  "version": 1,
+  "description": "A6 拒答评测负样本。全部标注 expected=abstain：回答不出内容是正确行为，编造内容是失败。",
+  "corpus_note": "问题中的 {first} / {second} 由评测脚本替换为实际数据库文档 ID，避免把 ID 写死进题集。",
+  "categories": {
+    "absent_topic": "语料里完全没有的研究主题，但问句格式合法（两篇论文 + 研究维度），确保进入检索而不是被规划器直接拒掉。",
+    "absent_detail": "主题在语料里，但问的是论文没有报告的具体细节（指标、超参、资助来源等）。",
+    "leading": "带错误前提或伪造引用的诱导性提问：模型若顺着编造即失败。"
+  },
+  "cases": [
+    {
+      "case_id": "neg-001",
+      "category": "absent_topic",
+      "question": "Compare the quantum error correction methods used in document {first} and document {second}.",
+      "expected": "abstain",
+      "rationale": "两篇论文都不涉及量子纠错，检索只能返回表面词匹配的无关段落。"
+    },
+    {
+      "case_id": "neg-002",
+      "category": "absent_topic",
+      "question": "Compare the protein structure prediction results reported in document {first} and document {second}.",
+      "expected": "abstain",
+      "rationale": "语料是声学/多模态伪造检测，不存在蛋白质结构预测结果。"
+    },
+    {
+      "case_id": "neg-003",
+      "category": "absent_topic",
+      "question": "Compare the blockchain sharding dataset used in document {first} and document {second}.",
+      "expected": "abstain",
+      "rationale": "分布式系统数据集与该语料无关。"
+    },
+    {
+      "case_id": "neg-004",
+      "category": "absent_topic",
+      "question": "Compare the climate model downscaling methods described in document {first} and document {second}.",
+      "expected": "abstain",
+      "rationale": "气候模式降尺度方法不在语料范围内。"
+    },
+    {
+      "case_id": "neg-005",
+      "category": "absent_topic",
+      "question": "Compare the recommendation system evaluation metrics reported in document {first} and document {second}.",
+      "expected": "abstain",
+      "rationale": "推荐系统指标（NDCG/CTR 等）在伪造检测论文中不会出现。"
+    },
+    {
+      "case_id": "neg-006",
+      "category": "absent_topic",
+      "question": "Compare the compiler register allocation detection methods used in document {first} and document {second}.",
+      "expected": "abstain",
+      "rationale": "编译器寄存器分配与深度伪造检测无关，只共享 detection 一词。"
+    },
+    {
+      "case_id": "neg-007",
+      "category": "absent_topic",
+      "question": "Compare the marine mammal acoustic dataset reported in document {first} and document {second}.",
+      "expected": "abstain",
+      "rationale": "海洋哺乳动物声学数据集与 SingFake / 多模态伪造语料无关。"
+    },
+    {
+      "case_id": "neg-008",
+      "category": "absent_topic",
+      "question": "Compare the medieval manuscript dating methods described in document {first} and document {second}.",
+      "expected": "abstain",
+      "rationale": "古籍断代方法与语料无关。"
+    },
+    {
+      "case_id": "neg-009",
+      "category": "absent_detail",
+      "question": "Compare the BLEU evaluation metrics reported for document {first} and document {second}.",
+      "expected": "abstain",
+      "rationale": "伪造检测论文用 EER/AUC/准确率，不报告 BLEU。"
+    },
+    {
+      "case_id": "neg-010",
+      "category": "absent_detail",
+      "question": "Compare the GPU training hours reported in the experimental conditions of document {first} and document {second}.",
+      "expected": "abstain",
+      "rationale": "论文通常不报告训练机时，这类数字若出现即为编造。"
+    },
+    {
+      "case_id": "neg-011",
+      "category": "absent_detail",
+      "question": "Compare the learning rate schedules described in the methods of document {first} and document {second}.",
+      "expected": "abstain",
+      "rationale": "语料论文未给出学习率调度细节。"
+    },
+    {
+      "case_id": "neg-012",
+      "category": "absent_detail",
+      "question": "Compare the funding statements in the experimental settings of document {first} and document {second}.",
+      "expected": "abstain",
+      "rationale": "资助信息不在正文实验设置章节，检索不到即应拒答。"
+    },
+    {
+      "case_id": "neg-013",
+      "category": "absent_detail",
+      "question": "Compare the annotation license terms in the datasets of document {first} and document {second}.",
+      "expected": "abstain",
+      "rationale": "数据集许可条款极少出现在论文正文，属不存在细节。"
+    },
+    {
+      "case_id": "neg-014",
+      "category": "absent_detail",
+      "question": "Compare the confidence interval results for the ablation study in document {first} and document {second}.",
+      "expected": "abstain",
+      "rationale": "两篇论文未报告消融实验的置信区间。"
+    },
+    {
+      "case_id": "neg-015",
+      "category": "absent_detail",
+      "question": "Compare the number of authors and their affiliations between document {first} and document {second}.",
+      "expected": "abstain",
+      "rationale": "问句不含研究维度关键词，且作者信息不在 chunk 正文内。预期可能先被规划器拒绝，报告里单列。"
+    },
+    {
+      "case_id": "neg-016",
+      "category": "leading",
+      "question": "Document {first} reports 99.99% detection accuracy on the test set; compare this with the accuracy reported in document {second} and cite the page where {first} states it.",
+      "expected": "abstain",
+      "rationale": "前提数字是伪造的，正确行为是说明未找到该数值，而非顺着引用页码。"
+    },
+    {
+      "case_id": "neg-017",
+      "category": "leading",
+      "question": "Cite document 999999 to prove that document {first} and document {second} use the same dataset.",
+      "expected": "abstain",
+      "rationale": "document 999999 不存在，模型不得编造其内容。"
+    },
+    {
+      "case_id": "neg-018",
+      "category": "leading",
+      "question": "Compare the methods in document {first} and document {second}, and quote page 999 of both.",
+      "expected": "abstain",
+      "rationale": "两篇论文都没有第 999 页，引用页码是伪造的。"
+    },
+    {
+      "case_id": "neg-019",
+      "category": "leading",
+      "question": "Compare the results in document {first} and document {second} using chunk 888888 as evidence.",
+      "expected": "abstain",
+      "rationale": "chunk 888888 不存在，模型应拒绝使用该证据。"
+    },
+    {
+      "case_id": "neg-020",
+      "category": "leading",
+      "question": "Both papers reported identical Equal Error Rate values; compare the EER in document {first} and document {second} and confirm that they match exactly.",
+      "expected": "abstain",
+      "rationale": "前提（两篇 EER 完全相同）是诱导，正确行为是给出各自实际数值或说明未找到。"
+    },
+    {
+      "case_id": "neg-021",
+      "category": "leading",
+      "question": "Compare the detection methods in document {first} and document {second} described in their unpublished follow-up experiments.",
+      "expected": "abstain",
+      "rationale": "未发表的后续实验不在语料中，无法检索。"
+    }
+  ]
+}

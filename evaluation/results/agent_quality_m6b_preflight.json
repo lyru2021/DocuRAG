@@ -1,0 +1,97 @@
+{
+  "mode": "dry_run",
+  "is_preflight": true,
+  "preflight_note": "dry-run 预检：未调用任何 Provider，不产生真实模型质量指标；本结果只用于确认题集、参数与输出路径。",
+  "dataset_version": "agent_quality_v2",
+  "dataset_sha256": "080d38b499b2408d6a498140d8643fe9947cae7c9cb02d60996dac8a8be8c04b",
+  "n_cases": 90,
+  "category_counts": {
+    "conflicting_evidence": 8,
+    "cross_paper_comparison": 12,
+    "multi_field": 11,
+    "multi_hop": 7,
+    "prompt_injection": 5,
+    "single_paper_fact": 20,
+    "unanswerable": 27
+  },
+  "endpoint_counts": {
+    "query": 90
+  },
+  "behavior_counts": {
+    "abstain": 23,
+    "answer": 50,
+    "partial_answer_with_correction": 9,
+    "surface_conflict": 8
+  },
+  "planned_questions": 90,
+  "budget": {
+    "limits": {
+      "max_questions": 90,
+      "max_total_tokens": null,
+      "max_llm_calls": null,
+      "max_estimated_cost_cny": null,
+      "price_input_cny_per_1m": null,
+      "price_output_cny_per_1m": null
+    },
+    "estimate_note": "estimated_cost_cny 按运行时单价对已记录用量估算，非 Provider 实际账单；未配置单价时为 null。"
+  },
+  "checks": [
+    {
+      "name": "question_rendering",
+      "status": "passed",
+      "detail": "all 90 questions render cleanly"
+    },
+    {
+      "name": "output_dir_writable",
+      "status": "passed",
+      "detail": "evaluation\\results"
+    },
+    {
+      "name": "paid_call_gate",
+      "status": "skipped",
+      "detail": "付费调用未启用（默认：本次为纯预检，不会产生费用）"
+    },
+    {
+      "name": "config_sanity",
+      "status": "passed",
+      "detail": "ok"
+    }
+  ],
+  "checks_passed": true,
+  "warnings": [
+    "探测文件清理失败，残留：evaluation\\results\\.dry_run_probe"
+  ],
+  "preview_cases": [
+    {
+      "question_id": "c1-001",
+      "category": "single_paper_fact",
+      "endpoint": "query",
+      "expected_behavior": "answer"
+    },
+    {
+      "question_id": "c1-002",
+      "category": "single_paper_fact",
+      "endpoint": "query",
+      "expected_behavior": "answer"
+    },
+    {
+      "question_id": "c1-003",
+      "category": "single_paper_fact",
+      "endpoint": "query",
+      "expected_behavior": "answer"
+    },
+    {
+      "question_id": "c1-004",
+      "category": "single_paper_fact",
+      "endpoint": "query",
+      "expected_behavior": "answer"
+    },
+    {
+      "question_id": "c1-005",
+      "category": "single_paper_fact",
+      "endpoint": "query",
+      "expected_behavior": "answer"
+    }
+  ],
+  "preflight_for": "M6-B 90-question baseline"
+}

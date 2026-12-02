@@ -63,6 +63,15 @@ class Settings(BaseSettings):
     # 单轮 Agent 对话的 token 硬预算；超过后不再发起新的模型调用。
     AGENT_MAX_TOTAL_TOKENS: int = Field(default=60000, ge=1)
 
+    # Agent 循环护栏：工具调用总数与模型轮数上限。
+    # DeepSeek 实测每轮要消耗 2-3 次工具调用（search_papers 常被并排
+    # 调两次），写死的 5 次会让正常问题也终止在 tool_limit_exceeded；
+    # 10 次只防死循环，真正的成本上限由 AGENT_MAX_TOTAL_TOKENS 承担。
+    AGENT_MAX_TOOL_CALLS: int = Field(default=10, ge=1)
+
+    # 模型调用轮数上限；每一轮执行一批工具调用后回到模型。
+    AGENT_MAX_LLM_CALLS: int = Field(default=8, ge=1)
+
     model_config = SettingsConfigDict(
         env_file=os.getenv("ENV_FILE", ".env"),
         env_file_encoding="utf-8",

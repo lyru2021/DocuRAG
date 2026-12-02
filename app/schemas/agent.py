@@ -43,6 +43,8 @@ class AgentQueryResponse(BaseModel):
         "llm_protocol_error",
         "tool_batch_limit_exceeded",
         "budget_exceeded",
+        # 预算耗尽后基于已收集证据的强制收尾作答（不提供工具）。
+        "forced_answer",
     ]
     answer: str | None
     llm_calls: int

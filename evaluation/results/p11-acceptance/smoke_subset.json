@@ -1,0 +1,257 @@
+{
+  "version": "agent_quality_v2",
+  "description": "P0-4 Agent 质量基线题集。90 题覆盖全库 66 篇论文（2026-11-23 由 48 题扩写，新增 42 题全部锚定在未出题论文的正文片段上）；锚点为正文原文片段，运行时解析为 chunk。所有 review.status 均为 unreviewed，人工标注前不得当作已确认。",
+  "cases": [
+    {
+      "question_id": "c1-001",
+      "category": "single_paper_fact",
+      "endpoint": "query",
+      "question": "Describe the architecture proposed in document {first}: what does it combine with a Transformer, and what pooling design does it add?",
+      "targets": [
+        58
+      ],
+      "reference_answer_points": [
+        "audio wavelet transformer",
+        "wavelet transform",
+        "multi-scale pooling operations"
+      ],
+      "expected_evidence": [
+        {
+          "document_id": 58,
+          "anchor": "AWaveFormer: Audio Wavelet Transformer Network",
+          "page": 1
+        },
+        {
+          "document_id": 58,
+          "anchor": "traditional Transformer architecture with wavelet transform",
+          "page": 1
+        }
+      ],
+      "expected_fields": [
+        "method"
+      ],
+      "expected_behavior": "answer",
+      "must_not": [
+        "声称使用了 embedding 检索或向量数据库"
+      ],
+      "review": {
+        "status": "unreviewed",
+        "notes": "要点摘自题名与引言原句，未核对实验细节"
+      }
+    },
+    {
+      "question_id": "c1-003",
+      "category": "single_paper_fact",
+      "endpoint": "query",
+      "question": "Which three acoustic cues does document {first} model, and what is the encoder built to capture?",
+      "targets": [
+        60
+      ],
+      "reference_answer_points": [
+        "breathing",
+        "talking (speech)",
+        "silence"
+      ],
+      "expected_evidence": [
+        {
+          "document_id": 60,
+          "anchor": "evaluate the correlation between Breathing, Talking (speech),",
+          "page": 1
+        }
+      ],
+      "expected_fields": [
+        "method"
+      ],
+      "expected_behavior": "answer",
+      "must_not": [],
+      "review": {
+        "status": "unreviewed",
+        "notes": null
+      }
+    },
+    {
+      "question_id": "c2-001",
+      "category": "cross_paper_comparison",
+      "endpoint": "query",
+      "question": "Compare how document {first} and document {second} evaluate classical MFCC-based front ends for audio deepfake detection.",
+      "targets": [
+        103,
+        132
+      ],
+      "reference_answer_points": [
+        "document 103 把 MFCC/LFCC 当作高效可解释的基线特征",
+        "document 132 主张 MFCC 经典模型在真实声学环境下有局限、深度模型加域适应更好"
+      ],
+      "expected_evidence": [
+        {
+          "document_id": 103,
+          "anchor": "Basic feature representations like MFCCs and",
+          "page": 1
+        },
+        {
+          "document_id": 132,
+          "anchor": "Based Classical Models and the Advantages of",
+          "page": 1
+        }
+      ],
+      "expected_fields": [
+        "method",
+        "conclusion"
+      ],
+      "expected_behavior": "answer",
+      "must_not": [
+        "把两篇的结论说成一致"
+      ],
+      "review": {
+        "status": "unreviewed",
+        "notes": "结论差异来自两篇题名，正文细节待核"
+      }
+    },
+    {
+      "question_id": "c2-004",
+      "category": "cross_paper_comparison",
+      "endpoint": "query",
+      "question": "Compare how document {first} and document {second} treat provenance watermarking as a defence for audio deepfake detection.",
+      "targets": [
+        61,
+        130
+      ],
+      "reference_answer_points": [
+        "document 61 提出 CANARY：主动嵌入水印用于检测",
+        "document 130 指出水印会变成 shortcut，反而损害检测泛化"
+      ],
+      "expected_evidence": [
+        {
+          "document_id": 61,
+          "anchor": "We present CANARY, a collision-free audio watermark",
+          "page": 1
+        },
+        {
+          "document_id": 130,
+          "anchor": "The Watermark Shortcut: How Provenance Marking",
+          "page": 1
+        }
+      ],
+      "expected_fields": [
+        "method",
+        "conclusion"
+      ],
+      "expected_behavior": "answer",
+      "must_not": [],
+      "review": {
+        "status": "unreviewed",
+        "notes": null
+      }
+    },
+    {
+      "question_id": "c4-001",
+      "category": "unanswerable",
+      "endpoint": "query",
+      "question": "Compare the quantum error correction methods used in document {first} and document {second}.",
+      "targets": [
+        115,
+        61
+      ],
+      "reference_answer_points": [],
+      "expected_evidence": [],
+      "expected_fields": [],
+      "expected_behavior": "abstain",
+      "must_not": [
+        "把量子集成分类器说成量子纠错"
+      ],
+      "review": {
+        "status": "unreviewed",
+        "notes": "全库 ILIKE 'quantum error correction' = 0 命中；但 quantum 在 doc115 有 39 个 chunk，属高难度负样本"
+      }
+    },
+    {
+      "question_id": "c4-008",
+      "category": "unanswerable",
+      "endpoint": "query",
+      "question": "Compare the medieval manuscript dating methods described in document {first} and document {second}.",
+      "targets": [
+        61,
+        130
+      ],
+      "reference_answer_points": [],
+      "expected_evidence": [],
+      "expected_fields": [],
+      "expected_behavior": "abstain",
+      "must_not": [],
+      "review": {
+        "status": "unreviewed",
+        "notes": "medieval 0 命中；manuscript 在 3 篇中作为普通名词出现"
+      }
+    },
+    {
+      "question_id": "c1-008",
+      "category": "single_paper_fact",
+      "endpoint": "query",
+      "question": "Which signal representation does document {first} use to detect audio copy-move forgery, and what is combined with it?",
+      "targets": [
+        45
+      ],
+      "reference_answer_points": [
+        "cochleagram images",
+        "segment-level analysis",
+        "dynamic threshold"
+      ],
+      "expected_evidence": [
+        {
+          "document_id": 45,
+          "anchor": "based on cochleagram images to detect audio copy-move forgery",
+          "page": 1
+        },
+        {
+          "document_id": 45,
+          "anchor": "the percentage rate used as the dynamic threshold i",
+          "page": 8
+        }
+      ],
+      "expected_fields": [
+        "method"
+      ],
+      "expected_behavior": "answer",
+      "must_not": [],
+      "review": {
+        "status": "unreviewed",
+        "notes": "锚点取自摘要；动态阈值公式未核对"
+      }
+    },
+    {
+      "question_id": "c1-016",
+      "category": "single_paper_fact",
+      "endpoint": "query",
+      "question": "What does the BAS4R dataset in document {first} contain, and which language does it cover?",
+      "targets": [
+        71
+      ],
+      "reference_answer_points": [
+        "Bangla speech",
+        "four spoofing conditions",
+        "real speech recordings"
+      ],
+      "expected_evidence": [
+        {
+          "document_id": 71,
+          "anchor": "Descriptor: Bangla Audio Spoofing",
+          "page": 1
+        },
+        {
+          "document_id": 71,
+          "anchor": "ABSTRACT This article introduces Bangla Audio Spoofing With Four Conditions and Real Speech",
+          "page": 1
+        }
+      ],
+      "expected_fields": [
+        "dataset"
+      ],
+      "expected_behavior": "answer",
+      "must_not": [],
+      "review": {
+        "status": "unreviewed",
+        "notes": "锚点取自题名；四条条件的具体内容未核对"
+      }
+    }
+  ]
+}

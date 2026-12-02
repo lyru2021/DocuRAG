@@ -1,0 +1,312 @@
+[
+  {
+    "query_id": "c1-001:a0:A",
+    "group": "A",
+    "mode": "literal",
+    "case_id": "c1-001",
+    "target_chunk_id": 4739,
+    "candidate_chunk_ids": [
+      4739,
+      4765,
+      4818,
+      4847,
+      4889,
+      4933,
+      4969
+    ],
+    "ranked_chunk_ids": [
+      4739,
+      4765,
+      4818,
+      4847,
+      4889,
+      4933,
+      4969
+    ],
+    "elapsed_ms": 69.25450800000021,
+    "sql_queries": 1,
+    "tool_calls": 1,
+    "pool_full": false,
+    "error_type": null
+  },
+  {
+    "query_id": "c1-001:a0:A",
+    "group": "A",
+    "mode": "fts",
+    "case_id": "c1-001",
+    "target_chunk_id": 4739,
+    "candidate_chunk_ids": [
+      4818,
+      4739,
+      4765,
+      4847,
+      4889,
+      4933,
+      4969
+    ],
+    "ranked_chunk_ids": [
+      4818,
+      4739,
+      4765,
+      4847,
+      4889,
+      4933,
+      4969
+    ],
+    "elapsed_ms": 21.850002000007862,
+    "sql_queries": 1,
+    "tool_calls": 1,
+    "pool_full": false,
+    "error_type": null
+  },
+  {
+    "query_id": "c1-001:a0:A",
+    "group": "A",
+    "mode": "hybrid",
+    "case_id": "c1-001",
+    "target_chunk_id": 4739,
+    "candidate_chunk_ids": [
+      4739,
+      4765,
+      4818,
+      4847,
+      4889,
+      4933,
+      4969
+    ],
+    "ranked_chunk_ids": [
+      4739,
+      4818,
+      4765,
+      4847,
+      4889,
+      4933,
+      4969
+    ],
+    "elapsed_ms": 6.6052009999850725,
+    "sql_queries": 2,
+    "tool_calls": 1,
+    "pool_full": false,
+    "error_type": null
+  },
+  {
+    "query_id": "c1-001:a0:B",
+    "group": "B",
+    "mode": "literal",
+    "case_id": "c1-001",
+    "target_chunk_id": 4739,
+    "candidate_chunk_ids": [],
+    "ranked_chunk_ids": [],
+    "elapsed_ms": 2.547500000019909,
+    "sql_queries": 1,
+    "tool_calls": 1,
+    "pool_full": false,
+    "error_type": null
+  },
+  {
+    "query_id": "c1-001:a0:B",
+    "group": "B",
+    "mode": "fts",
+    "case_id": "c1-001",
+    "target_chunk_id": 4739,
+    "candidate_chunk_ids": [
+      4818,
+      4739,
+      4765,
+      4847,
+      4889,
+      4933,
+      4969
+    ],
+    "ranked_chunk_ids": [
+      4818,
+      4739,
+      4765,
+      4847,
+      4889,
+      4933,
+      4969
+    ],
+    "elapsed_ms": 2.59570100001838,
+    "sql_queries": 1,
+    "tool_calls": 1,
+    "pool_full": false,
+    "error_type": null
+  },
+  {
+    "query_id": "c1-001:a0:B",
+    "group": "B",
+    "mode": "hybrid",
+    "case_id": "c1-001",
+    "target_chunk_id": 4739,
+    "candidate_chunk_ids": [
+      4818,
+      4739,
+      4765,
+      4847,
+      4889,
+      4933,
+      4969
+    ],
+    "ranked_chunk_ids": [
+      4818,
+      4739,
+      4765,
+      4847,
+      4889,
+      4933,
+      4969
+    ],
+    "elapsed_ms": 5.410399999988158,
+    "sql_queries": 2,
+    "tool_calls": 1,
+    "pool_full": false,
+    "error_type": null
+  },
+  {
+    "query_id": "c1-001:a0:C",
+    "group": "C",
+    "mode": "literal",
+    "case_id": "c1-001",
+    "target_chunk_id": 4739,
+    "candidate_chunk_ids": [],
+    "ranked_chunk_ids": [],
+    "elapsed_ms": 3.0166010000129972,
+    "sql_queries": 1,
+    "tool_calls": 1,
+    "pool_full": false,
+    "error_type": null
+  },
+  {
+    "query_id": "c1-001:a0:C",
+    "group": "C",
+    "mode": "fts",
+    "case_id": "c1-001",
+    "target_chunk_id": 4739,
+    "candidate_chunk_ids": [],
+    "ranked_chunk_ids": [],
+    "elapsed_ms": 3.867299999996021,
+    "sql_queries": 1,
+    "tool_calls": 1,
+    "pool_full": false,
+    "error_type": null
+  },
+  {
+    "query_id": "c1-001:a0:C",
+    "group": "C",
+    "mode": "hybrid",
+    "case_id": "c1-001",
+    "target_chunk_id": 4739,
+    "candidate_chunk_ids": [],
+    "ranked_chunk_ids": [],
+    "elapsed_ms": 4.1449009999894315,
+    "sql_queries": 2,
+    "tool_calls": 1,
+    "pool_full": false,
+    "error_type": null
+  },
+  {
+    "query_id": "c1-001:a1:A",
+    "group": "A",
+    "mode": "literal",
+    "case_id": "c1-001",
+    "target_chunk_id": 4746,
+    "candidate_chunk_ids": [
+      4746
+    ],
+    "ranked_chunk_ids": [
+      4746
+    ],
+    "elapsed_ms": 3.513699999984965,
+    "sql_queries": 1,
+    "tool_calls": 1,
+    "pool_full": false,
+    "error_type": null
+  },
+  {
+    "query_id": "c1-001:a1:A",
+    "group": "A",
+    "mode": "fts",
+    "case_id": "c1-001",
+    "target_chunk_id": 4746,
+    "candidate_chunk_ids": [
+      4746
+    ],
+    "ranked_chunk_ids": [
+      4746
+    ],
+    "elapsed_ms": 5.121400999996695,
+    "sql_queries": 1,
+    "tool_calls": 1,
+    "pool_full": false,
+    "error_type": null
+  },
+  {
+    "query_id": "c1-001:a1:A",
+    "group": "A",
+    "mode": "hybrid",
+    "case_id": "c1-001",
+    "target_chunk_id": 4746,
+    "candidate_chunk_ids": [
+      4746
+    ],
+    "ranked_chunk_ids": [
+      4746
+    ],
+    "elapsed_ms": 5.72969999998918,
+    "sql_queries": 2,
+    "tool_calls": 1,
+    "pool_full": false,
+    "error_type": null
+  },
+  {
+    "query_id": "c1-001:a1:B",
+    "group": "B",
+    "mode": "literal",
+    "case_id": "c1-001",
+    "target_chunk_id": 4746,
+    "candidate_chunk_ids": [],
+    "ranked_chunk_ids": [],
+    "elapsed_ms": 2.587200999982997,
+    "sql_queries": 1,
+    "tool_calls": 1,
+    "pool_full": false,
+    "error_type": null
+  },
+  {
+    "query_id": "c1-001:a1:B",
+    "group": "B",
+    "mode": "fts",
+    "case_id": "c1-001",
+    "target_chunk_id": 4746,
+    "candidate_chunk_ids": [
+      4746
+    ],
+    "ranked_chunk_ids": [
+      4746
+    ],
+    "elapsed_ms": 3.0912000000000717,
+    "sql_queries": 1,
+    "tool_calls": 1,
+    "pool_full": false,
+    "error_type": null
+  },
+  {
+    "query_id": "c1-001:a1:B",
+    "group": "B",
+    "mode": "hybrid",
+    "case_id": "c1-001",
+    "target_chunk_id": 4746,
+    "candidate_chunk_ids": [
+      4746
+    ],
+    "ranked_chunk_ids": [
+      4746
+    ],
+    "elapsed_ms": 5.239401000011412,
+    "sql_queries": 2,
+    "tool_calls": 1,
+    "pool_full": false,
+    "error_type": null
+  }
+]

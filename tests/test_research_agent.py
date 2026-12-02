@@ -122,30 +122,132 @@ def test_agent_rejects_unknown_tool():
 
 
 def test_agent_enforces_tool_limit():
-    """超过工具调用预算应明确终止。"""
+    """超过工具调用预算应降级为收尾作答，而不是扔掉证据报错。
 
-    agent, _ = build_agent([
+    真实事故（A6 试跑）：DeepSeek 每轮消耗 2-3 次工具调用，
+    撞上预算直接 `tool_limit_exceeded` 报错——连正样本都全军覆没，
+    已付费检索的证据全部作废。降级为一次不提供工具的收尾调用后，
+    模型要么基于已有证据作答，要么明说证据不足。
+    """
+
+    agent, llm = build_agent([
         tool_response(call_id="1"),
         tool_response(call_id="2"),
+        final_response(),
     ], max_calls=1)
 
     result = agent.run("Search repeatedly")
 
-    assert result.status == "tool_limit_exceeded"
+    assert result.status == "forced_answer"
     assert result.tool_calls == 1
+    assert result.answer == "Document 31 discusses spectrograms."
+
+    # 收尾调用不提供任何工具，且附带预算耗尽的系统提示。
+    forced_call = llm.calls[-1]
+
+    assert forced_call["tools"] == []
+    assert any(
+        message.role == "system"
+        and "budget for this conversation is exhausted" in message.content
+        for message in forced_call["messages"]
+    )
+    # 已收集的工具结果必须仍在对话里：assistant 的每个 tool_call
+    # 都要有对应的 tool 消息，否则 provider 会以 400 拒绝。
+    assert any(
+        message.role == "tool" and message.tool_call_id == "1"
+        for message in forced_call["messages"]
+    )
+
+
+def test_tool_limit_mid_batch_keeps_protocol_consistent():
+    """真实事故（A6 第二次付费试跑）：预算在批内撞墙时提前退出。
+
+    DeepSeek 一轮会同时请求 2-4 个工具调用；撞上预算的批只给第一个
+    tool_call 补了结果就退出，同批剩余 tool_call 没有对应 tool 消息，
+    收尾作答请求被 provider 以 400 BadRequestError 拒绝——两个正样本
+    全部报 llm_error，已付费检索的证据全部作废。
+
+    正确行为：先把整批跑完（剩余调用由 executor 返回 limit_exceeded，
+    协议上每条 tool_call 都有回应），再降级收尾作答。
+    """
+
+    batch = LLMResponse(
+        response_type="tool_calls",
+        tool_calls=[
+            ToolCall(
+                call_id="1",
+                name="search_chunks",
+                arguments={"query": "spectrogram"},
+            ),
+            ToolCall(
+                call_id="2",
+                name="search_chunks",
+                arguments={"query": "waveform"},
+            ),
+        ],
+        provider="mock",
+        model="mock-function-calling",
+        usage=LLMUsage(
+            input_tokens=10,
+            output_tokens=5,
+            total_tokens=15,
+        ),
+    )
+
+    agent, llm = build_agent(
+        [batch, final_response()],
+        max_calls=1,
+    )
+
+    result = agent.run("Search repeatedly")
+
+    assert result.status == "forced_answer"
+
+    # 批内两个调用都执行并记录：一个成功、一个撞墙。
+    assert [item.call_id for item in result.tool_results] == ["1", "2"]
+    assert [item.status for item in result.tool_results] == [
+        "success",
+        "limit_exceeded",
+    ]
+
+    # 收尾请求的历史里，每个 tool_call 都必须有对应 tool 消息。
+    forced_messages = llm.calls[-1]["messages"]
+
+    for call_id in ("1", "2"):
+        assert any(
+            message.role == "tool" and message.tool_call_id == call_id
+            for message in forced_messages
+        ), f"missing tool result for {call_id}"
 
 
 def test_agent_enforces_llm_limit():
-    """达到模型调用上限时不得无限循环。"""
+    """达到模型调用上限时不得无限循环；用尽后收尾作答。"""
 
     agent, _ = build_agent([
         tool_response(call_id="1"),
+        final_response(),
     ], max_llm_calls=1)
 
     result = agent.run("Search")
 
-    assert result.status == "llm_limit_exceeded"
-    assert result.llm_calls == 1
+    assert result.status == "forced_answer"
+    assert result.llm_calls == 2
+    assert result.tool_calls == 1
+
+
+def test_agent_forced_answer_rejects_tool_request():
+    """收尾调用未提供工具，模型仍请求工具应判协议错误。"""
+
+    agent, _ = build_agent([
+        tool_response(call_id="1"),
+        tool_response(call_id="2"),
+    ], max_llm_calls=1)
+
+    result = agent.run("Search")
+
+    assert result.status == "llm_protocol_error"
+    assert result.error_type == "ForcedAnswerNotFinal"
+    assert result.answer is None
 
 
 def test_agent_collects_token_usage():

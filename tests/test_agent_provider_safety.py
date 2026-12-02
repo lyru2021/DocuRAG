@@ -119,7 +119,11 @@ def test_completed_response_still_works():
 
 
 def test_tool_batch_limit_prevents_execution():
-    """模型一次返回过多工具时，不执行任何 Handler。"""
+    """模型一次返回过多工具时，不执行任何 Handler，并降级为收尾作答。
+
+    整批拒绝的安全语义不变（部分执行会让模型以为全部调用都成功过）；
+    变化的是终止方式：已收集的证据不扔，转一次不提供工具的收尾调用。
+    """
 
     calls = [
         ToolCall(
@@ -137,10 +141,11 @@ def test_tool_batch_limit_prevents_execution():
         model="mock-function-calling",
     )
 
-    agent, _ = build_agent([response])
+    agent, _ = build_agent([response, final_response()])
 
     result = agent.run("Find papers")
 
-    assert result.status == "tool_batch_limit_exceeded"
+    assert result.status == "forced_answer"
     assert result.tool_calls == 0
     assert result.tool_results == []
+    assert result.answer == "Document 31 discusses spectrograms."

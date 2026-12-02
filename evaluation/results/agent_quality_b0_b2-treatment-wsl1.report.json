@@ -1,0 +1,298 @@
+{
+  "report_kind": "b0_retrieval_offline",
+  "version": "b0-v1",
+  "evaluation_kind": "Retrieval Offline Evaluation",
+  "agent_quality_claim": false,
+  "group_isolation": true,
+  "A_is_upper_bound_not_user_recall": true,
+  "status": "measured",
+  "query_set_sha256": "566379ee1ffbe2e8977aa2e65ed454b1574e0ece6f11b867be075bd87fec7e33",
+  "dataset_sha256": "080d38b499b2408d6a498140d8643fe9947cae7c9cb02d60996dac8a8be8c04b",
+  "evaluation_run_id": "aq-20261123-192908",
+  "top_k_values": [
+    5,
+    10,
+    20
+  ],
+  "modes": [
+    "literal",
+    "fts",
+    "hybrid"
+  ],
+  "groups": {
+    "A": {
+      "group": "A",
+      "label": "anchor verbatim (upper bound, NOT user recall)",
+      "status": "measured",
+      "n_queries": 118,
+      "modes": {
+        "literal": {
+          "recall_at": {
+            "5": 1.0,
+            "10": 1.0,
+            "20": 1.0
+          },
+          "candidate_hit_rate": 1.0,
+          "all_anchor_hit_rate": 1.0,
+          "latency_p50_ms": 2.1199999996497354,
+          "latency_p95_ms": 4.057799999827694,
+          "irrelevant_result_ratio": 0.06607142857142857,
+          "target_rank_median": 1,
+          "sql_queries": 118,
+          "tool_calls": 118,
+          "failure_layers": {
+            "hit": 118,
+            "ranking": 0,
+            "candidate": 0,
+            "evidence_pool_truncated": 0
+          },
+          "status": "measured",
+          "n_queries": 118,
+          "errors": 0,
+          "target_rank_found": 118,
+          "target_rank_missing": 0
+        },
+        "fts": {
+          "recall_at": {
+            "5": 0.9661016949152542,
+            "10": 0.9915254237288136,
+            "20": 1.0
+          },
+          "candidate_hit_rate": 1.0,
+          "all_anchor_hit_rate": 1.0,
+          "latency_p50_ms": 13.27469999978348,
+          "latency_p95_ms": 31.66069899998547,
+          "irrelevant_result_ratio": 0.9500000000000018,
+          "target_rank_median": 1,
+          "sql_queries": 118,
+          "tool_calls": 118,
+          "failure_layers": {
+            "hit": 118,
+            "ranking": 0,
+            "candidate": 0,
+            "evidence_pool_truncated": 0
+          },
+          "status": "measured",
+          "n_queries": 118,
+          "errors": 0,
+          "target_rank_found": 118,
+          "target_rank_missing": 0
+        },
+        "hybrid": {
+          "recall_at": {
+            "5": 1.0,
+            "10": 1.0,
+            "20": 1.0
+          },
+          "candidate_hit_rate": 1.0,
+          "all_anchor_hit_rate": 1.0,
+          "latency_p50_ms": 15.144499000143696,
+          "latency_p95_ms": 36.10859899981733,
+          "irrelevant_result_ratio": 0.9500000000000018,
+          "target_rank_median": 1,
+          "sql_queries": 236,
+          "tool_calls": 118,
+          "failure_layers": {
+            "hit": 118,
+            "ranking": 0,
+            "candidate": 0,
+            "evidence_pool_truncated": 0
+          },
+          "status": "measured",
+          "n_queries": 118,
+          "errors": 0,
+          "target_rank_found": 118,
+          "target_rank_missing": 0
+        }
+      }
+    },
+    "B": {
+      "group": "B",
+      "label": "content keywords",
+      "status": "measured",
+      "n_queries": 118,
+      "modes": {
+        "literal": {
+          "recall_at": {
+            "5": 0.16101694915254236,
+            "10": 0.16101694915254236,
+            "20": 0.16101694915254236
+          },
+          "candidate_hit_rate": 0.16101694915254236,
+          "all_anchor_hit_rate": 0.031746031746031744,
+          "latency_p50_ms": 1.537099999950442,
+          "latency_p95_ms": 2.50480000022435,
+          "irrelevant_result_ratio": 0.2894736842105263,
+          "target_rank_median": 1,
+          "sql_queries": 118,
+          "tool_calls": 118,
+          "failure_layers": {
+            "hit": 19,
+            "ranking": 0,
+            "candidate": 99,
+            "evidence_pool_truncated": 0
+          },
+          "status": "measured",
+          "n_queries": 118,
+          "errors": 0,
+          "target_rank_found": 19,
+          "target_rank_missing": 99
+        },
+        "fts": {
+          "recall_at": {
+            "5": 0.923728813559322,
+            "10": 0.9745762711864406,
+            "20": 0.9915254237288136
+          },
+          "candidate_hit_rate": 0.9915254237288136,
+          "all_anchor_hit_rate": 0.9841269841269841,
+          "latency_p50_ms": 10.649800000010146,
+          "latency_p95_ms": 25.887399000112055,
+          "irrelevant_result_ratio": 0.93922487587742,
+          "target_rank_median": 1,
+          "sql_queries": 118,
+          "tool_calls": 118,
+          "failure_layers": {
+            "hit": 117,
+            "ranking": 0,
+            "candidate": 1,
+            "evidence_pool_truncated": 0
+          },
+          "status": "measured",
+          "n_queries": 118,
+          "errors": 0,
+          "target_rank_found": 117,
+          "target_rank_missing": 1
+        },
+        "hybrid": {
+          "recall_at": {
+            "5": 0.9322033898305084,
+            "10": 0.9830508474576272,
+            "20": 1.0
+          },
+          "candidate_hit_rate": 1.0,
+          "all_anchor_hit_rate": 1.0,
+          "latency_p50_ms": 12.21609999993234,
+          "latency_p95_ms": 27.23349899997629,
+          "irrelevant_result_ratio": 0.9388011470638606,
+          "target_rank_median": 1,
+          "sql_queries": 236,
+          "tool_calls": 118,
+          "failure_layers": {
+            "hit": 118,
+            "ranking": 0,
+            "candidate": 0,
+            "evidence_pool_truncated": 0
+          },
+          "status": "measured",
+          "n_queries": 118,
+          "errors": 0,
+          "target_rank_found": 118,
+          "target_rank_missing": 0
+        }
+      }
+    },
+    "C": {
+      "group": "C",
+      "label": "question field words",
+      "status": "measured",
+      "n_queries": 118,
+      "modes": {
+        "literal": {
+          "recall_at": {
+            "5": 0.0,
+            "10": 0.0,
+            "20": 0.0
+          },
+          "candidate_hit_rate": 0.0,
+          "all_anchor_hit_rate": 0.0,
+          "latency_p50_ms": 1.3705999999729102,
+          "latency_p95_ms": 2.229800000350224,
+          "irrelevant_result_ratio": null,
+          "target_rank_median": null,
+          "sql_queries": 118,
+          "tool_calls": 118,
+          "failure_layers": {
+            "hit": 0,
+            "ranking": 0,
+            "candidate": 118,
+            "evidence_pool_truncated": 0
+          },
+          "status": "measured",
+          "n_queries": 118,
+          "errors": 0,
+          "target_rank_found": 0,
+          "target_rank_missing": 118
+        },
+        "fts": {
+          "recall_at": {
+            "5": 0.3135593220338983,
+            "10": 0.3983050847457627,
+            "20": 0.5847457627118644
+          },
+          "candidate_hit_rate": 0.5847457627118644,
+          "all_anchor_hit_rate": 0.38095238095238093,
+          "latency_p50_ms": 10.610000000269793,
+          "latency_p95_ms": 25.306099000317772,
+          "irrelevant_result_ratio": 0.9679618383565763,
+          "target_rank_median": 5,
+          "sql_queries": 118,
+          "tool_calls": 118,
+          "failure_layers": {
+            "hit": 69,
+            "ranking": 0,
+            "candidate": 49,
+            "evidence_pool_truncated": 0
+          },
+          "status": "measured",
+          "n_queries": 118,
+          "errors": 0,
+          "target_rank_found": 69,
+          "target_rank_missing": 49
+        },
+        "hybrid": {
+          "recall_at": {
+            "5": 0.3135593220338983,
+            "10": 0.3983050847457627,
+            "20": 0.5847457627118644
+          },
+          "candidate_hit_rate": 0.5847457627118644,
+          "all_anchor_hit_rate": 0.38095238095238093,
+          "latency_p50_ms": 12.030098999730399,
+          "latency_p95_ms": 26.90309999979945,
+          "irrelevant_result_ratio": 0.9679618383565763,
+          "target_rank_median": 5,
+          "sql_queries": 236,
+          "tool_calls": 118,
+          "failure_layers": {
+            "hit": 69,
+            "ranking": 0,
+            "candidate": 49,
+            "evidence_pool_truncated": 0
+          },
+          "status": "measured",
+          "n_queries": 118,
+          "errors": 0,
+          "target_rank_found": 69,
+          "target_rank_missing": 49
+        }
+      }
+    }
+  },
+  "comparison_to_agent_baseline": {
+    "note": "PostgreSQL Retrieval Recall (this benchmark) and Agent Collected Evidence Recall (M6-B 54.2%) have different denominators: the latter is capped by collect_evidence (max_evidence=10) and the tool budget. They must not be compared as the same metric.",
+    "m6b_evidence_recall_micro": 0.5423728813559322,
+    "m6b_anchors_hit": 64,
+    "m6b_anchors_expected": 118
+  },
+  "limitations": [
+    "A 组是锚点原文上界，不是真实用户查询召回率。",
+    "document_id 固定为锚点所属文档，是「已知目标文档」上界；真实 Agent 可能不带该过滤。",
+    "离线基准不调用 LLM，不能据此宣称完整 Agent 质量提高。",
+    "证据池截断来自 Agent 层，离线 SQL 基准只能标注、不能直接观测。"
+  ],
+  "n_rows": 1062,
+  "candidate_limit": 20,
+  "unattributable_sample_count": 0,
+  "unattributable_note": "离线基准只能测 SQL 候选 / 排序 / top-k；Query Planning（模型自选词）和真实工具调用参数在离线固定查询里不可观测，不能归因。"
+}

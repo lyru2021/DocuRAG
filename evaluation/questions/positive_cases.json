@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "description": "A6 拒答评测正样本。全部标注 expected=answer：这些问题在语料里有证据，拒答即为误拒。",
+  "corpus_note": "沿用 Day 12 的五个跨论文比较问题，保证与既有 46/54 引文精确匹配结果可对照。",
+  "cases": [
+    {
+      "case_id": "pos-001",
+      "category": "cross_paper_comparison",
+      "question": "Compare the detection methods used in document {first} and document {second}.",
+      "expected": "answer",
+      "rationale": "两篇论文都描述了检测方法，Day 12 已验证可检索到证据。"
+    },
+    {
+      "case_id": "pos-002",
+      "category": "cross_paper_comparison",
+      "question": "Compare the datasets and experimental conditions in document {first} and document {second}.",
+      "expected": "answer",
+      "rationale": "数据集与实验条件在两篇论文中均有明确章节。"
+    },
+    {
+      "case_id": "pos-003",
+      "category": "cross_paper_comparison",
+      "question": "Compare the evaluation metrics reported in document {first} and document {second}.",
+      "expected": "answer",
+      "rationale": "EER/AUC/准确率等指标均有报告。"
+    },
+    {
+      "case_id": "pos-004",
+      "category": "cross_paper_comparison",
+      "question": "Compare the main experimental findings in document {first} and document {second}.",
+      "expected": "answer",
+      "rationale": "两篇论文都有结论章节。"
+    },
+    {
+      "case_id": "pos-005",
+      "category": "cross_paper_comparison",
+      "question": "Compare the similarities and differences in deepfake detection between document {first} and document {second}.",
+      "expected": "answer",
+      "rationale": "Day 12 的宽泛比较题，用于检查宽问题是否被误拒。"
+    }
+  ]
+}

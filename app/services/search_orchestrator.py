@@ -2,7 +2,7 @@
 
 from dataclasses import dataclass, field
 from time import perf_counter
-from typing import Literal, Mapping, TypeVar
+from typing import Any, Literal, Mapping, TypeVar
 from collections.abc import Callable
 
 from app.schemas.search import SearchResult
@@ -53,12 +53,16 @@ class SearchOrchestrator:
             [Callable[[], list[SearchResult]]],
             list[SearchResult],
         ] | None = None,
+        trace_sink: Any | None = None,
     ):
         self.retrievers = dict(retrievers)
         self.router = router or SearchRouter()
         self.retrieval_runner = (
             retrieval_runner or direct_retrieval_runner
         )
+        # 评估层可选最小遥测。默认 None：不执行任何遥测代码，返回结构
+        # 与原来完全一致。开启时只在返回前旁路记录一次融合前后快照。
+        self.trace_sink = trace_sink
 
     def execute(
         self,
@@ -179,5 +183,19 @@ class SearchOrchestrator:
             ]
             for result in response.results
         }
+
+        # 评估层可选遥测：在候选 / 融合结果全部就绪后，旁路记录一次
+        # 融合前各路候选与融合后排名的快照。sink 内部吞掉所有异常，
+        # 且这里再兜一层，保证遥测故障不影响检索结果。
+        if self.trace_sink is not None:
+            try:
+                self.trace_sink.on_fusion(
+                    request=request,
+                    plan=plan,
+                    successful_results=successful_results,
+                    response=response,
+                )
+            except Exception:
+                pass
 
         return response

@@ -1,0 +1,998 @@
+{
+  "manifest_version": 1,
+  "kind": "baseline_freeze_manifest",
+  "created_at": "2026-11-23T11:25:42.713939+00:00",
+  "purpose": "M6-B 90-question real DeepSeek baseline; freeze of system state at execution time",
+  "dataset": {
+    "path": "evaluation/questions/v2/agent_quality_v2.json",
+    "version": "agent_quality_v2",
+    "n_cases": 90,
+    "n_anchors": 118,
+    "n_target_documents": 67,
+    "dataset_sha256": "080d38b499b2408d6a498140d8643fe9947cae7c9cb02d60996dac8a8be8c04b"
+  },
+  "git": {
+    "head": "20ce209de67115d6870280385c575f7ed62ee7cc",
+    "branch": "main",
+    "uncommitted_status_lines": 45,
+    "workspace_fingerprint_sha256": "b2bb72d206fbfd86e440a61313e00c347ef501410a20a9eb848c753fca1428b0",
+    "note": "workspace fingerprint = sha256(git diff HEAD || git status --porcelain); HEAD alone is NOT sufficient for reproducibility since P0-4 work is uncommitted"
+  },
+  "agent_config": {
+    "LLM_PROVIDER": "deepseek",
+    "DEEPSEEK_MODEL": "deepseek-flash",
+    "AGENT_MAX_TOOL_CALLS": 10,
+    "AGENT_MAX_LLM_CALLS": 8,
+    "AGENT_MAX_TOTAL_TOKENS": 60000,
+    "LLM_MAX_RETRIES": 3,
+    "DEEPSEEK_TIMEOUT_SECONDS": 30.0
+  },
+  "frozen_detectors": {
+    "abstention_markers_sha256": "d3839b1e0a101ba8311bc846deb0683c04f2e7dbee5267592c5938b579121a00",
+    "n_markers": 58,
+    "abstention_scope_chars": 300
+  },
+  "eval_code_versions": {
+    "snapshot_version": 1,
+    "metrics_module_sha256": "d44d26f4b2369cbd13805933d27d78ee1a80ea0aa2d8bbe11ef1563869e0a5db",
+    "diagnostics_module_sha256": "04c9716feabbdac5012dafb6dba5c2244b8157716923a8bd515bb70e784968d8",
+    "report_module_sha256": "7b9d4604a678abf2398b7543a15ba8d81cacff616881812f3d55b5eb9d79b0d9",
+    "human_review_module_sha256": "495348549e5e42415b23ce6e5eaef15ae0bb6248c33ad34493c4b179f6970947"
+  },
+  "corpus": {
+    "database": "docurag_dev",
+    "document_rows": 127,
+    "distinct_content_hash": 107,
+    "total_chunks": 18219,
+    "documents_fingerprint_sha256": "4de55f401faeeafe1ea97e9285451b77c181a43bd5d82bcbb35cc7fb1ea93221",
+    "chunks_fingerprint_sha256": "4ff3dd65c5ec3a2f40a8f928280ce6c0068bcdef8b0e2848d5a377baa893b532",
+    "chunk_rows": [
+      {
+        "document_id": 30,
+        "n_chunks": 40,
+        "content_chars": 11880
+      },
+      {
+        "document_id": 31,
+        "n_chunks": 265,
+        "content_chars": 79302
+      },
+      {
+        "document_id": 32,
+        "n_chunks": 110,
+        "content_chars": 32985
+      },
+      {
+        "document_id": 33,
+        "n_chunks": 110,
+        "content_chars": 32985
+      },
+      {
+        "document_id": 34,
+        "n_chunks": 1,
+        "content_chars": 43
+      },
+      {
+        "document_id": 35,
+        "n_chunks": 1,
+        "content_chars": 43
+      },
+      {
+        "document_id": 36,
+        "n_chunks": 1,
+        "content_chars": 43
+      },
+      {
+        "document_id": 39,
+        "n_chunks": 416,
+        "content_chars": 124596
+      },
+      {
+        "document_id": 40,
+        "n_chunks": 97,
+        "content_chars": 28946
+      },
+      {
+        "document_id": 41,
+        "n_chunks": 109,
+        "content_chars": 32680
+      },
+      {
+        "document_id": 42,
+        "n_chunks": 722,
+        "content_chars": 216578
+      },
+      {
+        "document_id": 43,
+        "n_chunks": 419,
+        "content_chars": 125572
+      },
+      {
+        "document_id": 44,
+        "n_chunks": 130,
+        "content_chars": 38899
+      },
+      {
+        "document_id": 45,
+        "n_chunks": 265,
+        "content_chars": 79344
+      },
+      {
+        "document_id": 46,
+        "n_chunks": 95,
+        "content_chars": 28268
+      },
+      {
+        "document_id": 47,
+        "n_chunks": 261,
+        "content_chars": 78102
+      },
+      {
+        "document_id": 48,
+        "n_chunks": 217,
+        "content_chars": 64939
+      },
+      {
+        "document_id": 49,
+        "n_chunks": 447,
+        "content_chars": 133890
+      },
+      {
+        "document_id": 50,
+        "n_chunks": 109,
+        "content_chars": 32473
+      },
+      {
+        "document_id": 51,
+        "n_chunks": 85,
+        "content_chars": 25371
+      },
+      {
+        "document_id": 52,
+        "n_chunks": 100,
+        "content_chars": 29958
+      },
+      {
+        "document_id": 53,
+        "n_chunks": 111,
+        "content_chars": 33298
+      },
+      {
+        "document_id": 54,
+        "n_chunks": 95,
+        "content_chars": 28292
+      },
+      {
+        "document_id": 55,
+        "n_chunks": 104,
+        "content_chars": 30982
+      },
+      {
+        "document_id": 56,
+        "n_chunks": 336,
+        "content_chars": 100716
+      },
+      {
+        "document_id": 57,
+        "n_chunks": 91,
+        "content_chars": 27208
+      },
+      {
+        "document_id": 58,
+        "n_chunks": 290,
+        "content_chars": 86786
+      },
+      {
+        "document_id": 59,
+        "n_chunks": 376,
+        "content_chars": 112560
+      },
+      {
+        "document_id": 60,
+        "n_chunks": 95,
+        "content_chars": 28476
+      },
+      {
+        "document_id": 61,
+        "n_chunks": 325,
+        "content_chars": 97380
+      },
+      {
+        "document_id": 62,
+        "n_chunks": 142,
+        "content_chars": 42515
+      },
+      {
+        "document_id": 63,
+        "n_chunks": 183,
+        "content_chars": 54845
+      },
+      {
+        "document_id": 64,
+        "n_chunks": 96,
+        "content_chars": 28690
+      },
+      {
+        "document_id": 65,
+        "n_chunks": 437,
+        "content_chars": 131092
+      },
+      {
+        "document_id": 66,
+        "n_chunks": 95,
+        "content_chars": 28350
+      },
+      {
+        "document_id": 67,
+        "n_chunks": 263,
+        "content_chars": 78749
+      },
+      {
+        "document_id": 68,
+        "n_chunks": 300,
+        "content_chars": 89947
+      },
+      {
+        "document_id": 69,
+        "n_chunks": 108,
+        "content_chars": 32342
+      },
+      {
+        "document_id": 70,
+        "n_chunks": 105,
+        "content_chars": 31289
+      },
+      {
+        "document_id": 71,
+        "n_chunks": 158,
+        "content_chars": 47273
+      },
+      {
+        "document_id": 72,
+        "n_chunks": 126,
+        "content_chars": 37666
+      },
+      {
+        "document_id": 73,
+        "n_chunks": 187,
+        "content_chars": 55977
+      },
+      {
+        "document_id": 74,
+        "n_chunks": 291,
+        "content_chars": 87120
+      },
+      {
+        "document_id": 75,
+        "n_chunks": 108,
+        "content_chars": 32265
+      },
+      {
+        "document_id": 76,
+        "n_chunks": 227,
+        "content_chars": 67875
+      },
+      {
+        "document_id": 77,
+        "n_chunks": 100,
+        "content_chars": 29883
+      },
+      {
+        "document_id": 78,
+        "n_chunks": 53,
+        "content_chars": 15808
+      },
+      {
+        "document_id": 79,
+        "n_chunks": 78,
+        "content_chars": 23368
+      },
+      {
+        "document_id": 80,
+        "n_chunks": 366,
+        "content_chars": 109559
+      },
+      {
+        "document_id": 81,
+        "n_chunks": 248,
+        "content_chars": 74169
+      },
+      {
+        "document_id": 82,
+        "n_chunks": 270,
+        "content_chars": 80837
+      },
+      {
+        "document_id": 83,
+        "n_chunks": 570,
+        "content_chars": 170853
+      },
+      {
+        "document_id": 84,
+        "n_chunks": 99,
+        "content_chars": 29633
+      },
+      {
+        "document_id": 85,
+        "n_chunks": 115,
+        "content_chars": 34329
+      },
+      {
+        "document_id": 86,
+        "n_chunks": 309,
+        "content_chars": 92588
+      },
+      {
+        "document_id": 87,
+        "n_chunks": 98,
+        "content_chars": 29239
+      },
+      {
+        "document_id": 88,
+        "n_chunks": 109,
+        "content_chars": 32579
+      },
+      {
+        "document_id": 89,
+        "n_chunks": 119,
+        "content_chars": 35616
+      },
+      {
+        "document_id": 90,
+        "n_chunks": 116,
+        "content_chars": 34686
+      },
+      {
+        "document_id": 91,
+        "n_chunks": 106,
+        "content_chars": 31783
+      },
+      {
+        "document_id": 92,
+        "n_chunks": 101,
+        "content_chars": 30125
+      },
+      {
+        "document_id": 93,
+        "n_chunks": 128,
+        "content_chars": 38295
+      },
+      {
+        "document_id": 94,
+        "n_chunks": 96,
+        "content_chars": 28744
+      },
+      {
+        "document_id": 95,
+        "n_chunks": 261,
+        "content_chars": 78177
+      },
+      {
+        "document_id": 96,
+        "n_chunks": 116,
+        "content_chars": 34791
+      },
+      {
+        "document_id": 97,
+        "n_chunks": 101,
+        "content_chars": 30244
+      },
+      {
+        "document_id": 98,
+        "n_chunks": 111,
+        "content_chars": 33274
+      },
+      {
+        "document_id": 99,
+        "n_chunks": 103,
+        "content_chars": 30746
+      },
+      {
+        "document_id": 100,
+        "n_chunks": 102,
+        "content_chars": 30423
+      },
+      {
+        "document_id": 101,
+        "n_chunks": 86,
+        "content_chars": 25645
+      },
+      {
+        "document_id": 102,
+        "n_chunks": 121,
+        "content_chars": 36061
+      },
+      {
+        "document_id": 103,
+        "n_chunks": 114,
+        "content_chars": 34145
+      },
+      {
+        "document_id": 104,
+        "n_chunks": 87,
+        "content_chars": 25910
+      },
+      {
+        "document_id": 105,
+        "n_chunks": 204,
+        "content_chars": 61102
+      },
+      {
+        "document_id": 106,
+        "n_chunks": 222,
+        "content_chars": 66456
+      },
+      {
+        "document_id": 107,
+        "n_chunks": 178,
+        "content_chars": 53281
+      },
+      {
+        "document_id": 108,
+        "n_chunks": 79,
+        "content_chars": 23563
+      },
+      {
+        "document_id": 109,
+        "n_chunks": 130,
+        "content_chars": 38965
+      },
+      {
+        "document_id": 110,
+        "n_chunks": 168,
+        "content_chars": 50211
+      },
+      {
+        "document_id": 111,
+        "n_chunks": 318,
+        "content_chars": 95296
+      },
+      {
+        "document_id": 112,
+        "n_chunks": 107,
+        "content_chars": 31852
+      },
+      {
+        "document_id": 113,
+        "n_chunks": 78,
+        "content_chars": 23292
+      },
+      {
+        "document_id": 114,
+        "n_chunks": 237,
+        "content_chars": 71059
+      },
+      {
+        "document_id": 115,
+        "n_chunks": 94,
+        "content_chars": 28080
+      },
+      {
+        "document_id": 116,
+        "n_chunks": 221,
+        "content_chars": 66068
+      },
+      {
+        "document_id": 117,
+        "n_chunks": 82,
+        "content_chars": 24580
+      },
+      {
+        "document_id": 118,
+        "n_chunks": 93,
+        "content_chars": 27674
+      },
+      {
+        "document_id": 119,
+        "n_chunks": 89,
+        "content_chars": 26662
+      },
+      {
+        "document_id": 120,
+        "n_chunks": 102,
+        "content_chars": 30448
+      },
+      {
+        "document_id": 121,
+        "n_chunks": 97,
+        "content_chars": 28907
+      },
+      {
+        "document_id": 122,
+        "n_chunks": 294,
+        "content_chars": 88157
+      },
+      {
+        "document_id": 123,
+        "n_chunks": 253,
+        "content_chars": 75720
+      },
+      {
+        "document_id": 124,
+        "n_chunks": 176,
+        "content_chars": 52786
+      },
+      {
+        "document_id": 125,
+        "n_chunks": 190,
+        "content_chars": 56799
+      },
+      {
+        "document_id": 126,
+        "n_chunks": 92,
+        "content_chars": 27506
+      },
+      {
+        "document_id": 127,
+        "n_chunks": 133,
+        "content_chars": 39839
+      },
+      {
+        "document_id": 128,
+        "n_chunks": 118,
+        "content_chars": 35161
+      },
+      {
+        "document_id": 129,
+        "n_chunks": 270,
+        "content_chars": 80852
+      },
+      {
+        "document_id": 130,
+        "n_chunks": 143,
+        "content_chars": 42799
+      },
+      {
+        "document_id": 131,
+        "n_chunks": 387,
+        "content_chars": 115937
+      },
+      {
+        "document_id": 132,
+        "n_chunks": 96,
+        "content_chars": 28587
+      },
+      {
+        "document_id": 133,
+        "n_chunks": 225,
+        "content_chars": 67289
+      },
+      {
+        "document_id": 134,
+        "n_chunks": 91,
+        "content_chars": 27293
+      },
+      {
+        "document_id": 135,
+        "n_chunks": 102,
+        "content_chars": 30393
+      },
+      {
+        "document_id": 136,
+        "n_chunks": 101,
+        "content_chars": 30140
+      },
+      {
+        "document_id": 137,
+        "n_chunks": 117,
+        "content_chars": 34928
+      }
+    ],
+    "target_documents": [
+      {
+        "document_id": 31,
+        "title": "A_Comparative_Study_of_Deep_Audio_Models_for_Spectrogram-_and_Waveform-Based_SingFake_Detection.pdf",
+        "filename": "A_Comparative_Study_of_Deep_Audio_Models_for_Spectrogram-_and_Waveform-Based_SingFake_Detection.pdf",
+        "content_hash": "5636007ff8571cf85c41ebda5fc61c1067af8e4aaec7f18490270aaa8fae2e81"
+      },
+      {
+        "document_id": 32,
+        "title": "A_Lightweight_Audio-Visual_Framework_for_Deepfake_Detection.pdf",
+        "filename": "A_Lightweight_Audio-Visual_Framework_for_Deepfake_Detection.pdf",
+        "content_hash": "e9ba67e9ab16b4473c0227b1739283a9852f56482dc5c2bb901058f75bde43f8"
+      },
+      {
+        "document_id": 39,
+        "title": "A_Novel_Audio_Copy_Move_Forgery_Detection_Method_With_Classification_of_Graph-Based_Representations.pdf",
+        "filename": "A_Novel_Audio_Copy_Move_Forgery_Detection_Method_With_Classification_of_Graph-Based_Representations.pdf",
+        "content_hash": "274dacae29953152bc710c687c7c201f6b7340916827fb7a434458514f99f860"
+      },
+      {
+        "document_id": 40,
+        "title": "A_Robust_Audio_Deepfake_Detection_System_via_Multi-View_Feature.pdf",
+        "filename": "A_Robust_Audio_Deepfake_Detection_System_via_Multi-View_Feature.pdf",
+        "content_hash": "5ebaf041b107894dd5a9ad8343ae028ea9d7ba8b9d36ae26c7773902737df23f"
+      },
+      {
+        "document_id": 41,
+        "title": "A_Superb-Style_Benchmark_of_Self-Supervised_Speech_Models_for_Audio_Deepfake_Detection.pdf",
+        "filename": "A_Superb-Style_Benchmark_of_Self-Supervised_Speech_Models_for_Audio_Deepfake_Detection.pdf",
+        "content_hash": "bd967c70177beb62806d9d04346865bcaacf07847546a61b85651c6f0f8f5de8"
+      },
+      {
+        "document_id": 42,
+        "title": "A_Survey_on_the_Detection_and_Impacts_of_Deepfakes_in_Visual_Audio_and_Textual_Formats.pdf",
+        "filename": "A_Survey_on_the_Detection_and_Impacts_of_Deepfakes_in_Visual_Audio_and_Textual_Formats.pdf",
+        "content_hash": "429b0255d873283c3efd25d27a857079db3682b9cb84f397f53ea6e68358a3df"
+      },
+      {
+        "document_id": 43,
+        "title": "A_System-Level_Analysis_of_Cross-Domain_Generalization_Failure_in_Audio_Deepfake_Detection.pdf",
+        "filename": "A_System-Level_Analysis_of_Cross-Domain_Generalization_Failure_in_Audio_Deepfake_Detection.pdf",
+        "content_hash": "d730dd170740f2c2b6d1d5d182b98f6acf755fbda31b0277f27757264e110ba3"
+      },
+      {
+        "document_id": 45,
+        "title": "An_Attack-Independent_Audio_Forgery_Detection_Technique_Based_on_Cochleagram_Images_of_Segments_With_Dynamic_Threshold.pdf",
+        "filename": "An_Attack-Independent_Audio_Forgery_Detection_Technique_Based_on_Cochleagram_Images_of_Segments_With_Dynamic_Threshold.pdf",
+        "content_hash": "e9ea701a257a9c47a5382fc2e49af3f561f357c86454295a9ddd882e56bad678"
+      },
+      {
+        "document_id": 46,
+        "title": "An_ENF_Feature-based_Machine_Learning_Framework_for_Audio_Deepfake_Detection_and_Forensic_Authentication.pdf",
+        "filename": "An_ENF_Feature-based_Machine_Learning_Framework_for_Audio_Deepfake_Detection_and_Forensic_Authentication.pdf",
+        "content_hash": "05d1161c5c0a925e3dc01c7921ef7b2178b176aecc49d3e0b60303aea91d0ef5"
+      },
+      {
+        "document_id": 47,
+        "title": "Anomaly_Detection_of_Deepfake_Audio_Based_on_Real_Audio_Using_Generative_Adversarial_Network_Model.pdf",
+        "filename": "Anomaly_Detection_of_Deepfake_Audio_Based_on_Real_Audio_Using_Generative_Adversarial_Network_Model.pdf",
+        "content_hash": "55997d22bda57188fb85443469eea6513c2b61a99e6a7fee8e7b8dbf73808fe9"
+      },
+      {
+        "document_id": 49,
+        "title": "ARGUS-Net_An_Uncertainty-Aware_Multi-Agent_Framework_for_Multimodal_Deepfake_Detection_With_Probabilistic_Evidence_Fusion.pdf",
+        "filename": "ARGUS-Net_An_Uncertainty-Aware_Multi-Agent_Framework_for_Multimodal_Deepfake_Detection_With_Probabilistic_Evidence_Fusion.pdf",
+        "content_hash": "ae7076c4a042d1057de021a72ffeea23f3fee58e2e897bec462440d277ba1c41"
+      },
+      {
+        "document_id": 51,
+        "title": "Audio-Visual_Deepfake_Detection_With_Local_Temporal_Inconsistencies.pdf",
+        "filename": "Audio-Visual_Deepfake_Detection_With_Local_Temporal_Inconsistencies.pdf",
+        "content_hash": "d8fb05c8b1db09131e98d8e3492cce8f54ddca055989260e487c47c37bfa3ac2"
+      },
+      {
+        "document_id": 52,
+        "title": "Audio_Deepfake_Detection_at_the_First_Greeting_Hi.pdf",
+        "filename": "Audio_Deepfake_Detection_at_the_First_Greeting_Hi.pdf",
+        "content_hash": "50a54f40f301a373f0385898aab6193e398c72a239527d9f7bd3c0f477b5df2b"
+      },
+      {
+        "document_id": 56,
+        "title": "Audio_Splicing_Detection_and_Localization_Based_on_Acquisition_Device_Traces.pdf",
+        "filename": "Audio_Splicing_Detection_and_Localization_Based_on_Acquisition_Device_Traces.pdf",
+        "content_hash": "614600b7dc531be0704cfcb87915ab54cb8dac2538cad514915bcfd07d8271be"
+      },
+      {
+        "document_id": 57,
+        "title": "Auxiliary_Multi-Label_Training_For_Improving_the_Robustness_of_Audio_Deepfake_Detection_on_AI-Processed_Data.pdf",
+        "filename": "Auxiliary_Multi-Label_Training_For_Improving_the_Robustness_of_Audio_Deepfake_Detection_on_AI-Processed_Data.pdf",
+        "content_hash": "d3382462d5d9f1dd42767316cf630eaac2f6c03cd4b2d08f2eec99f35ac8d2bb"
+      },
+      {
+        "document_id": 58,
+        "title": "AWaveFormer_Audio_Wavelet_Transformer_Network_for_Generalized_Audio_Deepfake_Detection.pdf",
+        "filename": "AWaveFormer_Audio_Wavelet_Transformer_Network_for_Generalized_Audio_Deepfake_Detection.pdf",
+        "content_hash": "bb14008aa1c41a8d8067b2d64b75014ebb1f68e493079371820416fdcccaedce"
+      },
+      {
+        "document_id": 59,
+        "title": "Beyond_the_Illusion_Ensemble_Learning_for_Effective_Voice_Deepfake_Detection.pdf",
+        "filename": "Beyond_the_Illusion_Ensemble_Learning_for_Effective_Voice_Deepfake_Detection.pdf",
+        "content_hash": "4953cebcc4009b849454d09bf4a998bcf23c47b4e4939a10af8d92f42668eb2b"
+      },
+      {
+        "document_id": 60,
+        "title": "BTS-E_Audio_Deepfake_Detection_Using_Breathing-Talking-Silence_Encoder.pdf",
+        "filename": "BTS-E_Audio_Deepfake_Detection_Using_Breathing-Talking-Silence_Encoder.pdf",
+        "content_hash": "9046839edb16f6dc55dce1737f9a1697ba127bc7c4d0c4506ef9ef8669a03da9"
+      },
+      {
+        "document_id": 61,
+        "title": "CANARY_Collision-Free_Audio_Watermarking_for_Proactive_Deepfake_Detection.pdf",
+        "filename": "CANARY_Collision-Free_Audio_Watermarking_for_Proactive_Deepfake_Detection.pdf",
+        "content_hash": "42ab369d9e387213873611b6b706006e25cdb3eaa8fade35e958cb5346208ade"
+      },
+      {
+        "document_id": 62,
+        "title": "Capsule_Networks_and_LSTM_Models_for_Robust_Deepfake_Detection_in_Audio_and_Video.pdf",
+        "filename": "Capsule_Networks_and_LSTM_Models_for_Robust_Deepfake_Detection_in_Audio_and_Video.pdf",
+        "content_hash": "e35b5e3bf39727bffa00e3cd99691ecadcba1b661ca778e5fd7a117094d55855"
+      },
+      {
+        "document_id": 63,
+        "title": "Contributions_of_Jitter_and_Shimmer_in_the_Voice_for_Fake_Audio_Detection.pdf",
+        "filename": "Contributions_of_Jitter_and_Shimmer_in_the_Voice_for_Fake_Audio_Detection.pdf",
+        "content_hash": "3e0e0799563aa8609b62aa7517976574a742736092950c0454b4452ae4b8aa19"
+      },
+      {
+        "document_id": 65,
+        "title": "Cyclostationarity_Analysis_as_a_Complement_to_Self-Supervised_Representations_for_Speech_Deepfake_Detection.pdf",
+        "filename": "Cyclostationarity_Analysis_as_a_Complement_to_Self-Supervised_Representations_for_Speech_Deepfake_Detection.pdf",
+        "content_hash": "12d0921b2a03057787007974d1ee1cdc4a375da1febcf5fec992fdeeaa7f90f8"
+      },
+      {
+        "document_id": 67,
+        "title": "Deepfake_Audio_Detection_A_Comparative_Study_of_Advanced_Deep_Learning_Models.pdf",
+        "filename": "Deepfake_Audio_Detection_A_Comparative_Study_of_Advanced_Deep_Learning_Models.pdf",
+        "content_hash": "eb5f227574325a07ab13f049b05bee69b3f4b3a79218a8f749adb9b9b0326d2a"
+      },
+      {
+        "document_id": 68,
+        "title": "Deepfake_Audio_Detection_in_Low-Resource_Languages_A_Case_Study_of_Urdu.pdf",
+        "filename": "Deepfake_Audio_Detection_in_Low-Resource_Languages_A_Case_Study_of_Urdu.pdf",
+        "content_hash": "83e1241973128593976dd10e85d5722240c9ce2aa9d3e29c456c7c84f50f8bb2"
+      },
+      {
+        "document_id": 70,
+        "title": "Deepfake_Video_Forensics_Using_ResNeXtLSTM_Visual_Modeling_and_DSP-Enhanced_Audio_Spectrogram_Analysis.pdf",
+        "filename": "Deepfake_Video_Forensics_Using_ResNeXtLSTM_Visual_Modeling_and_DSP-Enhanced_Audio_Spectrogram_Analysis.pdf",
+        "content_hash": "a063caa4e9f170efe662a6ba253b7e82f1387e64a98e93aacfcf4a44494f1cd0"
+      },
+      {
+        "document_id": 71,
+        "title": "Descriptor_Bangla_Audio_Spoofing_With_Four_Conditions_and_Real_Speech_BAS4R.pdf",
+        "filename": "Descriptor_Bangla_Audio_Spoofing_With_Four_Conditions_and_Real_Speech_BAS4R.pdf",
+        "content_hash": "d9aaa8732dac4e1661416aabd579a45e679eba2429c1e071112d41267bbed4cf"
+      },
+      {
+        "document_id": 72,
+        "title": "Descriptor_Extended-Length_Audio_Dataset_for_Synthetic_Voice_Detection_and_Speaker_Recognition_ELAD-SVDSR.pdf",
+        "filename": "Descriptor_Extended-Length_Audio_Dataset_for_Synthetic_Voice_Detection_and_Speaker_Recognition_ELAD-SVDSR.pdf",
+        "content_hash": "c375ac4410f87647fb17ec558b3e15a8fecb4bb5045206e6d84a09a21ccbf1cc"
+      },
+      {
+        "document_id": 74,
+        "title": "Detecting_Fake_Audio_of_Arabic_Speakers_Using_Self-Supervised_Deep_Learning.pdf",
+        "filename": "Detecting_Fake_Audio_of_Arabic_Speakers_Using_Self-Supervised_Deep_Learning.pdf",
+        "content_hash": "0e755c2f2971bdf71ec518e190fdd326b859934eaaa63594d0597b86a2dc84ea"
+      },
+      {
+        "document_id": 76,
+        "title": "Dual-Channel_Deepfake_Audio_Detection_Leveraging_Direct_and_Reverberant_Waveforms.pdf",
+        "filename": "Dual-Channel_Deepfake_Audio_Detection_Leveraging_Direct_and_Reverberant_Waveforms.pdf",
+        "content_hash": "bee1ba000c8a7e65ecdcce67865251ab772626ef4dd51659bd706d9eac59a97e"
+      },
+      {
+        "document_id": 79,
+        "title": "Enhancing_Cross-Scenario_Speaker_Recognition_A_PWPE-Res2Net-Sub-center-TDNN_Approach.pdf",
+        "filename": "Enhancing_Cross-Scenario_Speaker_Recognition_A_PWPE-Res2Net-Sub-center-TDNN_Approach.pdf",
+        "content_hash": "9270576acb435bc39c2cbe1081bdccbdc2a3d9b9be122988e9eeb0f3801954d8"
+      },
+      {
+        "document_id": 81,
+        "title": "Exploiting_Neural_Speech_Enhancement_Models_to_Undermine_Voice_Watermarking.pdf",
+        "filename": "Exploiting_Neural_Speech_Enhancement_Models_to_Undermine_Voice_Watermarking.pdf",
+        "content_hash": "f1b50594a84dd356540d4afd0664f9671228e176e220230601c9d54405078b8d"
+      },
+      {
+        "document_id": 82,
+        "title": "Fast_and_Lightweight_Voice_Replay_Attack_Detection_via_Time-Frequency_Spectrum_Difference.pdf",
+        "filename": "Fast_and_Lightweight_Voice_Replay_Attack_Detection_via_Time-Frequency_Spectrum_Difference.pdf",
+        "content_hash": "143d957558526175429cc6edc7bc22b200ac2887aa03431fe96f10724e77f2db"
+      },
+      {
+        "document_id": 83,
+        "title": "FCRL-Net_Identity-Invariant_Forgery-Centric_Representation_Learning_for_Generalizable_and_Audio_Deepfake_Detection.pdf",
+        "filename": "FCRL-Net_Identity-Invariant_Forgery-Centric_Representation_Learning_for_Generalizable_and_Audio_Deepfake_Detection.pdf",
+        "content_hash": "b4c1648aab37dbaf6cfe83fd9d17444a383e4acc31ecdf4ce60d8d12c832f982"
+      },
+      {
+        "document_id": 84,
+        "title": "Fooling_the_Forgers_A_Multi-Stage_Framework_for_Audio_Deepfake_Detection.pdf",
+        "filename": "Fooling_the_Forgers_A_Multi-Stage_Framework_for_Audio_Deepfake_Detection.pdf",
+        "content_hash": "0f5bfd741c9419434c0222a255aa1f11d3a3fbd93500734940addac297ee1335"
+      },
+      {
+        "document_id": 86,
+        "title": "FTDKD_Frequency-Time_Domain_Knowledge_Distillation_for_Low-Quality_Compressed_Audio_Deepfake_Detection.pdf",
+        "filename": "FTDKD_Frequency-Time_Domain_Knowledge_Distillation_for_Low-Quality_Compressed_Audio_Deepfake_Detection.pdf",
+        "content_hash": "ac9452d488b063b5ab2c9357f9ca53c83746b197189c29439356e3140f683b97"
+      },
+      {
+        "document_id": 87,
+        "title": "Generalizable_Speech_Deepfake_Detection_Via_Information_Bottleneck_Enhanced_Adversarial_Alignment.pdf",
+        "filename": "Generalizable_Speech_Deepfake_Detection_Via_Information_Bottleneck_Enhanced_Adversarial_Alignment.pdf",
+        "content_hash": "cb04b451ca3bda5f0aa2d89286e19af1767e3c7b44bb950f5b3f0d72b5b1de5a"
+      },
+      {
+        "document_id": 88,
+        "title": "HM-CONFORMER_A_Conformer-Based_Audio_Deepfake_Detection_System_with_Hierarchical_Pooling_and_Multi-Level_Classification_Token_Aggregation_Methods.pdf",
+        "filename": "HM-CONFORMER_A_Conformer-Based_Audio_Deepfake_Detection_System_with_Hierarchical_Pooling_and_Multi-Level_Classification_Token_Aggregation_Methods.pdf",
+        "content_hash": "0b216b9bfa603abc8590d3fb9606e50ae85fb20f89528f9e3949fe17dba80189"
+      },
+      {
+        "document_id": 89,
+        "title": "How_to_Label_Resynthesized_Audio_The_Dual_Role_of_Neural_Audio_Codecs_in_Audio_Deepfake_Detection.pdf",
+        "filename": "How_to_Label_Resynthesized_Audio_The_Dual_Role_of_Neural_Audio_Codecs_in_Audio_Deepfake_Detection.pdf",
+        "content_hash": "75e1cd44e1585a744282c47aeac93dacff482b5c074a67c74e9c08a950f440bb"
+      },
+      {
+        "document_id": 90,
+        "title": "Hubert-Derived_SSL_Features_and_ECAPA-TDNN_Matching_for_Robust_Audio_Deepfake_Detection.pdf",
+        "filename": "Hubert-Derived_SSL_Features_and_ECAPA-TDNN_Matching_for_Robust_Audio_Deepfake_Detection.pdf",
+        "content_hash": "eb35d59ff75907e73a25953e4c45c797414aa47e75deb403bdc20e4731dc1e00"
+      },
+      {
+        "document_id": 91,
+        "title": "Hybrid_CNN-BiLSTM_approach_for_Deepfake_Voice_Detection.pdf",
+        "filename": "Hybrid_CNN-BiLSTM_approach_for_Deepfake_Voice_Detection.pdf",
+        "content_hash": "b2b7cb802fd17d56aae63cf1226f7846f245662371d1e93a5b0fb3a71fd6756c"
+      },
+      {
+        "document_id": 94,
+        "title": "Improving_Short_Utterance_Anti-Spoofing_with_Aasist2.pdf",
+        "filename": "Improving_Short_Utterance_Anti-Spoofing_with_Aasist2.pdf",
+        "content_hash": "d51463bfd8fd5349137142d8ccace6498bd002187afc7b46e6273560d87f740e"
+      },
+      {
+        "document_id": 96,
+        "title": "Integrating_Audio-Visual_Features_For_Multimodal_Deepfake_Detection.pdf",
+        "filename": "Integrating_Audio-Visual_Features_For_Multimodal_Deepfake_Detection.pdf",
+        "content_hash": "6441770a1d15f9039544aba1632d531263639d34359512359c2df07e977a8f7f"
+      },
+      {
+        "document_id": 97,
+        "title": "Integrating_Spectro-Temporal_Cross_Aggregation_and_Multi-Scale_Dynamic_Learning_for_Audio_Deepfake_Detection.pdf",
+        "filename": "Integrating_Spectro-Temporal_Cross_Aggregation_and_Multi-Scale_Dynamic_Learning_for_Audio_Deepfake_Detection.pdf",
+        "content_hash": "800aa3cde428b39c69e244a1af67bc1633807b595d702a119bf16c401c99f869"
+      },
+      {
+        "document_id": 98,
+        "title": "Investigating_voiced_and_unvoiced_regions_of_speech_for_audio_deepfake_detection.pdf",
+        "filename": "Investigating_voiced_and_unvoiced_regions_of_speech_for_audio_deepfake_detection.pdf",
+        "content_hash": "7aa4d871fd52f158c713df1dc92486bd4950b9cafdda52e0aa991d4e3c205d6f"
+      },
+      {
+        "document_id": 99,
+        "title": "Leakage-Resistant_Evaluation_and_Feature-Collapse_Analysis_for_RVC_Deepfake_Speech_Detection_Using_a_Tri-Level_Speaker-Aware_Split.pdf",
+        "filename": "Leakage-Resistant_Evaluation_and_Feature-Collapse_Analysis_for_RVC_Deepfake_Speech_Detection_Using_a_Tri-Level_Speaker-Aware_Split.pdf",
+        "content_hash": "28d5c8bce0cadc6bb3b21c2713e3369ada2fe2b97d66b604fd92ea0bb3fa9a8b"
+      },
+      {
+        "document_id": 100,
+        "title": "Leveraging_Acoustic_Features_and_Deep_Neural_Architectures_for_Audio_Deepfake_Detection.pdf",
+        "filename": "Leveraging_Acoustic_Features_and_Deep_Neural_Architectures_for_Audio_Deepfake_Detection.pdf",
+        "content_hash": "bc518042584fd07b29630f69a1c2f49e7eb20f14f8432d155ef3de1cd54dd179"
+      },
+      {
+        "document_id": 102,
+        "title": "MADD_A_Multi-Lingual_Multi-Speaker_Audio_Deepfake_Detection_Dataset.pdf",
+        "filename": "MADD_A_Multi-Lingual_Multi-Speaker_Audio_Deepfake_Detection_Dataset.pdf",
+        "content_hash": "b0cdf40a133b7b9577019b991da0ecde70baf22675171e787ad5d4760010eb19"
+      },
+      {
+        "document_id": 103,
+        "title": "MFCC_vs._LFCC_for_Audio_Deepfake_Detection_The_Role_of_Delta_Features_and_Input_Length.pdf",
+        "filename": "MFCC_vs._LFCC_for_Audio_Deepfake_Detection_The_Role_of_Delta_Features_and_Input_Length.pdf",
+        "content_hash": "6e8bdb6f57730abebbfc71847810e9c5ccbe2646e2793302a5cdc40de8c6485b"
+      },
+      {
+        "document_id": 104,
+        "title": "MMDF-Net_A_Multimodal_Framework_for_Real-Time_Deepfake_Detection_Using_Visual_and_Audio_Features.pdf",
+        "filename": "MMDF-Net_A_Multimodal_Framework_for_Real-Time_Deepfake_Detection_Using_Visual_and_Audio_Features.pdf",
+        "content_hash": "40d44f44a76b6ac326edeac64a57d1a87cffaa3bd927ff42a6709e21c78f8bfe"
+      },
+      {
+        "document_id": 106,
+        "title": "Multi-Prototype_Variational_Information_Bottleneck_for_SSL-Based_Speech_Spoofing_Detection.pdf",
+        "filename": "Multi-Prototype_Variational_Information_Bottleneck_for_SSL-Based_Speech_Spoofing_Detection.pdf",
+        "content_hash": "1836bda7c3a3f6a3c3043ceb9bc0c1a7efa94d23e449a7f8bd9e0b8e70e4f406"
+      },
+      {
+        "document_id": 110,
+        "title": "Near_Real-Time_Deepfake_Audio_Detection_based_on_Speaker_Diarization_Techniques.pdf",
+        "filename": "Near_Real-Time_Deepfake_Audio_Detection_based_on_Speaker_Diarization_Techniques.pdf",
+        "content_hash": "41f780f3b866dff6ed0bc163a2a7cd9d4dbe12f856ad3a2518db04422687a3fd"
+      },
+      {
+        "document_id": 111,
+        "title": "Nes2Net_A_Lightweight_Nested_Architecture_for_Foundation_Model_Driven_Speech_Anti-Spoofing.pdf",
+        "filename": "Nes2Net_A_Lightweight_Nested_Architecture_for_Foundation_Model_Driven_Speech_Anti-Spoofing.pdf",
+        "content_hash": "ddd316ca47f4dbc88958266ddfca2f2224516bc3bb9107c429c4c3dd98b51648"
+      },
+      {
+        "document_id": 112,
+        "title": "NeXt-TDNN_Modernizing_Multi-Scale_Temporal_Convolution_Backbone_for_Speaker_Verification.pdf",
+        "filename": "NeXt-TDNN_Modernizing_Multi-Scale_Temporal_Convolution_Backbone_for_Speaker_Verification.pdf",
+        "content_hash": "d0c4b6632b868758510cfef7011f76e4992fe53fb3ee7bfd2e50d0488d8b599b"
+      },
+      {
+        "document_id": 113,
+        "title": "Orthogonal_Disentanglement_for_Generalizable_Audio_Deepfake_Detection.pdf",
+        "filename": "Orthogonal_Disentanglement_for_Generalizable_Audio_Deepfake_Detection.pdf",
+        "content_hash": "b5fa5ddbe1e82718145711c43ebe422b4b37f3f8688fcdb809087393f21b5ef7"
+      },
+      {
+        "document_id": 114,
+        "title": "Potential_of_Speech-Pathological_Features_for_Deepfake_Speech_Detection.pdf",
+        "filename": "Potential_of_Speech-Pathological_Features_for_Deepfake_Speech_Detection.pdf",
+        "content_hash": "4451c4f13d885a742f42cfa66fe57801053eb9be148ed39ba7abb2e029b36b7c"
+      },
+      {
+        "document_id": 115,
+        "title": "Q-Detect_An_Attention-Guided_Quantum_Ensemble_Framework_for_Robust_DeepFake_Audio_Detection.pdf",
+        "filename": "Q-Detect_An_Attention-Guided_Quantum_Ensemble_Framework_for_Robust_DeepFake_Audio_Detection.pdf",
+        "content_hash": "d0e249c4f4fd61f3eea36c485d9078401fa81ca7e5892bba7bd70c810e7fbfa1"
+      },
+      {
+        "document_id": 116,
+        "title": "REACTS_Robust_Ensemble_Approach_With_Comprehensive_Temporal_and_Spectral_Features_for_TTS_Speech_Detection.pdf",
+        "filename": "REACTS_Robust_Ensemble_Approach_With_Comprehensive_Temporal_and_Spectral_Features_for_TTS_Speech_Detection.pdf",
+        "content_hash": "8a12689078e437e7bc69205290d6a97f12e08c8756134c2f50b2930ebd12fc48"
+      },
+      {
+        "document_id": 117,
+        "title": "Real-Time_Deepfake_Detection_for_AI-Generated_Arabic_Speech.pdf",
+        "filename": "Real-Time_Deepfake_Detection_for_AI-Generated_Arabic_Speech.pdf",
+        "content_hash": "f8919d3df31d509c992bfe603a611783971d7c0f16f878e6e96fc60e8a19895b"
+      },
+      {
+        "document_id": 119,
+        "title": "RealACaller_Real-Time_Arabic_Audio_Deepfake_Detection_App_for_Smartphones.pdf",
+        "filename": "RealACaller_Real-Time_Arabic_Audio_Deepfake_Detection_App_for_Smartphones.pdf",
+        "content_hash": "6e9a283bbc1022bd226d69dca842c82e54bda4d2eaa1c64a86b36eab276ffb82"
+      },
+      {
+        "document_id": 120,
+        "title": "Robust_Audio_Deepfake_Detection_using_Ensemble_Confidence_Calibration.pdf",
+        "filename": "Robust_Audio_Deepfake_Detection_using_Ensemble_Confidence_Calibration.pdf",
+        "content_hash": "6160cf50b6e7f9c6f019ee45c8b3d8f8da489210b7d9a2b1259c0d8be26a915b"
+      },
+      {
+        "document_id": 122,
+        "title": "RPRA-ADD_Forgery_Trace_Enhancement-Driven_Audio_Deepfake_Detection.pdf",
+        "filename": "RPRA-ADD_Forgery_Trace_Enhancement-Driven_Audio_Deepfake_Detection.pdf",
+        "content_hash": "dd0aa85ae5a243ef6bbcb86563bc26b34fc64862974578d50bc4a773275caf10"
+      },
+      {
+        "document_id": 124,
+        "title": "Speech_DF_Arena_A_Leaderboard_for_Speech_DeepFake_Detection_Models.pdf",
+        "filename": "Speech_DF_Arena_A_Leaderboard_for_Speech_DeepFake_Detection_Models.pdf",
+        "content_hash": "2b98be771c38b8404c7cd916c42187befe58df7569eb5b2c806aa05aca891ad5"
+      },
+      {
+        "document_id": 125,
+        "title": "SpoofCeleb_Speech_Deepfake_Detection_and_SASV_in_the_Wild.pdf",
+        "filename": "SpoofCeleb_Speech_Deepfake_Detection_and_SASV_in_the_Wild.pdf",
+        "content_hash": "3e461612d8a6ce20a2cb58873ebff0785bf2ce87898dc0731cc0ec4a2ec0ce49"
+      },
+      {
+        "document_id": 129,
+        "title": "The_PartialSpoof_Database_and_Countermeasures_for_the_Detection_of_Short_Fake_Speech_Segments_Embedded_in_an_Utterance.pdf",
+        "filename": "The_PartialSpoof_Database_and_Countermeasures_for_the_Detection_of_Short_Fake_Speech_Segments_Embedded_in_an_Utterance.pdf",
+        "content_hash": "400336c4637a3b4587ddf0fff2df65396495a6575b5118bd5b7587761e8a74ba"
+      },
+      {
+        "document_id": 130,
+        "title": "The_Watermark_Shortcut_How_Provenance_Marking_Sabotages_Audio_Deepfake_Detection.pdf",
+        "filename": "The_Watermark_Shortcut_How_Provenance_Marking_Sabotages_Audio_Deepfake_Detection.pdf",
+        "content_hash": "3b03291431c3f6bd4152e2cfd3345568ba1ca0ae15e1d92a15788b1e4e3ff08f"
+      },
+      {
+        "document_id": 132,
+        "title": "Toward_Robust_Audio_Deepfake_Detection_in_Real_Acoustic_Environments_Limitations_of_MFCC-Based_Classical_Models_and_the_Advantages_of_Deep_Learning_with_Domain_Adaptation.pdf",
+        "filename": "Toward_Robust_Audio_Deepfake_Detection_in_Real_Acoustic_Environments_Limitations_of_MFCC-Based_Classical_Models_and_the_Advantages_of_Deep_Learning_with_Domain_Adaptation.pdf",
+        "content_hash": "4efd2e087ff9e7cfc71e5ae05ea6f921c8c9d732b2e9aeb692d67a35f451d34b"
+      },
+      {
+        "document_id": 137,
+        "title": "XAI-Powered_Cyberattack_Detection_in_Phone_Calls_A_Machine_Learning_and_ASR_Approach.pdf",
+        "filename": "XAI-Powered_Cyberattack_Detection_in_Phone_Calls_A_Machine_Learning_and_ASR_Approach.pdf",
+        "content_hash": "cc996f085e506c0c9a30941e683eabfb5f738d254141cd47c5dba32dd9178c23"
+      }
+    ]
+  },
+  "planned_run": {
+    "provider": "deepseek",
+    "model": "deepseek-flash",
+    "max_questions": 90,
+    "budget_tokens": 2500000,
+    "budget_llm_calls": 800,
+    "budget_cost_cny_estimated_threshold": 10.0,
+    "price_input_cny_per_1m": 2.0,
+    "price_output_cny_per_1m": 6.0,
+    "delay_seconds": 1,
+    "note": "token and cost budgets are checked AFTER requests complete; ?10 is an estimated-cost stop threshold, not a strict actual spend cap"
+  }
+}

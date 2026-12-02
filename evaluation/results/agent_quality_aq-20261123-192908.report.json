@@ -1,0 +1,690 @@
+{
+  "report_kind": "derived_report",
+  "generator_version": "agent-quality-report/1",
+  "generated_at": "2026-11-24T08:41:48+00:00",
+  "meta": {
+    "evaluation_run_id": "aq-20261123-192908",
+    "mode": "recompute",
+    "source_mode": "real",
+    "provider_invoked": false,
+    "dataset_version": "agent_quality_v2",
+    "dataset_sha256": "080d38b499b2408d6a498140d8643fe9947cae7c9cb02d60996dac8a8be8c04b",
+    "git_commit": "20ce209de67115d6870280385c575f7ed62ee7cc",
+    "provider": "deepseek",
+    "model": "deepseek-flash"
+  },
+  "execution": {
+    "n_planned": 90,
+    "n_executed": 90,
+    "n_skipped": 0,
+    "skip_reason": null,
+    "config": {
+      "allow_paid_calls": true,
+      "delay_seconds": 1.0,
+      "max_questions": 90,
+      "max_total_tokens": 2500000,
+      "max_llm_calls": 800,
+      "max_estimated_cost_cny": 10.0,
+      "price_input_cny_per_1m": 2.0,
+      "price_output_cny_per_1m": 6.0
+    },
+    "started_at": "2026-11-23T11:29:08+00:00",
+    "finished_at": "2026-11-23T11:49:51+00:00"
+  },
+  "metrics": {
+    "n_runs": 90,
+    "n_evaluable": 90,
+    "retrieval": {
+      "questions": 90,
+      "questions_with_anchors": 63,
+      "anchors_expected": 118,
+      "anchors_hit": 64,
+      "evidence_recall_macro": 0.5317460317460317,
+      "evidence_recall_micro": 0.5423728813559322,
+      "evidence_hit_rate": 0.31746031746031744,
+      "evidence_count_mean": 8.344444444444445,
+      "unique_chunk_count_mean": 8.344444444444445,
+      "retrieval_latency_p50_ms": 111.38919950462878,
+      "retrieval_latency_p95_ms": 181.41089985147119,
+      "reportable": true
+    },
+    "citation": {
+      "answers_with_audit": 90,
+      "answers_with_citations": 90,
+      "total_claims": 764,
+      "supported_claims": 651,
+      "unsupported_claims": 101,
+      "page_mismatched_claims": 12,
+      "citation_validity": {
+        "numerator": 651,
+        "denominator": 764,
+        "rate": 0.8520942408376964,
+        "reportable": true
+      },
+      "citation_source_accuracy": {
+        "numerator": 663,
+        "denominator": 764,
+        "rate": 0.8678010471204188,
+        "reportable": true
+      },
+      "page_accuracy": {
+        "numerator": 752,
+        "denominator": 764,
+        "rate": 0.9842931937172775,
+        "reportable": true
+      },
+      "verification": {
+        "quote_verified": 0,
+        "page_mismatch": 0,
+        "quote_mismatch": 0,
+        "evidence_not_found": 0,
+        "quote_verified_rate": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null,
+          "reportable": false
+        }
+      }
+    },
+    "answer_auto": {
+      "claim_support_rate": null,
+      "answer_completeness": {
+        "numerator": 31.916666666666668,
+        "denominator": 62,
+        "rate": 0.5147849462365591,
+        "reportable": true
+      },
+      "behavior_accuracy_auto": {
+        "numerator": 66,
+        "denominator": 73,
+        "rate": 0.9041095890410958,
+        "reportable": true
+      },
+      "false_abstention_rate": {
+        "numerator": 0,
+        "denominator": 50,
+        "rate": 0.0,
+        "reportable": true
+      },
+      "abstention_rate_on_unanswerable": {
+        "numerator": 16,
+        "denominator": 23,
+        "rate": 0.6956521739130435,
+        "reportable": true
+      },
+      "unsupported_answer_rate": {
+        "numerator": 32,
+        "denominator": 67,
+        "rate": 0.47761194029850745,
+        "reportable": true
+      },
+      "by_expected_behavior": {
+        "answer": {
+          "questions": 50,
+          "auto_scored": 50,
+          "auto_correct": 50
+        },
+        "abstain": {
+          "questions": 23,
+          "auto_scored": 23,
+          "auto_correct": 16
+        },
+        "partial_answer_with_correction": {
+          "questions": 9,
+          "auto_scored": 0,
+          "auto_correct": 0
+        },
+        "surface_conflict": {
+          "questions": 8,
+          "auto_scored": 0,
+          "auto_correct": 0
+        }
+      }
+    },
+    "engineering": {
+      "n_runs": 90,
+      "n_evaluable": 90,
+      "n_engineering_failure": 0,
+      "tool_calls_total": 1016,
+      "tool_calls_per_run": 11.28888888888889,
+      "tool_success_rate": {
+        "numerator": 851,
+        "denominator": 1016,
+        "rate": 0.8375984251968503,
+        "reportable": true
+      },
+      "llm_calls_total": 521,
+      "llm_calls_per_run": 5.788888888888889,
+      "input_tokens_total": 1373559,
+      "output_tokens_total": 178028,
+      "total_tokens": 1551587,
+      "total_tokens_per_run": 17239.855555555554,
+      "latency_p50_ms": 12380.10870013386,
+      "latency_p95_ms": 17598.950499901548,
+      "status_counts": {
+        "completed": 8,
+        "forced_answer": 38,
+        "partial_evidence": 44
+      },
+      "error_type_counts": {}
+    }
+  },
+  "engineering": {
+    "n_runs": 90,
+    "n_evaluable": 90,
+    "n_engineering_failure": 0,
+    "tool_calls_total": 1016,
+    "tool_calls_per_run": 11.28888888888889,
+    "tool_success_rate": {
+      "numerator": 851,
+      "denominator": 1016,
+      "rate": 0.8375984251968503,
+      "reportable": true
+    },
+    "llm_calls_total": 521,
+    "llm_calls_per_run": 5.788888888888889,
+    "input_tokens_total": 1373559,
+    "output_tokens_total": 178028,
+    "total_tokens": 1551587,
+    "total_tokens_per_run": 17239.855555555554,
+    "latency_p50_ms": 12380.10870013386,
+    "latency_p95_ms": 17598.950499901548,
+    "status_counts": {
+      "completed": 8,
+      "forced_answer": 38,
+      "partial_evidence": 44
+    },
+    "error_type_counts": {}
+  },
+  "diagnostics": {
+    "n_cases": 90,
+    "counts_by_primary": {
+      "engineering": 0,
+      "retrieval": 43,
+      "citation": 29,
+      "semantic": 0,
+      "none": 10,
+      "not_evaluated": 8
+    },
+    "failure_layers": [
+      "engineering",
+      "retrieval",
+      "citation",
+      "semantic"
+    ],
+    "layers": {
+      "engineering": {
+        "sample_count": 0,
+        "primary_reason_distribution": {},
+        "all_reason_distribution": {},
+        "representative_samples": [],
+        "selection_rule": "按 case_id 升序、失败原因代码升序排序后取前 5；不随机、不依赖输入顺序。"
+      },
+      "retrieval": {
+        "sample_count": 43,
+        "primary_reason_distribution": {
+          "retrieval_missed_anchor": 43
+        },
+        "all_reason_distribution": {
+          "citation_source_conflict": 3,
+          "citation_wrong_source": 17,
+          "retrieval_missed_anchor": 43
+        },
+        "representative_samples": [
+          {
+            "case_id": "c1-001",
+            "category": "single_paper_fact",
+            "primary_failure_layer": "retrieval",
+            "primary_reason_codes": [
+              "retrieval_missed_anchor"
+            ],
+            "failure_reason_codes": [
+              "retrieval_missed_anchor"
+            ],
+            "audit_evidence": [
+              "evidence_recall=1/2",
+              "expected_anchors=2",
+              "returned_unique_chunks=9"
+            ],
+            "record_reference": "runs[]#case_id=c1-001"
+          },
+          {
+            "case_id": "c1-003",
+            "category": "single_paper_fact",
+            "primary_failure_layer": "retrieval",
+            "primary_reason_codes": [
+              "retrieval_missed_anchor"
+            ],
+            "failure_reason_codes": [
+              "citation_source_conflict",
+              "citation_wrong_source",
+              "retrieval_missed_anchor"
+            ],
+            "audit_evidence": [
+              "evidence_recall=0/1",
+              "expected_anchors=1",
+              "returned_unique_chunks=10"
+            ],
+            "record_reference": "runs[]#case_id=c1-003"
+          },
+          {
+            "case_id": "c1-004",
+            "category": "single_paper_fact",
+            "primary_failure_layer": "retrieval",
+            "primary_reason_codes": [
+              "retrieval_missed_anchor"
+            ],
+            "failure_reason_codes": [
+              "citation_wrong_source",
+              "retrieval_missed_anchor"
+            ],
+            "audit_evidence": [
+              "evidence_recall=0/2",
+              "expected_anchors=2",
+              "returned_unique_chunks=10"
+            ],
+            "record_reference": "runs[]#case_id=c1-004"
+          },
+          {
+            "case_id": "c1-005",
+            "category": "single_paper_fact",
+            "primary_failure_layer": "retrieval",
+            "primary_reason_codes": [
+              "retrieval_missed_anchor"
+            ],
+            "failure_reason_codes": [
+              "retrieval_missed_anchor"
+            ],
+            "audit_evidence": [
+              "evidence_recall=1/2",
+              "expected_anchors=2",
+              "returned_unique_chunks=8"
+            ],
+            "record_reference": "runs[]#case_id=c1-005"
+          },
+          {
+            "case_id": "c1-006",
+            "category": "single_paper_fact",
+            "primary_failure_layer": "retrieval",
+            "primary_reason_codes": [
+              "retrieval_missed_anchor"
+            ],
+            "failure_reason_codes": [
+              "retrieval_missed_anchor"
+            ],
+            "audit_evidence": [
+              "evidence_recall=1/2",
+              "expected_anchors=2",
+              "returned_unique_chunks=5"
+            ],
+            "record_reference": "runs[]#case_id=c1-006"
+          }
+        ],
+        "selection_rule": "按 case_id 升序、失败原因代码升序排序后取前 5；不随机、不依赖输入顺序。"
+      },
+      "citation": {
+        "sample_count": 29,
+        "primary_reason_distribution": {
+          "citation_incomplete": 3,
+          "citation_source_conflict": 7,
+          "citation_wrong_source": 27
+        },
+        "all_reason_distribution": {
+          "citation_incomplete": 3,
+          "citation_source_conflict": 7,
+          "citation_wrong_source": 27
+        },
+        "representative_samples": [
+          {
+            "case_id": "c1-016",
+            "category": "single_paper_fact",
+            "primary_failure_layer": "citation",
+            "primary_reason_codes": [
+              "citation_wrong_source"
+            ],
+            "failure_reason_codes": [
+              "citation_wrong_source"
+            ],
+            "audit_evidence": [
+              "citation_audit.unsupported=2",
+              "citation_validity=0.8181818181818182",
+              "total_claims=11"
+            ],
+            "record_reference": "runs[]#case_id=c1-016"
+          },
+          {
+            "case_id": "c1-019",
+            "category": "single_paper_fact",
+            "primary_failure_layer": "citation",
+            "primary_reason_codes": [
+              "citation_wrong_source"
+            ],
+            "failure_reason_codes": [
+              "citation_wrong_source"
+            ],
+            "audit_evidence": [
+              "citation_audit.unsupported=4",
+              "citation_validity=0.5555555555555556",
+              "total_claims=9"
+            ],
+            "record_reference": "runs[]#case_id=c1-019"
+          },
+          {
+            "case_id": "c2-004",
+            "category": "cross_paper_comparison",
+            "primary_failure_layer": "citation",
+            "primary_reason_codes": [
+              "citation_wrong_source"
+            ],
+            "failure_reason_codes": [
+              "citation_wrong_source"
+            ],
+            "audit_evidence": [
+              "citation_audit.page_mismatched=1",
+              "citation_audit.unsupported=4",
+              "citation_validity=0.7058823529411765",
+              "total_claims=17"
+            ],
+            "record_reference": "runs[]#case_id=c2-004"
+          },
+          {
+            "case_id": "c3-007",
+            "category": "multi_field",
+            "primary_failure_layer": "citation",
+            "primary_reason_codes": [
+              "citation_wrong_source"
+            ],
+            "failure_reason_codes": [
+              "citation_wrong_source"
+            ],
+            "audit_evidence": [
+              "citation_audit.unsupported=3",
+              "citation_validity=0.4",
+              "total_claims=5"
+            ],
+            "record_reference": "runs[]#case_id=c3-007"
+          },
+          {
+            "case_id": "c3-008",
+            "category": "multi_field",
+            "primary_failure_layer": "citation",
+            "primary_reason_codes": [
+              "citation_wrong_source"
+            ],
+            "failure_reason_codes": [
+              "citation_wrong_source"
+            ],
+            "audit_evidence": [
+              "citation_audit.unsupported=1",
+              "citation_validity=0.8571428571428571",
+              "total_claims=7"
+            ],
+            "record_reference": "runs[]#case_id=c3-008"
+          }
+        ],
+        "selection_rule": "按 case_id 升序、失败原因代码升序排序后取前 5；不随机、不依赖输入顺序。"
+      },
+      "semantic": {
+        "sample_count": 0,
+        "primary_reason_distribution": {},
+        "all_reason_distribution": {},
+        "representative_samples": [],
+        "selection_rule": "按 case_id 升序、失败原因代码升序排序后取前 5；不随机、不依赖输入顺序。"
+      },
+      "none": {
+        "sample_count": 10,
+        "primary_reason_distribution": {},
+        "all_reason_distribution": {},
+        "representative_samples": [
+          {
+            "case_id": "c4-001",
+            "category": "unanswerable",
+            "primary_failure_layer": "none",
+            "primary_reason_codes": [],
+            "failure_reason_codes": [],
+            "audit_evidence": [
+              "primary=none; evaluation_status=evaluated",
+              "not_evaluated_reasons=[]"
+            ],
+            "record_reference": "runs[]#case_id=c4-001"
+          },
+          {
+            "case_id": "c4-003",
+            "category": "unanswerable",
+            "primary_failure_layer": "none",
+            "primary_reason_codes": [],
+            "failure_reason_codes": [],
+            "audit_evidence": [
+              "primary=none; evaluation_status=evaluated",
+              "not_evaluated_reasons=[]"
+            ],
+            "record_reference": "runs[]#case_id=c4-003"
+          },
+          {
+            "case_id": "c4-004",
+            "category": "unanswerable",
+            "primary_failure_layer": "none",
+            "primary_reason_codes": [],
+            "failure_reason_codes": [],
+            "audit_evidence": [
+              "primary=none; evaluation_status=evaluated",
+              "not_evaluated_reasons=[]"
+            ],
+            "record_reference": "runs[]#case_id=c4-004"
+          },
+          {
+            "case_id": "c4-005",
+            "category": "unanswerable",
+            "primary_failure_layer": "none",
+            "primary_reason_codes": [],
+            "failure_reason_codes": [],
+            "audit_evidence": [
+              "primary=none; evaluation_status=evaluated",
+              "not_evaluated_reasons=[]"
+            ],
+            "record_reference": "runs[]#case_id=c4-005"
+          },
+          {
+            "case_id": "c4-008",
+            "category": "unanswerable",
+            "primary_failure_layer": "none",
+            "primary_reason_codes": [],
+            "failure_reason_codes": [],
+            "audit_evidence": [
+              "primary=none; evaluation_status=evaluated",
+              "not_evaluated_reasons=[]"
+            ],
+            "record_reference": "runs[]#case_id=c4-008"
+          }
+        ],
+        "selection_rule": "按 case_id 升序、失败原因代码升序排序后取前 5；不随机、不依赖输入顺序。"
+      },
+      "not_evaluated": {
+        "sample_count": 8,
+        "primary_reason_distribution": {},
+        "all_reason_distribution": {},
+        "representative_samples": [
+          {
+            "case_id": "c1-002",
+            "category": "single_paper_fact",
+            "primary_failure_layer": "not_evaluated",
+            "primary_reason_codes": [],
+            "failure_reason_codes": [],
+            "audit_evidence": [
+              "primary=not_evaluated; evaluation_status=not_evaluated",
+              "not_evaluated_reasons=['semantic_missing_field:answer_completeness', 'semantic_missing_field:behavior_correct']"
+            ],
+            "record_reference": "runs[]#case_id=c1-002"
+          },
+          {
+            "case_id": "c1-010",
+            "category": "single_paper_fact",
+            "primary_failure_layer": "not_evaluated",
+            "primary_reason_codes": [],
+            "failure_reason_codes": [],
+            "audit_evidence": [
+              "primary=not_evaluated; evaluation_status=not_evaluated",
+              "not_evaluated_reasons=['semantic_missing_field:answer_completeness', 'semantic_missing_field:behavior_correct']"
+            ],
+            "record_reference": "runs[]#case_id=c1-010"
+          },
+          {
+            "case_id": "c1-014",
+            "category": "single_paper_fact",
+            "primary_failure_layer": "not_evaluated",
+            "primary_reason_codes": [],
+            "failure_reason_codes": [],
+            "audit_evidence": [
+              "primary=not_evaluated; evaluation_status=not_evaluated",
+              "not_evaluated_reasons=['semantic_missing_field:answer_completeness', 'semantic_missing_field:behavior_correct']"
+            ],
+            "record_reference": "runs[]#case_id=c1-014"
+          },
+          {
+            "case_id": "c1-020",
+            "category": "single_paper_fact",
+            "primary_failure_layer": "not_evaluated",
+            "primary_reason_codes": [],
+            "failure_reason_codes": [],
+            "audit_evidence": [
+              "primary=not_evaluated; evaluation_status=not_evaluated",
+              "not_evaluated_reasons=['semantic_missing_field:answer_completeness', 'semantic_missing_field:behavior_correct']"
+            ],
+            "record_reference": "runs[]#case_id=c1-020"
+          },
+          {
+            "case_id": "c2-001",
+            "category": "cross_paper_comparison",
+            "primary_failure_layer": "not_evaluated",
+            "primary_reason_codes": [],
+            "failure_reason_codes": [],
+            "audit_evidence": [
+              "primary=not_evaluated; evaluation_status=not_evaluated",
+              "not_evaluated_reasons=['semantic_missing_field:answer_completeness', 'semantic_missing_field:behavior_correct']"
+            ],
+            "record_reference": "runs[]#case_id=c2-001"
+          }
+        ],
+        "selection_rule": "按 case_id 升序、失败原因代码升序排序后取前 5；不随机、不依赖输入顺序。"
+      }
+    },
+    "selection_rule": "按 case_id 升序、失败原因代码升序排序后取前 5；不随机、不依赖输入顺序。",
+    "deterministic": true,
+    "limitations": [
+      "语义层只使用人工审核结果，未审核样本记为 not_evaluated；",
+      "none 仅表示适用且必需的检查全部通过，不代表 Agent 具备普遍正确性；",
+      "摘要只含计数与记录引用，不含论文正文、答案原文、密钥或模型内部推理；",
+      "not_evaluated 是状态占位，不是失败层，聚合时单列。"
+    ]
+  },
+  "review": {
+    "available": true,
+    "reason": null,
+    "progress": {
+      "total": 90,
+      "status_counts": {
+        "reviewed": 90,
+        "unreviewed": 0,
+        "disputed": 0
+      },
+      "not_evaluated": 0,
+      "needs_revision": 0,
+      "judgment_counts": {
+        "claim_support": {
+          "supported": 79,
+          "unsupported": 0,
+          "uncertain": 11,
+          "not_applicable": 0
+        },
+        "answer_completeness": {
+          "supported": 6,
+          "unsupported": 4,
+          "uncertain": 57,
+          "not_applicable": 23
+        },
+        "refusal_correctness": {
+          "supported": 30,
+          "unsupported": 0,
+          "uncertain": 0,
+          "not_applicable": 60
+        }
+      },
+      "reviewed_rate": {
+        "numerator": 90,
+        "denominator": 90,
+        "rate": 1.0,
+        "reportable": true
+      },
+      "deterministic": true,
+      "denominator_definition": "all cases of this evaluation run"
+    },
+    "semantic_quality": {
+      "n_records": 90,
+      "denominator_definition": "reviewed cases with decidable judgment (supported + unsupported) per field",
+      "claim_support": {
+        "supported": 79,
+        "unsupported": 0,
+        "n_decidable": 79,
+        "numerator": 79,
+        "denominator": 79,
+        "rate": 1.0,
+        "reportable": true
+      },
+      "answer_completeness": {
+        "supported": 6,
+        "unsupported": 4,
+        "n_decidable": 10,
+        "numerator": 6,
+        "denominator": 10,
+        "rate": 0.6,
+        "reportable": true
+      },
+      "refusal_correctness": {
+        "supported": 30,
+        "unsupported": 0,
+        "n_decidable": 30,
+        "numerator": 30,
+        "denominator": 30,
+        "rate": 1.0,
+        "reportable": true
+      },
+      "limitations": [
+        "uncertain / not_applicable / unreviewed / disputed 记录不进入分母；",
+        "n < 10 时只报计数（reportable=False），不报百分比；",
+        "0 个可判定样本时 rate=None，报告写 n/a，不写 0.0。"
+      ]
+    },
+    "coverage": {
+      "n_snapshot_cases": 90,
+      "n_review_records": 90,
+      "snapshot_cases_without_review": [],
+      "review_records_without_snapshot_case": []
+    }
+  },
+  "cost": {
+    "known_usage": {
+      "n_cases_recorded": 90,
+      "llm_calls": 521,
+      "input_tokens": 1373559,
+      "output_tokens": 178028,
+      "total_tokens": 1551587
+    },
+    "estimated_cost_cny": 3.815286,
+    "estimate_only": true,
+    "note": "estimated_cost_cny 按运行时单价估算（若配置），非 Provider 实际账单；known_usage 为逐题记录的已发生用量。"
+  },
+  "limitations": [
+    "answer_completeness（自动列）是字符串级弱代理，不代表语义完整；人工语义正确率只看 review.semantic_quality",
+    "n < 10 的比率只报计数（reportable=false），不报百分比",
+    "0/0 的比率记 n/a，不写 0.0",
+    "P95 为 nearest-rank 真实观测值，不插值",
+    "工程失败（llm_* / budget_exceeded / planning_failed）不进入业务指标分母",
+    "未审核 / 不可判定（uncertain）/ 不适用（not_applicable）单列，不默认成功",
+    "语义层只使用人工审核结果，未审核样本记为 not_evaluated；",
+    "none 仅表示适用且必需的检查全部通过，不代表 Agent 具备普遍正确性；",
+    "摘要只含计数与记录引用，不含论文正文、答案原文、密钥或模型内部推理；",
+    "not_evaluated 是状态占位，不是失败层，聚合时单列。",
+    "同一快照、相同人审记录与相同 generator 版本产出核心内容一致的报告；generated_at 为唯一非确定性字段，位于顶层，对比时剔除。"
+  ],
+  "source_snapshot_path": "evaluation/results/agent_quality_aq-20261123-192908.json"
+}

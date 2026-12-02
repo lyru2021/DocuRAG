@@ -3,6 +3,7 @@ import json
 import logging
 from collections.abc import Callable
 from contextlib import AbstractContextManager
+from time import perf_counter
 
 from sqlalchemy import select
 from sqlalchemy.orm import Session
@@ -82,6 +83,14 @@ def search_chunks_hybrid(
     换成带 `degraded` 字段的 dict 会让全部证据被静默丢弃。
     """
 
+    trace_sink = None
+    try:
+        from app.evaluation.agent_quality.retrieval_trace import current_binding
+        binding = current_binding()
+        if binding is not None and binding.collector.enabled:
+            trace_sink = binding.collector.sink
+    except Exception:
+        pass
     orchestrator = SearchOrchestrator(
         {
             "keyword_literal": KeywordRetriever(
@@ -95,6 +104,7 @@ def search_chunks_hybrid(
         },
         # 单路失败只回滚该路的 SAVEPOINT。否则 PostgreSQL 会把整个事务
         # 标记为 aborted，另一路也查不了，降级就无从谈起。
+        trace_sink=trace_sink,
         retrieval_runner=lambda operation: run_with_savepoint(
             db,
             operation,
@@ -147,6 +157,71 @@ def search_chunks_hybrid(
     return response.results
 
 
+def search_chunks_with_default_fallback(service: SearchService, args: SearchChunksArgs):
+    """Implicit literal searches retry once with AND-FTS only on no hits.
+
+    Explicit modes retain their exact semantics; errors propagate unchanged.
+    The retry is internal to one bounded tool call, like hybrid retrieval.
+    """
+    results = service.search_chunks(
+        args.query, mode=args.mode, document_id=args.document_id, limit=args.limit
+    )
+    if not results and args.mode == "literal" and "mode" not in args.model_fields_set:
+        # The optional evaluation trace counts statements on this session's
+        # connection only; no listener is installed on the production path.
+        from app.evaluation.agent_quality.retrieval_trace import current_binding
+        binding = current_binding()
+        connection = None
+        count = None
+        listener = None
+        if binding is not None and binding.collector.enabled:
+            try:
+                from sqlalchemy import event
+                connection = service.db.connection()
+                count = [0]
+                def listener(*_args, **_kwargs):
+                    count[0] += 1
+                event.listen(connection, "before_cursor_execute", listener)
+            except Exception:
+                connection, listener, count = None, None, None
+        started = perf_counter()
+        fallback_results = None
+        error = None
+        try:
+            fallback_results = service.search_chunks(
+                args.query, mode="fts", document_id=args.document_id, limit=args.limit
+            )
+            return fallback_results
+        except Exception as exc:
+            error = type(exc).__name__
+            raise
+        finally:
+            if connection is not None and listener is not None:
+                try:
+                    event.remove(connection, "before_cursor_execute", listener)
+                except Exception:
+                    pass
+            if binding is not None and binding.collector.enabled:
+                try:
+                    from app.evaluation.agent_quality.retrieval_trace import RetrievalTrace, query_reference
+                    ids = tuple(item.chunk_id for item in (fallback_results or []))
+                    binding.collector.record(RetrievalTrace(
+                        run_id=binding.run_id, case_id=binding.case_id,
+                        tool_call_id=binding.tool_call_id, retrieval_mode="fts",
+                        document_id=args.document_id, limit=args.limit,
+                        query=args.query if binding.collector.include_raw_query else None,
+                        query_reference=query_reference(args.query),
+                        returned_chunk_ids=ids, returned_chunk_ranks=tuple(range(1, len(ids) + 1)),
+                        elapsed_ms=(perf_counter() - started) * 1000, error_type=error,
+                        event="fallback", fallback=True, fallback_reason="implicit_literal_empty",
+                        extra_sql_count=count[0] if count is not None else None,
+                        result_count=len(ids),
+                    ))
+                except Exception:
+                    pass
+    return results
+
+
 def build_paper_tool_registry(
     session_factory: Callable[[], AbstractContextManager[Session]],
 ) -> ToolRegistry:
@@ -180,12 +255,7 @@ def build_paper_tool_registry(
             if args.mode == "hybrid":
                 return search_chunks_hybrid(db, service, args)
 
-            return service.search_chunks(
-                args.query,
-                mode=args.mode,
-                document_id=args.document_id,
-                limit=args.limit,
-            )
+            return search_chunks_with_default_fallback(service, args)
 
     def get_evidence_handler(args: GetEvidenceArgs):
         """在短事务内精确读取数据库中的 Chunk。"""

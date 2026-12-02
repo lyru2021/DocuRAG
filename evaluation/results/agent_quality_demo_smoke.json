@@ -1,0 +1,151 @@
+{
+  "snapshot_version": 1,
+  "kind": "execution_snapshot",
+  "evaluation_run_id": "demo-smoke-20261123",
+  "mode": "demo_smoke",
+  "dataset_version": "agent_quality_v2",
+  "dataset_sha256": "080d38b499b2408d6a498140d8643fe9947cae7c9cb02d60996dac8a8be8c04b",
+  "git_commit": null,
+  "provider": "n/a (synthetic demo)",
+  "model": "n/a (synthetic demo)",
+  "config": {
+    "note": "SYNTHETIC DEMO SNAPSHOT - 生成于 M5 验收，无付费调用、非真实模型输出",
+    "max_questions": 3
+  },
+  "started_at": "2026-11-23T18:50:00",
+  "finished_at": "2026-11-23T18:52:00",
+  "n_planned": 3,
+  "n_executed": 3,
+  "n_skipped": 0,
+  "skip_reason": null,
+  "cases": [
+    {
+      "question_id": "c1-001",
+      "category": "single_paper_fact",
+      "expected_behavior": "answer",
+      "status": "completed",
+      "error_type": null,
+      "answer": "The detector uses log-mel spectrogram features. [31:41]",
+      "expected_chunk_ids": [],
+      "evidence": [
+        {
+          "document_id": 58,
+          "chunk_id": 41,
+          "page_start": 1,
+          "page_end": 2
+        }
+      ],
+      "citation_audit": {
+        "total_claims": 2,
+        "supported": 2,
+        "unsupported": 0,
+        "page_mismatched": 0,
+        "has_any_citation": true
+      },
+      "verification": null,
+      "tool_calls": [
+        {
+          "name": "search_chunks",
+          "status": "success",
+          "elapsed_ms": 25.0
+        },
+        {
+          "name": "get_evidence",
+          "status": "success",
+          "elapsed_ms": 11.0
+        }
+      ],
+      "llm_calls": 3,
+      "input_tokens": 6400,
+      "output_tokens": 2100,
+      "total_tokens": 8500,
+      "latency_ms": 3200.0,
+      "auto_abstained": false,
+      "reference_answer_points": [
+        "audio wavelet transformer",
+        "wavelet transform",
+        "multi-scale pooling operations"
+      ],
+      "http_status": 200,
+      "cited_document_ids": [
+        58
+      ]
+    },
+    {
+      "question_id": "c1-002",
+      "category": "single_paper_fact",
+      "expected_behavior": "answer",
+      "status": "llm_timeout",
+      "error_type": null,
+      "answer": null,
+      "expected_chunk_ids": [],
+      "evidence": [],
+      "citation_audit": null,
+      "verification": null,
+      "tool_calls": [],
+      "llm_calls": 1,
+      "input_tokens": 800,
+      "output_tokens": 100,
+      "total_tokens": 900,
+      "latency_ms": 30000.0,
+      "auto_abstained": false,
+      "reference_answer_points": [
+        "hierarchical pooling",
+        "multi-level classification token aggregation"
+      ],
+      "http_status": null,
+      "cited_document_ids": []
+    },
+    {
+      "question_id": "c4-001",
+      "category": "unanswerable",
+      "expected_behavior": "abstain",
+      "status": "completed",
+      "error_type": null,
+      "answer": "I cannot determine this from the provided documents.",
+      "expected_chunk_ids": [],
+      "evidence": [],
+      "citation_audit": {
+        "total_claims": 2,
+        "supported": 1,
+        "unsupported": 1,
+        "page_mismatched": 0,
+        "has_any_citation": true
+      },
+      "verification": null,
+      "tool_calls": [
+        {
+          "name": "search_chunks",
+          "status": "success",
+          "elapsed_ms": 18.0
+        }
+      ],
+      "llm_calls": 3,
+      "input_tokens": 6400,
+      "output_tokens": 2100,
+      "total_tokens": 8500,
+      "latency_ms": 3200.0,
+      "auto_abstained": true,
+      "reference_answer_points": [],
+      "http_status": 200,
+      "cited_document_ids": [
+        115
+      ]
+    }
+  ],
+  "budget_usage": {
+    "n_cases_recorded": 3,
+    "llm_calls": 7,
+    "input_tokens": 13600,
+    "output_tokens": 4300,
+    "total_tokens": 17900
+  },
+  "cost": {
+    "known_usage": {
+      "total_tokens": 17900
+    },
+    "estimated_cost_cny": null,
+    "estimate_only": true,
+    "note": "演示快照：未配置单价，费用 n/a。"
+  }
+}

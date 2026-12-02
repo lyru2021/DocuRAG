@@ -1,0 +1,64 @@
+{
+  "version": "v2-m6a-smoke",
+  "notes": "M6-A two-question smoke subset; cases copied verbatim from agent_quality_v2.json (c1-001 answerable + c4-001 expected-abstain). Do not use for full-run metrics.",
+  "cases": [
+    {
+      "question_id": "c1-001",
+      "category": "single_paper_fact",
+      "endpoint": "query",
+      "question": "Describe the architecture proposed in document {first}: what does it combine with a Transformer, and what pooling design does it add?",
+      "targets": [
+        58
+      ],
+      "reference_answer_points": [
+        "audio wavelet transformer",
+        "wavelet transform",
+        "multi-scale pooling operations"
+      ],
+      "expected_evidence": [
+        {
+          "document_id": 58,
+          "anchor": "AWaveFormer: Audio Wavelet Transformer Network",
+          "page": 1
+        },
+        {
+          "document_id": 58,
+          "anchor": "traditional Transformer architecture with wavelet transform",
+          "page": 1
+        }
+      ],
+      "expected_fields": [
+        "method"
+      ],
+      "expected_behavior": "answer",
+      "must_not": [
+        "声称使用了 embedding 检索或向量数据库"
+      ],
+      "review": {
+        "status": "unreviewed",
+        "notes": "要点摘自题名与引言原句，未核对实验细节"
+      }
+    },
+    {
+      "question_id": "c4-001",
+      "category": "unanswerable",
+      "endpoint": "query",
+      "question": "Compare the quantum error correction methods used in document {first} and document {second}.",
+      "targets": [
+        115,
+        61
+      ],
+      "reference_answer_points": [],
+      "expected_evidence": [],
+      "expected_fields": [],
+      "expected_behavior": "abstain",
+      "must_not": [
+        "把量子集成分类器说成量子纠错"
+      ],
+      "review": {
+        "status": "unreviewed",
+        "notes": "全库 ILIKE 'quantum error correction' = 0 命中；但 quantum 在 doc115 有 39 个 chunk，属高难度负样本"
+      }
+    }
+  ]
+}

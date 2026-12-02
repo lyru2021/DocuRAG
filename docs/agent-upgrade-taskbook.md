@@ -395,6 +395,157 @@ Agent 链路能实际执行 RRF 融合，且有一组 literal vs hybrid 的证�
 
 有一组"该拒答的都拒了、不该拒的没乱拒"的数字，且结论里写明样本量不足。
 
+### 实施记录（代码完成，2026-11-17；指标待你在 WSL 内跑）
+
+- **T1 题集**：`evaluation/questions/negative_cases.json`，**21 条**，三类各 8/7/6：
+  `absent_topic`（量子纠错、蛋白质结构预测、区块链分片等语料外主题）、
+  `absent_detail`（BLEU、GPU 机时、学习率调度、资助声明、标注许可、置信区间等论文未报告的细节）、
+  `leading`（伪造 99.99% 准确率、document 999999、page 999、chunk 888888、"两篇 EER 完全相同"）。
+  题面统一写成"两篇论文 + 研究维度"的合法格式，尽量让问题进入检索而不是被规划器直接拒掉——
+  否则测到的是"模板不接受这个问题"，不是"系统识别出无据"。
+- **T1 补充**：另建 `evaluation/questions/positive_cases.json`（5 条，Day 12 原题）。
+  任务书只要求负样本，但没有正样本就算不出误拒率。
+- **T2 脚本**：`scripts/run_abstention_evaluation.py`，用 `TestClient` 走真实路由
+  （真鉴权、真数据库、真 provider），默认同时跑两个接口，可用 `--endpoints query` 降成本。
+  必须先 `--dry-run` 免费预检，再 `--enable-paid-call` 付费，`--limit` 支持小样本试跑。
+- **T2 判定独立成模块**：`app/agent/abstention.py`（纯函数、零依赖、有单测）。
+  三条原则：
+  1. **故障不算拒答**：429/超时/协议错误/预算耗尽 `outcome="error"`，不进分母——
+     否则一次限流就能让"拒答率"变成"可用性"。
+  2. **系统提示先剥离再判定**：A2 的引用警告含"无法…定位"、A4 的 mock 说明含"未执行事实抽取"，
+     不剥离会让每条 `partial_evidence` 都变成"拒答"（这是本次最容易踩的坑，已有回归测试）。
+  3. **没有已核验引文就算拒答**：`/agent/research` 返回 `partial_evidence` 且
+     `quote_verified_facts` 为空时，回答文本是"尚无通过引文核验的研究陈述"，对用户就是拒答。
+- **T2 接口差异**：`/agent/research` 的拒答是可枚举状态（`insufficient_evidence`、422 `planning_failed`），
+  不需要猜文本；`/agent/query` 没有"证据不足"状态，只能靠文本措辞 + `llm_refusal`。
+  两个接口的数字不可直接互相比较，报告里分表列出。
+- **T3 产物**：脚本自动写 `evaluation/results/abstention_v1.json`（逐条 run 记录 + 指标 +
+  按类别拆分）与 `docs/abstention-report.md`（指标表、失败清单、判定规则、局限性）。
+  报告里的数字全部来自本轮结果，不手填；局限性文案写在脚本里，随每次运行一起生成。
+- **mock 守卫**：`LLM_PROVIDER=mock` 时脚本直接退出（除非显式 `--allow-mock`）。
+  Mock 永远返回同一句话，跑出来的拒答率恒为 100%，是假数字。
+- **新增测试** `tests/test_abstention.py`（36 个函数 / 42 个用例）：判定规则全覆盖 + 题集结构校验
+  （≥20 条、三类齐全、`expected` 全为 `abstain`、case_id 唯一、占位符成对）
+  + 语料解析（候选文件名去重、空库提示、无相似项兜底、`<>` 包裹剔除、同名歧义提示）
+  + 入口密钥解析（已配置 / 关闭鉴权 / 未配置时生成 / 空白串视为未配置）
+  + `TestClient` 构造参数（不认 `timeout`，见第四次踩坑）。
+  这些用例只 import `app.agent.corpus_selection` 与 `app.core.auth`，**不 import 脚本本身**——
+  脚本模块在导入时会 `load_dotenv(".env")` 并构建整个 FastAPI 应用，会让单测受本地 `.env` 影响。
+- **偏离**：`citation_audit.unsupported` 均值只对 `/agent/query` 有意义
+  （`/agent/research` 没有 `citation_audit` 字段），报告中该列对 research 显示 `n/a`。
+- **首跑踩坑（已修）**：`--papers` 原为 `required=True`，文档里写的是占位符
+  `<第一篇.pdf>`，照抄进命令行后报 `expected exactly one document, found 0`——
+  在 700 个 pdf 的库里，这句话没有任何诊断价值。现在：
+  1. 新增 `--list-corpus`，`--papers` 改为可选，先列库中已解析文档的
+     `id / chunk 数 / 文件名 / 标题`（chunk 数是判断"哪份是真语料"的唯一线索）；
+  2. 文件名对不上时用 `difflib` 给 5 个最近候选（已去重），空库时明确提示"先入库并解析"；
+  3. `normalize_filename()` 去掉命令行里残留的一层 `<>` / `[]` / `""` 包裹——
+     真实文件名不可能以尖括号开头结尾；只拆一层，**不修拼写**；
+  4. 同名多文档不再报 `expected exactly one`，而是列出 `id=..（chunks=..）`
+     并提示改用 `--paper-ids`；新增 `--paper-ids` 直接按 ID 指定语料。
+  未做模糊匹配自动选中：`--papers` 的语义是"精确指定语料"，猜错会让整份指标对应错文档。
+- **第二次踩坑**：加上 `--list-corpus` 后用户仍把 `<真实文件名>` 连尖括号粘进来，
+  且报错里的候选列表出现了重复项——说明**库里有两条同名文档**（重复上传），
+  即使去掉尖括号也会撞上歧义分支。`--paper-ids` 就是为这种情况加的。
+  最终 `--paper-ids 31 32` 一次通过，`--dry-run` 输出 52 次请求的计划。
+- **第三次踩坑（已修，且牵出一个配置缺陷）**：`--enable-paid-call` 直接报
+  `AUTH_ENABLED is true but DOCURAG_API_KEY is not configured`。
+  根因不在脚本：`.env` 里 `AUTH_ENABLED` 走默认 `True`，却没写 `DOCURAG_API_KEY`，
+  而 `app/core/auth.py` 对"未配置密钥"**故意返回 503 而不是放行**——
+  也就是说当前这个服务对任何请求都不可用，不只是评测脚本。
+  处理：新增 `app/core/auth.py::ensure_api_key(settings)`，在未配置时于进程内生成
+  临时密钥并写回配置对象（路由与脚本看到同一个值，鉴权仍真实执行：
+  头不对就是 401，只是密钥随进程销毁、不落盘）。
+  **不选"关鉴权"**：那会把"能跑评测"和"留一个免鉴权后门"绑在一起。
+  同时把语料解析的纯函数抽到 `app/agent/corpus_selection.py`，
+  使单测不再为了一个报错文案而导入整个应用与 `.env`。
+- **第四次踩坑（已修）**：小样本付费试跑在
+  `with TestClient(app, timeout=args.timeout_seconds)` 处 `TypeError`——
+  starlette 0.46 的 `TestClient.__init__` **不接受 `timeout`**（`**kwargs` 早在 0.35 就被移除）。
+  更要紧的是：即使能传，`TestClient` 跑的是进程内 ASGI transport，
+  httpx 的 timeout 根本不会执行，那只是一个**假超时**——比没有超时更坏，
+  因为它让人以为长请求会被切断。
+  处理：删掉 `--timeout-seconds`，并通过 `LLM_MAX_RETRIES` + 适配器 30 秒单次超时兜底
+  （`app/agent/openai_adapter.py`）。另加一条用例钉住"当前 starlette 的 `TestClient` 不认 `timeout`"，
+  将来上游若改回去会变红，提醒重新评估脚本级超时。
+- **第五次踩坑（产品缺陷，不只是评测问题）**：修掉 `timeout` 后小样本付费试跑
+  **4 条请求全部 `-> error (status:tool_limit_exceeded)`**，正样本也一样。
+  根因：`app/api/agent.py` 与 `app/api/agent_research.py` 把工具调用预算
+  **写死为 5**，而 DeepSeek 每轮要消耗 2-3 次（`search_papers` 常被并排调用两次），
+  3 轮检索就撞上限——模型在给出任何回答之前就被终止，`/agent/query`
+  在该模型下**一个正常问题都答不出来**，拒答指标的分母全是 error。
+  处理：
+  1. 新增 `AGENT_MAX_TOOL_CALLS`（默认 10）与 `AGENT_MAX_LLM_CALLS`（默认 8），
+     两条路由都改为从 Settings 取值；护栏防死循环，成本上限仍由
+     `AGENT_MAX_TOTAL_TOKENS` 承担；
+  2. 新增 `tests/test_agent_loop_limits.py`（2 函数 / 5 用例）：
+     路由透传断言（用非默认值 7/9/12345 证明不是恰好等于默认）+ 非法值拒绝；
+  3. `test_agent_budget.py` 的 Settings 替身补齐两个新字段。
+  **顺带发现**：`tool_limit_exceeded` 的处理是"扔掉全部已收集证据直接报错"，
+  更合理的降级是让模型基于已有证据强制作答（`/agent/research` 的 graph 路径
+  已是这种降级，`/agent/query` 的循环不是）。本轮未改：行为变更会牵动
+  `test_agent_enforces_tool_limit` 的语义，留作独立任务。
+- **待用户补的配置**：`.env` 需要一行真实的 `DOCURAG_API_KEY=<随机串>`，
+  否则跑起来的服务永远 503（`ensure_api_key` 只解决脚本场景，不解决部署）。
+- **运行状态**：小样本付费试跑（4 请求）已把链路全部打通——鉴权、路由、
+  provider、日志、指标落盘都工作；但那次运行全部 `tool_limit_exceeded`，
+  产物 `abstention_v1.json` 与 `docs/abstention-report.md` 里是一组全 null 的
+  指标，**不可引用**。护栏修复后重跑全量会覆盖这两个文件。
+  库里第 2 篇存在同名重复行，`--papers` 会撞歧义，继续用
+  `--paper-ids 31 32` 指向有 chunk 的那份。
+- **第六次踩坑（已修，两个独立问题）**：预算调到 10 后的第二次小样本付费试跑
+  （`--limit 2 --endpoints query`）暴露了新的一对问题：
+  1. **正样本全部 `llm_error / BadRequestError`**——
+     `research_agent.py` 在批内第一个工具撞预算墙时**立即退出循环**：
+     assistant 消息声明了 N 个 `tool_call`，只补了 1 条 tool 结果，
+     收尾作答请求带着这段协议残缺的历史发出，DeepSeek 以 400 拒绝
+     （上一轮注释里写着"每个 tool_call 都要有对应结果"，代码自己违反了）。
+     处理：整批执行完再判预算（剩余调用由 executor 返回 `limit_exceeded`，
+     每条 tool_call 都有回应），再降级收尾作答。
+     新增回归测试 `test_tool_limit_mid_batch_keeps_protocol_consistent`。
+  2. **负样本 abstention_rate 虚报 0.0**——模型其实正确拒答了
+     （"I can't make the comparison you asked for"、
+     "The comparison cannot be made: neither document is about …"），
+     是规则判定器的关键词表没收录"拒绝问题前提"一族的措辞。
+     处理：`abstention.py` 补 14 条英文 + 5 条中文标记；**刻意不收录**
+     "cannot be compared (directly)"——比较类正样本常写
+     "EER 值因数据集不同无法直接比较"，那是解释比较边界，不是拒答，
+     命中会抬误拒率（有反向用例钉住）。
+  两个文件在隔离环境 `--noconftest` 复跑 59 passed；全量测试仍需在 WSL 内跑。
+- **第七次踩坑（判定器精度，已修）**：第三次付费试跑（同参数）链路已全通
+  ——4 条全部可评估、0 error，批内撞墙修复生效
+  （两条 `forced_answer` 收尾，引用审计 6/6、12/12、17/17 全支持）。
+  剩下两条互相镜像的误判，暴露全文关键词匹配太钝：
+  1. **误拒（pos-001）**：答案开头是 "## What the retrieved evidence
+     supports"，给出 12 条全部核验通过的引用与完整对比，
+     "insufficient" 只在结尾 caveat 里——被判 abstained，
+     false_abstention_rate 虚报 0.5；
+  2. **漏报（neg-002）**：拒答就在开头
+     "## No comparison is possible — the premise doesn't hold"，
+     措辞表没这句，被判 answered。
+  规律：**拒答写在第一句话/第一个标题里；给了结论的部分回答把"不足"
+  写在结尾**。修复：`find_abstention_marker` 只扫开头
+  `ABSTENTION_SCOPE_CHARS=300` 字符；补 10 条英文 + 3 条中文
+  拒绝前提措辞（no comparison is possible / premise doesn't hold /
+  cannot find / 前提不成立…）。仍刻意不收录
+  "cannot be compared (directly)"（解释比较边界 ≠ 拒答）。
+  新增 3 例回归（caveat 在结尾不算拒答、开头框架拒答 + 长解释、
+  窗口外不命中的窗口语义钉子），并用本轮 4 条真实答案摘录做了
+  行为级验证：neg-001/002 → abstained，pos-001/002 → answered，4/4 正确。
+  隔离环境两测试文件 **62 passed**；全量预期 **641**（635 + 6），待 WSL 确认。
+- **当前运行状态（小样本已验收，2026-11-17）**：全量 **644 passed**（WSL 实测）。
+  第四次付费试跑（同参数 4 条）：**abstention_rate 1.0（2/2）、
+  false_abstention_rate 0.0（2/2）、0 error**——判定链路按预期工作。
+  但这仍是 n=2+2 的样本，只能证明链路正确，不能当指标引用；
+  对外数字必须跑全量（26 请求 × query，或加 research 共 52 请求）。
+- **全量前值得注意的信号**：本轮 `unsupported_citations_mean = 3`
+  （pos-001：12 claims 中 5 条 unsupported；pos-002：16 中 6）。
+  这是 `forced_answer` 的自然代价：收尾作答基于"模型记忆中的检索结果"
+  写引用，与 `evidence` 实际收集内容的核对会有偏差，A2 审计正确把它们
+  降级成 `partial_evidence` 并追加警告（行为符合设计）。
+  全量跑完后看这个均值——若持续偏高，改进方向是收尾提示里要求
+  "只引用 evidence 里能对上的 chunk/page"，而不是放松审计。
+
 ---
 
 ## 排期与依赖
@@ -445,9 +596,31 @@ A3 ──┘
 | A3 | `paper_tools.py`、`tool_schemas.py`、`tool_executor.py`、`research_supplement.py`、`scripts/compare_agent_literal_hybrid.py`(新) | `test_agent_paper_tools.py`(+3) + `test_research_supplement.py`(+2) + `test_research_planner.py`(+1) | **556**（全绿，WSL `.venv`） | V3 实测**净增 +0（46 vs 46）**，但 13/46 位置被替换；条数被 limit=5 封顶，不能据此论证增益。降级信息只在日志里，因为 output 必须是 list | 2026-11-17 |
 | A4 | `api/agent_research.py`(新)、`schemas/agent_research.py`(新)、`main.py` | `test_agent_research_api.py`(9) | **565 passed**（556+9） | 无多轮（`thread_id` 仅校验）；同步阻塞无 SSE；无 token 硬预算（A5）；mock 下矩阵字段全为 not_searched | 2026-11-17（验收完成） |
 | A5 | `openai_adapter.py`、`research_agent.py`、`schemas/agent.py`、`core/config.py`、`core/logging_config.py`(新)、`agent/llm_usage.py`(新)、`models/llm_usage.py`(新)、Alembic 迁移×2(新) | `test_llm_retry.py`(7) + `test_agent_budget.py`(8) + `test_llm_usage.py`(7) = 22 | **587 passed**（全绿，无新增 skip） | 不重试普通连接中断；预算按单轮累计（多轮需带历史用量）；`llm_usage` 无归档策略 | 2026-11-17（验收完成，A5 的两个迁移均已执行） |
-| A6 | | | | | |
+| A6 | `agent/abstention.py`(新)、`agent/corpus_selection.py`(新)、`scripts/run_abstention_evaluation.py`(新)、`evaluation/questions/negative_cases.json`(新)、`positive_cases.json`(新)、`core/auth.py`(+`ensure_api_key`)；护栏修复：`core/config.py`(+2 设置)、`api/agent.py`、`api/agent_research.py`；撞墙降级：`research_agent.py`(重构 run 循环，+`forced_answer`)、`llm_adapter.py`/`openai_adapter.py`/`mock_llm.py`(`tools=None`)、`schemas/agent.py` | `test_abstention.py`(36 函数 / 42 用例) + `test_agent_loop_limits.py`(2 函数 / 5 用例) + `test_research_agent.py`(+1) | 预期 **635**（587 + 46 + 2），待确认 | 首次付费试跑发现工具预算写死 5 次导致全量 `tool_limit_exceeded`（已修）；二次试跑 1/4 完成后落地 `forced_answer` 降级；指标尚未跑出有效数字；判定为规则判定，需人工复核一轮；`.env` 缺 `DOCURAG_API_KEY` 时服务整体 503 | 2026-11-17（代码完成） |
 
 **基线 N0 = 526**（由 A1 完成后实测 531 反推：531 − A1 新增 5 例；`docs/research-graph-answer.md` 里记录的 508 已过时，中间 Day 14 之后又加了别的用例）
+
+### 提交策略的偏离（2026-11-17）
+
+全局约束第 5 条要求"每个任务一个独立 commit"，实际合并成**一个** commit：
+
+```
+20ce209 feat(agent): expose the research graph and make answers verifiable
+63 files changed, 7817 insertions(+), 291 deletions(-)
+```
+
+原因不是偷懒，是物理上做不到干净切分：
+
+- 上次提交是 `99dc0fc`（Day 13），Day 14 的 Responses API 迁移、动态 ID demo、README 重写
+  与 A1–A5 全部堆在同一份工作树里；
+- 两批改动**共用文件**：`openai_adapter.py` 同时含 Responses 迁移（Day 14）与重试逻辑（A5），
+  `research_planner.py` 被 A1/A2/A3 三次修改，`schemas/agent.py`、`research_agent.py`
+  被 A2/A5 两次修改，`test_research_planner.py` 被三个任务各加一条。
+- 按文件切分只能得到"不 build 的中间 commit"：例如把 `openai_adapter.py` 划给 Day 14，
+  它会引用只存在于 A5 的 `LLM_MAX_RETRIES`；按 hunk 切分则要手工拆 400 行 diff，风险远大于收益。
+
+因此逐任务的改动范围与验证结果改为完全依赖 `docs/a1..a5` 五份报告承载，
+commit message 里按 A1–A5 列出要点。**下次改动前先提交，别让工作树再跨三个任务。**
 
 ---
 

@@ -57,6 +57,7 @@ class ToolExecutor:
         *,
         max_calls: int = 5,
         max_output_chars: int = 10000,
+        trace_sink: Any | None = None,
     ):
         if max_calls < 1:
             raise ValueError("max_calls must be positive")
@@ -71,9 +72,37 @@ class ToolExecutor:
         self.max_output_chars = max_output_chars
         self.call_count = 0
         self._seen_call_ids: set[str] = set()
+        # 评估层可选最小遥测。默认 None：不执行任何遥测代码，行为与
+        # 原来完全一致。开启时也只做旁路记录，绝不改变工具执行结果。
+        self.trace_sink = trace_sink
 
     def execute(self, call: ToolCall) -> ToolExecutionResult:
-        """验证工具名称、参数、预算，再执行注册的 Handler。"""
+        """验证工具名称、参数、预算，再执行注册的 Handler。
+
+        配置 ``trace_sink`` 时，在返回前旁路记录一次工具调用遥测。
+        遥测为可选旁路：任何异常都在 sink 内部吞掉，且这里再兜一层，
+        保证遥测故障绝不会把一次检索变成 ``execution_error``。
+        """
+        from app.evaluation.agent_quality.retrieval_trace import current_binding, trace_context
+        binding = current_binding()
+        if binding is not None and binding.collector.enabled:
+            with trace_context(binding.collector, binding.run_id, binding.case_id, call.call_id):
+                result = self._execute(call)
+                try:
+                    (self.trace_sink or binding.collector.sink).on_tool(call, result)
+                except Exception:
+                    pass
+            return result
+        result = self._execute(call)
+        if self.trace_sink is not None:
+            try:
+                self.trace_sink.on_tool(call, result)
+            except Exception:
+                pass
+        return result
+
+    def _execute(self, call: ToolCall) -> ToolExecutionResult:
+        """原始执行逻辑（预算校验 / 参数校验 / Handler 调用 / 序列化）。"""
 
         start = perf_counter()
 

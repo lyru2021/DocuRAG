@@ -1,0 +1,8083 @@
+{
+  "candidate_sha256": "9f12ea2bb58ef44d71906728108b969d10529edd927b425e0d37790b353f8d13",
+  "candidate_file": "evaluation/results/p11-acceptance/collector_candidates.json",
+  "corpus_fingerprint": {
+    "parsed_documents": 108,
+    "total_chunks": 18219,
+    "content_md5": "b2a411df4322553218b767db7ecc26eb"
+  },
+  "old_cpu_median_us": 36.5,
+  "new_cpu_median_us": 161.1,
+  "old_tracemalloc_peak_bytes": 13620,
+  "new_tracemalloc_peak_bytes": 33744,
+  "cpu_samples_each": 1260,
+  "cases": [
+    {
+      "case_id": "c1-001",
+      "candidate_unique": 14,
+      "anchors_total": 2,
+      "old_anchor_hits": 2,
+      "new_anchor_hits": 1,
+      "old_docs": 1,
+      "new_docs": 1,
+      "old_ids": [
+        [
+          58,
+          4739
+        ],
+        [
+          58,
+          4740
+        ],
+        [
+          58,
+          4741
+        ],
+        [
+          58,
+          4742
+        ],
+        [
+          58,
+          4743
+        ],
+        [
+          58,
+          4744
+        ],
+        [
+          58,
+          4746
+        ],
+        [
+          58,
+          4748
+        ],
+        [
+          58,
+          4752
+        ],
+        [
+          58,
+          4756
+        ]
+      ],
+      "new_ids": [
+        [
+          58,
+          4739
+        ],
+        [
+          58,
+          4740
+        ],
+        [
+          58,
+          4741
+        ],
+        [
+          58,
+          4742
+        ],
+        [
+          58,
+          4743
+        ],
+        [
+          58,
+          4744
+        ],
+        [
+          58,
+          4765
+        ],
+        [
+          58,
+          4818
+        ],
+        [
+          58,
+          4847
+        ],
+        [
+          58,
+          4889
+        ]
+      ],
+      "replacements": 4,
+      "reverse_set_equal": true,
+      "reverse_order_equal": true,
+      "historical_answer_claims": 12,
+      "old_supported": 2,
+      "new_supported": 3,
+      "old_supported_spans": [
+        [
+          3,
+          14
+        ],
+        [
+          929,
+          953
+        ]
+      ],
+      "new_supported_spans": [
+        [
+          3,
+          14
+        ],
+        [
+          1366,
+          1400
+        ],
+        [
+          2490,
+          2497
+        ]
+      ]
+    },
+    {
+      "case_id": "c1-002",
+      "candidate_unique": 10,
+      "anchors_total": 2,
+      "old_anchor_hits": 2,
+      "new_anchor_hits": 2,
+      "old_docs": 1,
+      "new_docs": 1,
+      "old_ids": [
+        [
+          88,
+          10957
+        ],
+        [
+          88,
+          10958
+        ],
+        [
+          88,
+          10959
+        ],
+        [
+          88,
+          10960
+        ],
+        [
+          88,
+          10961
+        ],
+        [
+          88,
+          10962
+        ],
+        [
+          88,
+          10963
+        ],
+        [
+          88,
+          10985
+        ],
+        [
+          88,
+          10986
+        ],
+        [
+          88,
+          10987
+        ]
+      ],
+      "new_ids": [
+        [
+          88,
+          10957
+        ],
+        [
+          88,
+          10958
+        ],
+        [
+          88,
+          10959
+        ],
+        [
+          88,
+          10960
+        ],
+        [
+          88,
+          10961
+        ],
+        [
+          88,
+          10962
+        ],
+        [
+          88,
+          10963
+        ],
+        [
+          88,
+          10985
+        ],
+        [
+          88,
+          10986
+        ],
+        [
+          88,
+          10987
+        ]
+      ],
+      "replacements": 0,
+      "reverse_set_equal": true,
+      "reverse_order_equal": false,
+      "historical_answer_claims": 6,
+      "old_supported": 4,
+      "new_supported": 4,
+      "old_supported_spans": [
+        [
+          0,
+          11
+        ],
+        [
+          200,
+          230
+        ],
+        [
+          786,
+          816
+        ],
+        [
+          873,
+          884
+        ]
+      ],
+      "new_supported_spans": [
+        [
+          0,
+          11
+        ],
+        [
+          200,
+          230
+        ],
+        [
+          786,
+          816
+        ],
+        [
+          873,
+          884
+        ]
+      ]
+    },
+    {
+      "case_id": "c1-003",
+      "candidate_unique": 9,
+      "anchors_total": 1,
+      "old_anchor_hits": 1,
+      "new_anchor_hits": 1,
+      "old_docs": 1,
+      "new_docs": 1,
+      "old_ids": [
+        [
+          60,
+          5406
+        ],
+        [
+          60,
+          5407
+        ],
+        [
+          60,
+          5408
+        ],
+        [
+          60,
+          5409
+        ],
+        [
+          60,
+          5410
+        ],
+        [
+          60,
+          5412
+        ],
+        [
+          60,
+          5416
+        ],
+        [
+          60,
+          5429
+        ],
+        [
+          60,
+          5431
+        ]
+      ],
+      "new_ids": [
+        [
+          60,
+          5406
+        ],
+        [
+          60,
+          5407
+        ],
+        [
+          60,
+          5408
+        ],
+        [
+          60,
+          5409
+        ],
+        [
+          60,
+          5410
+        ],
+        [
+          60,
+          5412
+        ],
+        [
+          60,
+          5416
+        ],
+        [
+          60,
+          5429
+        ],
+        [
+          60,
+          5431
+        ]
+      ],
+      "replacements": 0,
+      "reverse_set_equal": true,
+      "reverse_order_equal": false,
+      "historical_answer_claims": 8,
+      "old_supported": 3,
+      "new_supported": 3,
+      "old_supported_spans": [
+        [
+          1138,
+          1142
+        ],
+        [
+          1289,
+          1293
+        ],
+        [
+          1444,
+          1454
+        ]
+      ],
+      "new_supported_spans": [
+        [
+          1138,
+          1142
+        ],
+        [
+          1289,
+          1293
+        ],
+        [
+          1444,
+          1454
+        ]
+      ]
+    },
+    {
+      "case_id": "c1-004",
+      "candidate_unique": 8,
+      "anchors_total": 2,
+      "old_anchor_hits": 2,
+      "new_anchor_hits": 2,
+      "old_docs": 1,
+      "new_docs": 1,
+      "old_ids": [
+        [
+          90,
+          11186
+        ],
+        [
+          90,
+          11187
+        ],
+        [
+          90,
+          11188
+        ],
+        [
+          90,
+          11189
+        ],
+        [
+          90,
+          11191
+        ],
+        [
+          90,
+          11194
+        ],
+        [
+          90,
+          11195
+        ],
+        [
+          90,
+          11197
+        ]
+      ],
+      "new_ids": [
+        [
+          90,
+          11186
+        ],
+        [
+          90,
+          11187
+        ],
+        [
+          90,
+          11188
+        ],
+        [
+          90,
+          11189
+        ],
+        [
+          90,
+          11191
+        ],
+        [
+          90,
+          11194
+        ],
+        [
+          90,
+          11195
+        ],
+        [
+          90,
+          11197
+        ]
+      ],
+      "replacements": 0,
+      "reverse_set_equal": true,
+      "reverse_order_equal": false,
+      "historical_answer_claims": 8,
+      "old_supported": 1,
+      "new_supported": 1,
+      "old_supported_spans": [
+        [
+          2,
+          13
+        ]
+      ],
+      "new_supported_spans": [
+        [
+          2,
+          13
+        ]
+      ]
+    },
+    {
+      "case_id": "c1-005",
+      "candidate_unique": 18,
+      "anchors_total": 2,
+      "old_anchor_hits": 1,
+      "new_anchor_hits": 1,
+      "old_docs": 1,
+      "new_docs": 1,
+      "old_ids": [
+        [
+          56,
+          4313
+        ],
+        [
+          56,
+          4314
+        ],
+        [
+          56,
+          4315
+        ],
+        [
+          56,
+          4316
+        ],
+        [
+          56,
+          4317
+        ],
+        [
+          56,
+          4319
+        ],
+        [
+          56,
+          4320
+        ],
+        [
+          56,
+          4322
+        ],
+        [
+          56,
+          4338
+        ],
+        [
+          56,
+          4339
+        ]
+      ],
+      "new_ids": [
+        [
+          56,
+          4312
+        ],
+        [
+          56,
+          4313
+        ],
+        [
+          56,
+          4314
+        ],
+        [
+          56,
+          4338
+        ],
+        [
+          56,
+          4361
+        ],
+        [
+          56,
+          4415
+        ],
+        [
+          56,
+          4453
+        ],
+        [
+          56,
+          4490
+        ],
+        [
+          56,
+          4523
+        ],
+        [
+          56,
+          4556
+        ]
+      ],
+      "replacements": 7,
+      "reverse_set_equal": true,
+      "reverse_order_equal": true,
+      "historical_answer_claims": 4,
+      "old_supported": 1,
+      "new_supported": 2,
+      "old_supported_spans": [
+        [
+          0,
+          11
+        ]
+      ],
+      "new_supported_spans": [
+        [
+          0,
+          11
+        ],
+        [
+          458,
+          492
+        ]
+      ]
+    },
+    {
+      "case_id": "c1-006",
+      "candidate_unique": 11,
+      "anchors_total": 2,
+      "old_anchor_hits": 2,
+      "new_anchor_hits": 2,
+      "old_docs": 1,
+      "new_docs": 1,
+      "old_ids": [
+        [
+          103,
+          12733
+        ],
+        [
+          103,
+          12734
+        ],
+        [
+          103,
+          12735
+        ],
+        [
+          103,
+          12736
+        ],
+        [
+          103,
+          12737
+        ],
+        [
+          103,
+          12747
+        ],
+        [
+          103,
+          12748
+        ],
+        [
+          103,
+          12749
+        ],
+        [
+          103,
+          12750
+        ],
+        [
+          103,
+          12756
+        ]
+      ],
+      "new_ids": [
+        [
+          103,
+          12733
+        ],
+        [
+          103,
+          12734
+        ],
+        [
+          103,
+          12735
+        ],
+        [
+          103,
+          12736
+        ],
+        [
+          103,
+          12737
+        ],
+        [
+          103,
+          12746
+        ],
+        [
+          103,
+          12747
+        ],
+        [
+          103,
+          12748
+        ],
+        [
+          103,
+          12749
+        ],
+        [
+          103,
+          12756
+        ]
+      ],
+      "replacements": 1,
+      "reverse_set_equal": true,
+      "reverse_order_equal": true,
+      "historical_answer_claims": 6,
+      "old_supported": 4,
+      "new_supported": 4,
+      "old_supported_spans": [
+        [
+          0,
+          12
+        ],
+        [
+          231,
+          264
+        ],
+        [
+          442,
+          475
+        ],
+        [
+          698,
+          732
+        ]
+      ],
+      "new_supported_spans": [
+        [
+          0,
+          12
+        ],
+        [
+          231,
+          264
+        ],
+        [
+          442,
+          475
+        ],
+        [
+          698,
+          732
+        ]
+      ]
+    },
+    {
+      "case_id": "c1-007",
+      "candidate_unique": 14,
+      "anchors_total": 2,
+      "old_anchor_hits": 1,
+      "new_anchor_hits": 2,
+      "old_docs": 1,
+      "new_docs": 1,
+      "old_ids": [
+        [
+          43,
+          1874
+        ],
+        [
+          43,
+          1876
+        ],
+        [
+          43,
+          1877
+        ],
+        [
+          43,
+          1879
+        ],
+        [
+          43,
+          1880
+        ],
+        [
+          43,
+          1881
+        ],
+        [
+          43,
+          1882
+        ],
+        [
+          43,
+          1883
+        ],
+        [
+          43,
+          1891
+        ],
+        [
+          43,
+          1913
+        ]
+      ],
+      "new_ids": [
+        [
+          43,
+          1874
+        ],
+        [
+          43,
+          1876
+        ],
+        [
+          43,
+          1877
+        ],
+        [
+          43,
+          1878
+        ],
+        [
+          43,
+          1879
+        ],
+        [
+          43,
+          1891
+        ],
+        [
+          43,
+          1913
+        ],
+        [
+          43,
+          2081
+        ],
+        [
+          43,
+          2162
+        ],
+        [
+          43,
+          2210
+        ]
+      ],
+      "replacements": 4,
+      "reverse_set_equal": true,
+      "reverse_order_equal": true,
+      "historical_answer_claims": 4,
+      "old_supported": 3,
+      "new_supported": 4,
+      "old_supported_spans": [
+        [
+          0,
+          11
+        ],
+        [
+          356,
+          387
+        ],
+        [
+          409,
+          427
+        ]
+      ],
+      "new_supported_spans": [
+        [
+          0,
+          11
+        ],
+        [
+          356,
+          387
+        ],
+        [
+          389,
+          407
+        ],
+        [
+          409,
+          427
+        ]
+      ]
+    },
+    {
+      "case_id": "c1-008",
+      "candidate_unique": 14,
+      "anchors_total": 2,
+      "old_anchor_hits": 1,
+      "new_anchor_hits": 1,
+      "old_docs": 1,
+      "new_docs": 1,
+      "old_ids": [
+        [
+          45,
+          2424
+        ],
+        [
+          45,
+          2425
+        ],
+        [
+          45,
+          2426
+        ],
+        [
+          45,
+          2427
+        ],
+        [
+          45,
+          2428
+        ],
+        [
+          45,
+          2504
+        ],
+        [
+          45,
+          2510
+        ],
+        [
+          45,
+          2511
+        ],
+        [
+          45,
+          2658
+        ],
+        [
+          45,
+          2680
+        ]
+      ],
+      "new_ids": [
+        [
+          45,
+          2424
+        ],
+        [
+          45,
+          2425
+        ],
+        [
+          45,
+          2426
+        ],
+        [
+          45,
+          2427
+        ],
+        [
+          45,
+          2428
+        ],
+        [
+          45,
+          2469
+        ],
+        [
+          45,
+          2504
+        ],
+        [
+          45,
+          2511
+        ],
+        [
+          45,
+          2534
+        ],
+        [
+          45,
+          2658
+        ]
+      ],
+      "replacements": 2,
+      "reverse_set_equal": true,
+      "reverse_order_equal": true,
+      "historical_answer_claims": 5,
+      "old_supported": 4,
+      "new_supported": 4,
+      "old_supported_spans": [
+        [
+          2,
+          13
+        ],
+        [
+          453,
+          482
+        ],
+        [
+          808,
+          838
+        ],
+        [
+          1072,
+          1102
+        ]
+      ],
+      "new_supported_spans": [
+        [
+          2,
+          13
+        ],
+        [
+          453,
+          482
+        ],
+        [
+          808,
+          838
+        ],
+        [
+          1072,
+          1102
+        ]
+      ]
+    },
+    {
+      "case_id": "c1-009",
+      "candidate_unique": 10,
+      "anchors_total": 2,
+      "old_anchor_hits": 2,
+      "new_anchor_hits": 2,
+      "old_docs": 1,
+      "new_docs": 1,
+      "old_ids": [
+        [
+          46,
+          2688
+        ],
+        [
+          46,
+          2691
+        ],
+        [
+          46,
+          2692
+        ],
+        [
+          46,
+          2693
+        ],
+        [
+          46,
+          2694
+        ],
+        [
+          46,
+          2695
+        ],
+        [
+          46,
+          2701
+        ],
+        [
+          46,
+          2702
+        ],
+        [
+          46,
+          2708
+        ],
+        [
+          46,
+          2714
+        ]
+      ],
+      "new_ids": [
+        [
+          46,
+          2688
+        ],
+        [
+          46,
+          2691
+        ],
+        [
+          46,
+          2692
+        ],
+        [
+          46,
+          2693
+        ],
+        [
+          46,
+          2694
+        ],
+        [
+          46,
+          2695
+        ],
+        [
+          46,
+          2701
+        ],
+        [
+          46,
+          2702
+        ],
+        [
+          46,
+          2708
+        ],
+        [
+          46,
+          2714
+        ]
+      ],
+      "replacements": 0,
+      "reverse_set_equal": true,
+      "reverse_order_equal": false,
+      "historical_answer_claims": 3,
+      "old_supported": 3,
+      "new_supported": 3,
+      "old_supported_spans": [
+        [
+          161,
+          190
+        ],
+        [
+          415,
+          444
+        ],
+        [
+          477,
+          487
+        ]
+      ],
+      "new_supported_spans": [
+        [
+          161,
+          190
+        ],
+        [
+          415,
+          444
+        ],
+        [
+          477,
+          487
+        ]
+      ]
+    },
+    {
+      "case_id": "c1-010",
+      "candidate_unique": 8,
+      "anchors_total": 2,
+      "old_anchor_hits": 2,
+      "new_anchor_hits": 2,
+      "old_docs": 1,
+      "new_docs": 1,
+      "old_ids": [
+        [
+          47,
+          2783
+        ],
+        [
+          47,
+          2784
+        ],
+        [
+          47,
+          2786
+        ],
+        [
+          47,
+          2787
+        ],
+        [
+          47,
+          2788
+        ],
+        [
+          47,
+          2789
+        ],
+        [
+          47,
+          2790
+        ],
+        [
+          47,
+          2791
+        ]
+      ],
+      "new_ids": [
+        [
+          47,
+          2783
+        ],
+        [
+          47,
+          2784
+        ],
+        [
+          47,
+          2786
+        ],
+        [
+          47,
+          2787
+        ],
+        [
+          47,
+          2788
+        ],
+        [
+          47,
+          2789
+        ],
+        [
+          47,
+          2790
+        ],
+        [
+          47,
+          2791
+        ]
+      ],
+      "replacements": 0,
+      "reverse_set_equal": true,
+      "reverse_order_equal": false,
+      "historical_answer_claims": 5,
+      "old_supported": 3,
+      "new_supported": 3,
+      "old_supported_spans": [
+        [
+          2,
+          13
+        ],
+        [
+          450,
+          479
+        ],
+        [
+          685,
+          714
+        ]
+      ],
+      "new_supported_spans": [
+        [
+          2,
+          13
+        ],
+        [
+          450,
+          479
+        ],
+        [
+          685,
+          714
+        ]
+      ]
+    },
+    {
+      "case_id": "c1-011",
+      "candidate_unique": 11,
+      "anchors_total": 2,
+      "old_anchor_hits": 1,
+      "new_anchor_hits": 2,
+      "old_docs": 1,
+      "new_docs": 1,
+      "old_ids": [
+        [
+          49,
+          3263
+        ],
+        [
+          49,
+          3264
+        ],
+        [
+          49,
+          3265
+        ],
+        [
+          49,
+          3267
+        ],
+        [
+          49,
+          3268
+        ],
+        [
+          49,
+          3269
+        ],
+        [
+          49,
+          3271
+        ],
+        [
+          49,
+          3272
+        ],
+        [
+          49,
+          3280
+        ],
+        [
+          49,
+          3284
+        ]
+      ],
+      "new_ids": [
+        [
+          49,
+          3263
+        ],
+        [
+          49,
+          3264
+        ],
+        [
+          49,
+          3265
+        ],
+        [
+          49,
+          3267
+        ],
+        [
+          49,
+          3268
+        ],
+        [
+          49,
+          3269
+        ],
+        [
+          49,
+          3271
+        ],
+        [
+          49,
+          3272
+        ],
+        [
+          49,
+          3280
+        ],
+        [
+          49,
+          3484
+        ]
+      ],
+      "replacements": 1,
+      "reverse_set_equal": true,
+      "reverse_order_equal": true,
+      "historical_answer_claims": 14,
+      "old_supported": 5,
+      "new_supported": 5,
+      "old_supported_spans": [
+        [
+          14,
+          25
+        ],
+        [
+          272,
+          288
+        ],
+        [
+          2520,
+          2536
+        ],
+        [
+          3206,
+          3260
+        ],
+        [
+          3269,
+          3273
+        ]
+      ],
+      "new_supported_spans": [
+        [
+          14,
+          25
+        ],
+        [
+          272,
+          288
+        ],
+        [
+          2520,
+          2536
+        ],
+        [
+          3206,
+          3260
+        ],
+        [
+          3269,
+          3273
+        ]
+      ]
+    },
+    {
+      "case_id": "c1-012",
+      "candidate_unique": 11,
+      "anchors_total": 2,
+      "old_anchor_hits": 1,
+      "new_anchor_hits": 2,
+      "old_docs": 1,
+      "new_docs": 1,
+      "old_ids": [
+        [
+          51,
+          3818
+        ],
+        [
+          51,
+          3819
+        ],
+        [
+          51,
+          3820
+        ],
+        [
+          51,
+          3821
+        ],
+        [
+          51,
+          3822
+        ],
+        [
+          51,
+          3854
+        ],
+        [
+          51,
+          3858
+        ],
+        [
+          51,
+          3859
+        ],
+        [
+          51,
+          3862
+        ],
+        [
+          51,
+          3865
+        ]
+      ],
+      "new_ids": [
+        [
+          51,
+          3817
+        ],
+        [
+          51,
+          3818
+        ],
+        [
+          51,
+          3819
+        ],
+        [
+          51,
+          3820
+        ],
+        [
+          51,
+          3821
+        ],
+        [
+          51,
+          3822
+        ],
+        [
+          51,
+          3854
+        ],
+        [
+          51,
+          3858
+        ],
+        [
+          51,
+          3859
+        ],
+        [
+          51,
+          3862
+        ]
+      ],
+      "replacements": 1,
+      "reverse_set_equal": true,
+      "reverse_order_equal": true,
+      "historical_answer_claims": 10,
+      "old_supported": 6,
+      "new_supported": 6,
+      "old_supported_spans": [
+        [
+          33,
+          44
+        ],
+        [
+          600,
+          624
+        ],
+        [
+          942,
+          958
+        ],
+        [
+          1502,
+          1506
+        ],
+        [
+          1720,
+          1724
+        ],
+        [
+          1732,
+          1736
+        ]
+      ],
+      "new_supported_spans": [
+        [
+          33,
+          44
+        ],
+        [
+          600,
+          624
+        ],
+        [
+          942,
+          958
+        ],
+        [
+          1502,
+          1506
+        ],
+        [
+          1720,
+          1724
+        ],
+        [
+          1732,
+          1736
+        ]
+      ]
+    },
+    {
+      "case_id": "c1-013",
+      "candidate_unique": 11,
+      "anchors_total": 2,
+      "old_anchor_hits": 1,
+      "new_anchor_hits": 2,
+      "old_docs": 1,
+      "new_docs": 1,
+      "old_ids": [
+        [
+          52,
+          3902
+        ],
+        [
+          52,
+          3903
+        ],
+        [
+          52,
+          3904
+        ],
+        [
+          52,
+          3905
+        ],
+        [
+          52,
+          3907
+        ],
+        [
+          52,
+          3910
+        ],
+        [
+          52,
+          3915
+        ],
+        [
+          52,
+          3916
+        ],
+        [
+          52,
+          3932
+        ],
+        [
+          52,
+          3934
+        ]
+      ],
+      "new_ids": [
+        [
+          52,
+          3902
+        ],
+        [
+          52,
+          3903
+        ],
+        [
+          52,
+          3904
+        ],
+        [
+          52,
+          3905
+        ],
+        [
+          52,
+          3907
+        ],
+        [
+          52,
+          3910
+        ],
+        [
+          52,
+          3915
+        ],
+        [
+          52,
+          3916
+        ],
+        [
+          52,
+          3932
+        ],
+        [
+          52,
+          3981
+        ]
+      ],
+      "replacements": 1,
+      "reverse_set_equal": true,
+      "reverse_order_equal": true,
+      "historical_answer_claims": 8,
+      "old_supported": 1,
+      "new_supported": 1,
+      "old_supported_spans": [
+        [
+          679,
+          703
+        ]
+      ],
+      "new_supported_spans": [
+        [
+          679,
+          703
+        ]
+      ]
+    },
+    {
+      "case_id": "c1-014",
+      "candidate_unique": 8,
+      "anchors_total": 2,
+      "old_anchor_hits": 2,
+      "new_anchor_hits": 2,
+      "old_docs": 1,
+      "new_docs": 1,
+      "old_ids": [
+        [
+          57,
+          4648
+        ],
+        [
+          57,
+          4649
+        ],
+        [
+          57,
+          4650
+        ],
+        [
+          57,
+          4651
+        ],
+        [
+          57,
+          4652
+        ],
+        [
+          57,
+          4653
+        ],
+        [
+          57,
+          4654
+        ],
+        [
+          57,
+          4655
+        ]
+      ],
+      "new_ids": [
+        [
+          57,
+          4648
+        ],
+        [
+          57,
+          4649
+        ],
+        [
+          57,
+          4650
+        ],
+        [
+          57,
+          4651
+        ],
+        [
+          57,
+          4652
+        ],
+        [
+          57,
+          4653
+        ],
+        [
+          57,
+          4654
+        ],
+        [
+          57,
+          4655
+        ]
+      ],
+      "replacements": 0,
+      "reverse_set_equal": true,
+      "reverse_order_equal": false,
+      "historical_answer_claims": 5,
+      "old_supported": 3,
+      "new_supported": 3,
+      "old_supported_spans": [
+        [
+          2,
+          13
+        ],
+        [
+          818,
+          854
+        ],
+        [
+          1070,
+          1106
+        ]
+      ],
+      "new_supported_spans": [
+        [
+          2,
+          13
+        ],
+        [
+          818,
+          854
+        ],
+        [
+          1070,
+          1106
+        ]
+      ]
+    },
+    {
+      "case_id": "c1-015",
+      "candidate_unique": 14,
+      "anchors_total": 2,
+      "old_anchor_hits": 0,
+      "new_anchor_hits": 2,
+      "old_docs": 1,
+      "new_docs": 1,
+      "old_ids": [
+        [
+          63,
+          5967
+        ],
+        [
+          63,
+          5969
+        ],
+        [
+          63,
+          5970
+        ],
+        [
+          63,
+          5971
+        ],
+        [
+          63,
+          5972
+        ],
+        [
+          63,
+          5980
+        ],
+        [
+          63,
+          6042
+        ],
+        [
+          63,
+          6043
+        ],
+        [
+          63,
+          6044
+        ],
+        [
+          63,
+          6046
+        ]
+      ],
+      "new_ids": [
+        [
+          63,
+          5967
+        ],
+        [
+          63,
+          5969
+        ],
+        [
+          63,
+          5970
+        ],
+        [
+          63,
+          5971
+        ],
+        [
+          63,
+          5972
+        ],
+        [
+          63,
+          5974
+        ],
+        [
+          63,
+          6010
+        ],
+        [
+          63,
+          6011
+        ],
+        [
+          63,
+          6042
+        ],
+        [
+          63,
+          6089
+        ]
+      ],
+      "replacements": 4,
+      "reverse_set_equal": true,
+      "reverse_order_equal": true,
+      "historical_answer_claims": 7,
+      "old_supported": 1,
+      "new_supported": 1,
+      "old_supported_spans": [
+        [
+          2,
+          13
+        ]
+      ],
+      "new_supported_spans": [
+        [
+          2,
+          13
+        ]
+      ]
+    },
+    {
+      "case_id": "c1-016",
+      "candidate_unique": 16,
+      "anchors_total": 2,
+      "old_anchor_hits": 0,
+      "new_anchor_hits": 2,
+      "old_docs": 1,
+      "new_docs": 1,
+      "old_ids": [
+        [
+          71,
+          7557
+        ],
+        [
+          71,
+          7558
+        ],
+        [
+          71,
+          7559
+        ],
+        [
+          71,
+          7560
+        ],
+        [
+          71,
+          7561
+        ],
+        [
+          71,
+          7572
+        ],
+        [
+          71,
+          7581
+        ],
+        [
+          71,
+          7589
+        ],
+        [
+          71,
+          7634
+        ],
+        [
+          71,
+          7635
+        ]
+      ],
+      "new_ids": [
+        [
+          71,
+          7554
+        ],
+        [
+          71,
+          7556
+        ],
+        [
+          71,
+          7557
+        ],
+        [
+          71,
+          7558
+        ],
+        [
+          71,
+          7569
+        ],
+        [
+          71,
+          7572
+        ],
+        [
+          71,
+          7611
+        ],
+        [
+          71,
+          7634
+        ],
+        [
+          71,
+          7641
+        ],
+        [
+          71,
+          7668
+        ]
+      ],
+      "replacements": 6,
+      "reverse_set_equal": true,
+      "reverse_order_equal": true,
+      "historical_answer_claims": 11,
+      "old_supported": 5,
+      "new_supported": 6,
+      "old_supported_spans": [
+        [
+          18,
+          29
+        ],
+        [
+          623,
+          641
+        ],
+        [
+          1009,
+          1027
+        ],
+        [
+          1418,
+          1424
+        ],
+        [
+          1808,
+          1816
+        ]
+      ],
+      "new_supported_spans": [
+        [
+          18,
+          29
+        ],
+        [
+          255,
+          286
+        ],
+        [
+          288,
+          306
+        ],
+        [
+          1418,
+          1424
+        ],
+        [
+          1534,
+          1540
+        ],
+        [
+          1808,
+          1816
+        ]
+      ]
+    },
+    {
+      "case_id": "c1-017",
+      "candidate_unique": 10,
+      "anchors_total": 2,
+      "old_anchor_hits": 2,
+      "new_anchor_hits": 2,
+      "old_docs": 1,
+      "new_docs": 1,
+      "old_ids": [
+        [
+          76,
+          8426
+        ],
+        [
+          76,
+          8427
+        ],
+        [
+          76,
+          8429
+        ],
+        [
+          76,
+          8430
+        ],
+        [
+          76,
+          8431
+        ],
+        [
+          76,
+          8432
+        ],
+        [
+          76,
+          8437
+        ],
+        [
+          76,
+          8444
+        ],
+        [
+          76,
+          8449
+        ],
+        [
+          76,
+          8471
+        ]
+      ],
+      "new_ids": [
+        [
+          76,
+          8426
+        ],
+        [
+          76,
+          8427
+        ],
+        [
+          76,
+          8429
+        ],
+        [
+          76,
+          8430
+        ],
+        [
+          76,
+          8431
+        ],
+        [
+          76,
+          8432
+        ],
+        [
+          76,
+          8437
+        ],
+        [
+          76,
+          8444
+        ],
+        [
+          76,
+          8449
+        ],
+        [
+          76,
+          8471
+        ]
+      ],
+      "replacements": 0,
+      "reverse_set_equal": true,
+      "reverse_order_equal": false,
+      "historical_answer_claims": 5,
+      "old_supported": 4,
+      "new_supported": 4,
+      "old_supported_spans": [
+        [
+          0,
+          11
+        ],
+        [
+          182,
+          187
+        ],
+        [
+          295,
+          299
+        ],
+        [
+          301,
+          319
+        ]
+      ],
+      "new_supported_spans": [
+        [
+          0,
+          11
+        ],
+        [
+          182,
+          187
+        ],
+        [
+          295,
+          299
+        ],
+        [
+          301,
+          319
+        ]
+      ]
+    },
+    {
+      "case_id": "c1-018",
+      "candidate_unique": 17,
+      "anchors_total": 2,
+      "old_anchor_hits": 1,
+      "new_anchor_hits": 1,
+      "old_docs": 1,
+      "new_docs": 1,
+      "old_ids": [
+        [
+          82,
+          9496
+        ],
+        [
+          82,
+          9497
+        ],
+        [
+          82,
+          9498
+        ],
+        [
+          82,
+          9499
+        ],
+        [
+          82,
+          9500
+        ],
+        [
+          82,
+          9505
+        ],
+        [
+          82,
+          9506
+        ],
+        [
+          82,
+          9507
+        ],
+        [
+          82,
+          9517
+        ],
+        [
+          82,
+          9518
+        ]
+      ],
+      "new_ids": [
+        [
+          82,
+          9496
+        ],
+        [
+          82,
+          9497
+        ],
+        [
+          82,
+          9498
+        ],
+        [
+          82,
+          9499
+        ],
+        [
+          82,
+          9521
+        ],
+        [
+          82,
+          9566
+        ],
+        [
+          82,
+          9592
+        ],
+        [
+          82,
+          9634
+        ],
+        [
+          82,
+          9677
+        ],
+        [
+          82,
+          9763
+        ]
+      ],
+      "replacements": 6,
+      "reverse_set_equal": true,
+      "reverse_order_equal": true,
+      "historical_answer_claims": 6,
+      "old_supported": 3,
+      "new_supported": 2,
+      "old_supported_spans": [
+        [
+          12,
+          23
+        ],
+        [
+          836,
+          873
+        ],
+        [
+          938,
+          944
+        ]
+      ],
+      "new_supported_spans": [
+        [
+          12,
+          23
+        ],
+        [
+          938,
+          944
+        ]
+      ]
+    },
+    {
+      "case_id": "c1-019",
+      "candidate_unique": 11,
+      "anchors_total": 2,
+      "old_anchor_hits": 2,
+      "new_anchor_hits": 2,
+      "old_docs": 1,
+      "new_docs": 1,
+      "old_ids": [
+        [
+          86,
+          10550
+        ],
+        [
+          86,
+          10551
+        ],
+        [
+          86,
+          10552
+        ],
+        [
+          86,
+          10553
+        ],
+        [
+          86,
+          10554
+        ],
+        [
+          86,
+          10555
+        ],
+        [
+          86,
+          10556
+        ],
+        [
+          86,
+          10597
+        ],
+        [
+          86,
+          10638
+        ],
+        [
+          86,
+          10680
+        ]
+      ],
+      "new_ids": [
+        [
+          86,
+          10550
+        ],
+        [
+          86,
+          10551
+        ],
+        [
+          86,
+          10552
+        ],
+        [
+          86,
+          10553
+        ],
+        [
+          86,
+          10554
+        ],
+        [
+          86,
+          10555
+        ],
+        [
+          86,
+          10597
+        ],
+        [
+          86,
+          10638
+        ],
+        [
+          86,
+          10680
+        ],
+        [
+          86,
+          10721
+        ]
+      ],
+      "replacements": 1,
+      "reverse_set_equal": true,
+      "reverse_order_equal": true,
+      "historical_answer_claims": 9,
+      "old_supported": 4,
+      "new_supported": 3,
+      "old_supported_spans": [
+        [
+          21,
+          32
+        ],
+        [
+          747,
+          772
+        ],
+        [
+          774,
+          791
+        ],
+        [
+          2363,
+          2388
+        ]
+      ],
+      "new_supported_spans": [
+        [
+          21,
+          32
+        ],
+        [
+          747,
+          772
+        ],
+        [
+          2363,
+          2388
+        ]
+      ]
+    },
+    {
+      "case_id": "c1-020",
+      "candidate_unique": 7,
+      "anchors_total": 2,
+      "old_anchor_hits": 2,
+      "new_anchor_hits": 2,
+      "old_docs": 1,
+      "new_docs": 1,
+      "old_ids": [
+        [
+          106,
+          13138
+        ],
+        [
+          106,
+          13141
+        ],
+        [
+          106,
+          13142
+        ],
+        [
+          106,
+          13143
+        ],
+        [
+          106,
+          13144
+        ],
+        [
+          106,
+          13145
+        ],
+        [
+          106,
+          13146
+        ]
+      ],
+      "new_ids": [
+        [
+          106,
+          13138
+        ],
+        [
+          106,
+          13141
+        ],
+        [
+          106,
+          13142
+        ],
+        [
+          106,
+          13143
+        ],
+        [
+          106,
+          13144
+        ],
+        [
+          106,
+          13145
+        ],
+        [
+          106,
+          13146
+        ]
+      ],
+      "replacements": 0,
+      "reverse_set_equal": true,
+      "reverse_order_equal": false,
+      "historical_answer_claims": 7,
+      "old_supported": 6,
+      "new_supported": 6,
+      "old_supported_spans": [
+        [
+          264,
+          290
+        ],
+        [
+          426,
+          452
+        ],
+        [
+          666,
+          683
+        ],
+        [
+          842,
+          846
+        ],
+        [
+          1073,
+          1090
+        ],
+        [
+          1235,
+          1252
+        ]
+      ],
+      "new_supported_spans": [
+        [
+          264,
+          290
+        ],
+        [
+          426,
+          452
+        ],
+        [
+          666,
+          683
+        ],
+        [
+          842,
+          846
+        ],
+        [
+          1073,
+          1090
+        ],
+        [
+          1235,
+          1252
+        ]
+      ]
+    },
+    {
+      "case_id": "c2-001",
+      "candidate_unique": 17,
+      "anchors_total": 2,
+      "old_anchor_hits": 1,
+      "new_anchor_hits": 2,
+      "old_docs": 1,
+      "new_docs": 2,
+      "old_ids": [
+        [
+          103,
+          12733
+        ],
+        [
+          103,
+          12734
+        ],
+        [
+          103,
+          12735
+        ],
+        [
+          103,
+          12736
+        ],
+        [
+          103,
+          12737
+        ],
+        [
+          103,
+          12747
+        ],
+        [
+          103,
+          12748
+        ],
+        [
+          103,
+          12749
+        ],
+        [
+          103,
+          12750
+        ],
+        [
+          103,
+          12756
+        ]
+      ],
+      "new_ids": [
+        [
+          103,
+          12733
+        ],
+        [
+          103,
+          12734
+        ],
+        [
+          103,
+          12735
+        ],
+        [
+          103,
+          12736
+        ],
+        [
+          103,
+          12737
+        ],
+        [
+          103,
+          12747
+        ],
+        [
+          103,
+          12748
+        ],
+        [
+          103,
+          12749
+        ],
+        [
+          103,
+          12756
+        ],
+        [
+          132,
+          17489
+        ]
+      ],
+      "replacements": 1,
+      "reverse_set_equal": true,
+      "reverse_order_equal": true,
+      "historical_answer_claims": 11,
+      "old_supported": 6,
+      "new_supported": 7,
+      "old_supported_spans": [
+        [
+          353,
+          365
+        ],
+        [
+          704,
+          727
+        ],
+        [
+          880,
+          897
+        ],
+        [
+          1121,
+          1138
+        ],
+        [
+          1247,
+          1264
+        ],
+        [
+          2698,
+          2702
+        ]
+      ],
+      "new_supported_spans": [
+        [
+          353,
+          365
+        ],
+        [
+          704,
+          727
+        ],
+        [
+          880,
+          897
+        ],
+        [
+          1121,
+          1138
+        ],
+        [
+          1247,
+          1264
+        ],
+        [
+          1887,
+          1899
+        ],
+        [
+          2698,
+          2702
+        ]
+      ]
+    },
+    {
+      "case_id": "c2-002",
+      "candidate_unique": 18,
+      "anchors_total": 2,
+      "old_anchor_hits": 1,
+      "new_anchor_hits": 1,
+      "old_docs": 2,
+      "new_docs": 2,
+      "old_ids": [
+        [
+          58,
+          4740
+        ],
+        [
+          58,
+          4741
+        ],
+        [
+          58,
+          4742
+        ],
+        [
+          58,
+          4743
+        ],
+        [
+          58,
+          4744
+        ],
+        [
+          58,
+          4746
+        ],
+        [
+          58,
+          4748
+        ],
+        [
+          58,
+          4752
+        ],
+        [
+          58,
+          4756
+        ],
+        [
+          88,
+          10958
+        ]
+      ],
+      "new_ids": [
+        [
+          58,
+          4740
+        ],
+        [
+          58,
+          4741
+        ],
+        [
+          58,
+          4742
+        ],
+        [
+          58,
+          4743
+        ],
+        [
+          58,
+          4744
+        ],
+        [
+          58,
+          4746
+        ],
+        [
+          58,
+          4748
+        ],
+        [
+          58,
+          4752
+        ],
+        [
+          88,
+          10958
+        ],
+        [
+          88,
+          10985
+        ]
+      ],
+      "replacements": 1,
+      "reverse_set_equal": true,
+      "reverse_order_equal": true,
+      "historical_answer_claims": 15,
+      "old_supported": 3,
+      "new_supported": 3,
+      "old_supported_spans": [
+        [
+          463,
+          474
+        ],
+        [
+          1846,
+          1862
+        ],
+        [
+          2407,
+          2418
+        ]
+      ],
+      "new_supported_spans": [
+        [
+          463,
+          474
+        ],
+        [
+          1846,
+          1862
+        ],
+        [
+          2407,
+          2418
+        ]
+      ]
+    },
+    {
+      "case_id": "c2-003",
+      "candidate_unique": 17,
+      "anchors_total": 2,
+      "old_anchor_hits": 1,
+      "new_anchor_hits": 1,
+      "old_docs": 2,
+      "new_docs": 2,
+      "old_ids": [
+        [
+          60,
+          5406
+        ],
+        [
+          60,
+          5407
+        ],
+        [
+          60,
+          5408
+        ],
+        [
+          60,
+          5409
+        ],
+        [
+          60,
+          5410
+        ],
+        [
+          60,
+          5412
+        ],
+        [
+          60,
+          5416
+        ],
+        [
+          60,
+          5429
+        ],
+        [
+          60,
+          5431
+        ],
+        [
+          90,
+          11186
+        ]
+      ],
+      "new_ids": [
+        [
+          60,
+          5406
+        ],
+        [
+          60,
+          5407
+        ],
+        [
+          60,
+          5408
+        ],
+        [
+          60,
+          5409
+        ],
+        [
+          60,
+          5410
+        ],
+        [
+          60,
+          5412
+        ],
+        [
+          60,
+          5416
+        ],
+        [
+          60,
+          5429
+        ],
+        [
+          60,
+          5431
+        ],
+        [
+          90,
+          11186
+        ]
+      ],
+      "replacements": 0,
+      "reverse_set_equal": true,
+      "reverse_order_equal": true,
+      "historical_answer_claims": 7,
+      "old_supported": 2,
+      "new_supported": 2,
+      "old_supported_spans": [
+        [
+          48,
+          59
+        ],
+        [
+          859,
+          870
+        ]
+      ],
+      "new_supported_spans": [
+        [
+          48,
+          59
+        ],
+        [
+          859,
+          870
+        ]
+      ]
+    },
+    {
+      "case_id": "c2-004",
+      "candidate_unique": 19,
+      "anchors_total": 2,
+      "old_anchor_hits": 1,
+      "new_anchor_hits": 1,
+      "old_docs": 1,
+      "new_docs": 2,
+      "old_ids": [
+        [
+          61,
+          5500
+        ],
+        [
+          61,
+          5501
+        ],
+        [
+          61,
+          5502
+        ],
+        [
+          61,
+          5503
+        ],
+        [
+          61,
+          5504
+        ],
+        [
+          61,
+          5532
+        ],
+        [
+          61,
+          5533
+        ],
+        [
+          61,
+          5535
+        ],
+        [
+          61,
+          5536
+        ],
+        [
+          61,
+          5540
+        ]
+      ],
+      "new_ids": [
+        [
+          61,
+          5500
+        ],
+        [
+          61,
+          5501
+        ],
+        [
+          61,
+          5502
+        ],
+        [
+          61,
+          5503
+        ],
+        [
+          61,
+          5504
+        ],
+        [
+          61,
+          5532
+        ],
+        [
+          61,
+          5533
+        ],
+        [
+          61,
+          5535
+        ],
+        [
+          130,
+          16959
+        ],
+        [
+          130,
+          16990
+        ]
+      ],
+      "replacements": 2,
+      "reverse_set_equal": true,
+      "reverse_order_equal": true,
+      "historical_answer_claims": 17,
+      "old_supported": 7,
+      "new_supported": 10,
+      "old_supported_spans": [
+        [
+          121,
+          127
+        ],
+        [
+          895,
+          919
+        ],
+        [
+          1253,
+          1283
+        ],
+        [
+          3641,
+          3645
+        ],
+        [
+          4386,
+          4390
+        ],
+        [
+          4592,
+          4608
+        ],
+        [
+          5422,
+          5446
+        ]
+      ],
+      "new_supported_spans": [
+        [
+          121,
+          127
+        ],
+        [
+          257,
+          264
+        ],
+        [
+          432,
+          458
+        ],
+        [
+          895,
+          919
+        ],
+        [
+          1253,
+          1283
+        ],
+        [
+          2349,
+          2382
+        ],
+        [
+          3641,
+          3645
+        ],
+        [
+          4386,
+          4390
+        ],
+        [
+          4592,
+          4608
+        ],
+        [
+          5422,
+          5446
+        ]
+      ]
+    },
+    {
+      "case_id": "c2-005",
+      "candidate_unique": 20,
+      "anchors_total": 2,
+      "old_anchor_hits": 1,
+      "new_anchor_hits": 1,
+      "old_docs": 1,
+      "new_docs": 2,
+      "old_ids": [
+        [
+          94,
+          11637
+        ],
+        [
+          94,
+          11639
+        ],
+        [
+          94,
+          11640
+        ],
+        [
+          94,
+          11641
+        ],
+        [
+          94,
+          11642
+        ],
+        [
+          94,
+          11648
+        ],
+        [
+          94,
+          11649
+        ],
+        [
+          94,
+          11660
+        ],
+        [
+          94,
+          11662
+        ],
+        [
+          94,
+          11665
+        ]
+      ],
+      "new_ids": [
+        [
+          94,
+          11637
+        ],
+        [
+          94,
+          11639
+        ],
+        [
+          94,
+          11640
+        ],
+        [
+          94,
+          11641
+        ],
+        [
+          94,
+          11642
+        ],
+        [
+          94,
+          11648
+        ],
+        [
+          94,
+          11660
+        ],
+        [
+          111,
+          13915
+        ],
+        [
+          111,
+          13983
+        ],
+        [
+          111,
+          14141
+        ]
+      ],
+      "replacements": 3,
+      "reverse_set_equal": true,
+      "reverse_order_equal": true,
+      "historical_answer_claims": 19,
+      "old_supported": 6,
+      "new_supported": 7,
+      "old_supported_spans": [
+        [
+          1476,
+          1487
+        ],
+        [
+          1951,
+          1968
+        ],
+        [
+          2351,
+          2368
+        ],
+        [
+          2648,
+          2652
+        ],
+        [
+          3053,
+          3057
+        ],
+        [
+          4181,
+          4192
+        ]
+      ],
+      "new_supported_spans": [
+        [
+          43,
+          55
+        ],
+        [
+          1476,
+          1487
+        ],
+        [
+          1951,
+          1968
+        ],
+        [
+          2648,
+          2652
+        ],
+        [
+          3053,
+          3057
+        ],
+        [
+          3347,
+          3352
+        ],
+        [
+          4181,
+          4192
+        ]
+      ]
+    },
+    {
+      "case_id": "c2-006",
+      "candidate_unique": 18,
+      "anchors_total": 2,
+      "old_anchor_hits": 0,
+      "new_anchor_hits": 1,
+      "old_docs": 2,
+      "new_docs": 2,
+      "old_ids": [
+        [
+          47,
+          2783
+        ],
+        [
+          47,
+          2784
+        ],
+        [
+          47,
+          2786
+        ],
+        [
+          47,
+          2787
+        ],
+        [
+          47,
+          2788
+        ],
+        [
+          47,
+          2789
+        ],
+        [
+          47,
+          2790
+        ],
+        [
+          47,
+          2791
+        ],
+        [
+          57,
+          4648
+        ],
+        [
+          57,
+          4649
+        ]
+      ],
+      "new_ids": [
+        [
+          47,
+          2783
+        ],
+        [
+          47,
+          2784
+        ],
+        [
+          47,
+          2786
+        ],
+        [
+          47,
+          2787
+        ],
+        [
+          47,
+          2788
+        ],
+        [
+          47,
+          2789
+        ],
+        [
+          47,
+          2790
+        ],
+        [
+          47,
+          2837
+        ],
+        [
+          57,
+          4648
+        ],
+        [
+          57,
+          4675
+        ]
+      ],
+      "replacements": 2,
+      "reverse_set_equal": true,
+      "reverse_order_equal": true,
+      "historical_answer_claims": 9,
+      "old_supported": 2,
+      "new_supported": 4,
+      "old_supported_spans": [
+        [
+          43,
+          54
+        ],
+        [
+          1106,
+          1117
+        ]
+      ],
+      "new_supported_spans": [
+        [
+          43,
+          54
+        ],
+        [
+          1106,
+          1117
+        ],
+        [
+          2226,
+          2250
+        ],
+        [
+          3116,
+          3126
+        ]
+      ]
+    },
+    {
+      "case_id": "c2-007",
+      "candidate_unique": 23,
+      "anchors_total": 2,
+      "old_anchor_hits": 0,
+      "new_anchor_hits": 1,
+      "old_docs": 1,
+      "new_docs": 2,
+      "old_ids": [
+        [
+          63,
+          5967
+        ],
+        [
+          63,
+          5969
+        ],
+        [
+          63,
+          5970
+        ],
+        [
+          63,
+          5971
+        ],
+        [
+          63,
+          5972
+        ],
+        [
+          63,
+          5980
+        ],
+        [
+          63,
+          6042
+        ],
+        [
+          63,
+          6043
+        ],
+        [
+          63,
+          6044
+        ],
+        [
+          63,
+          6046
+        ]
+      ],
+      "new_ids": [
+        [
+          63,
+          5967
+        ],
+        [
+          63,
+          5969
+        ],
+        [
+          63,
+          5970
+        ],
+        [
+          63,
+          5971
+        ],
+        [
+          63,
+          5972
+        ],
+        [
+          63,
+          5994
+        ],
+        [
+          63,
+          6042
+        ],
+        [
+          114,
+          14421
+        ],
+        [
+          114,
+          14438
+        ],
+        [
+          114,
+          14590
+        ]
+      ],
+      "replacements": 4,
+      "reverse_set_equal": true,
+      "reverse_order_equal": true,
+      "historical_answer_claims": 14,
+      "old_supported": 1,
+      "new_supported": 2,
+      "old_supported_spans": [
+        [
+          3,
+          14
+        ]
+      ],
+      "new_supported_spans": [
+        [
+          3,
+          14
+        ],
+        [
+          1184,
+          1196
+        ]
+      ]
+    },
+    {
+      "case_id": "c2-008",
+      "candidate_unique": 21,
+      "anchors_total": 2,
+      "old_anchor_hits": 1,
+      "new_anchor_hits": 1,
+      "old_docs": 1,
+      "new_docs": 2,
+      "old_ids": [
+        [
+          45,
+          2424
+        ],
+        [
+          45,
+          2425
+        ],
+        [
+          45,
+          2426
+        ],
+        [
+          45,
+          2427
+        ],
+        [
+          45,
+          2428
+        ],
+        [
+          45,
+          2504
+        ],
+        [
+          45,
+          2510
+        ],
+        [
+          45,
+          2511
+        ],
+        [
+          45,
+          2658
+        ],
+        [
+          45,
+          2680
+        ]
+      ],
+      "new_ids": [
+        [
+          45,
+          2424
+        ],
+        [
+          45,
+          2425
+        ],
+        [
+          45,
+          2426
+        ],
+        [
+          45,
+          2427
+        ],
+        [
+          45,
+          2428
+        ],
+        [
+          45,
+          2469
+        ],
+        [
+          45,
+          2504
+        ],
+        [
+          45,
+          2511
+        ],
+        [
+          45,
+          2658
+        ],
+        [
+          82,
+          9496
+        ]
+      ],
+      "replacements": 2,
+      "reverse_set_equal": true,
+      "reverse_order_equal": true,
+      "historical_answer_claims": 4,
+      "old_supported": 1,
+      "new_supported": 2,
+      "old_supported_spans": [
+        [
+          4,
+          15
+        ]
+      ],
+      "new_supported_spans": [
+        [
+          4,
+          15
+        ],
+        [
+          197,
+          208
+        ]
+      ]
+    },
+    {
+      "case_id": "c2-009",
+      "candidate_unique": 20,
+      "anchors_total": 2,
+      "old_anchor_hits": 0,
+      "new_anchor_hits": 1,
+      "old_docs": 1,
+      "new_docs": 2,
+      "old_ids": [
+        [
+          91,
+          11303
+        ],
+        [
+          91,
+          11304
+        ],
+        [
+          91,
+          11305
+        ],
+        [
+          91,
+          11306
+        ],
+        [
+          91,
+          11308
+        ],
+        [
+          91,
+          11309
+        ],
+        [
+          91,
+          11314
+        ],
+        [
+          91,
+          11317
+        ],
+        [
+          91,
+          11320
+        ],
+        [
+          91,
+          11326
+        ]
+      ],
+      "new_ids": [
+        [
+          91,
+          11303
+        ],
+        [
+          91,
+          11304
+        ],
+        [
+          91,
+          11305
+        ],
+        [
+          91,
+          11306
+        ],
+        [
+          91,
+          11307
+        ],
+        [
+          91,
+          11308
+        ],
+        [
+          91,
+          11309
+        ],
+        [
+          91,
+          11314
+        ],
+        [
+          91,
+          11326
+        ],
+        [
+          97,
+          12111
+        ]
+      ],
+      "replacements": 2,
+      "reverse_set_equal": true,
+      "reverse_order_equal": true,
+      "historical_answer_claims": 15,
+      "old_supported": 2,
+      "new_supported": 5,
+      "old_supported_spans": [
+        [
+          196,
+          207
+        ],
+        [
+          3753,
+          3767
+        ]
+      ],
+      "new_supported_spans": [
+        [
+          196,
+          207
+        ],
+        [
+          1172,
+          1183
+        ],
+        [
+          1980,
+          2015
+        ],
+        [
+          2017,
+          2021
+        ],
+        [
+          3753,
+          3767
+        ]
+      ]
+    },
+    {
+      "case_id": "c2-010",
+      "candidate_unique": 19,
+      "anchors_total": 2,
+      "old_anchor_hits": 0,
+      "new_anchor_hits": 1,
+      "old_docs": 1,
+      "new_docs": 2,
+      "old_ids": [
+        [
+          87,
+          10861
+        ],
+        [
+          87,
+          10862
+        ],
+        [
+          87,
+          10863
+        ],
+        [
+          87,
+          10865
+        ],
+        [
+          87,
+          10866
+        ],
+        [
+          87,
+          10869
+        ],
+        [
+          87,
+          10881
+        ],
+        [
+          87,
+          10882
+        ],
+        [
+          87,
+          10883
+        ],
+        [
+          87,
+          10891
+        ]
+      ],
+      "new_ids": [
+        [
+          87,
+          10859
+        ],
+        [
+          87,
+          10861
+        ],
+        [
+          87,
+          10862
+        ],
+        [
+          87,
+          10863
+        ],
+        [
+          87,
+          10865
+        ],
+        [
+          87,
+          10866
+        ],
+        [
+          87,
+          10869
+        ],
+        [
+          87,
+          10881
+        ],
+        [
+          106,
+          13138
+        ],
+        [
+          106,
+          13294
+        ]
+      ],
+      "replacements": 3,
+      "reverse_set_equal": true,
+      "reverse_order_equal": true,
+      "historical_answer_claims": 8,
+      "old_supported": 3,
+      "new_supported": 5,
+      "old_supported_spans": [
+        [
+          1243,
+          1254
+        ],
+        [
+          2666,
+          2671
+        ],
+        [
+          2996,
+          3004
+        ]
+      ],
+      "new_supported_spans": [
+        [
+          299,
+          311
+        ],
+        [
+          1243,
+          1254
+        ],
+        [
+          2666,
+          2671
+        ],
+        [
+          2996,
+          3004
+        ],
+        [
+          3007,
+          3027
+        ]
+      ]
+    },
+    {
+      "case_id": "c2-011",
+      "candidate_unique": 19,
+      "anchors_total": 2,
+      "old_anchor_hits": 0,
+      "new_anchor_hits": 2,
+      "old_docs": 2,
+      "new_docs": 2,
+      "old_ids": [
+        [
+          79,
+          8806
+        ],
+        [
+          79,
+          8807
+        ],
+        [
+          79,
+          8808
+        ],
+        [
+          79,
+          8809
+        ],
+        [
+          79,
+          8810
+        ],
+        [
+          79,
+          8811
+        ],
+        [
+          112,
+          14237
+        ],
+        [
+          112,
+          14238
+        ],
+        [
+          112,
+          14239
+        ],
+        [
+          112,
+          14240
+        ]
+      ],
+      "new_ids": [
+        [
+          79,
+          8804
+        ],
+        [
+          79,
+          8806
+        ],
+        [
+          79,
+          8807
+        ],
+        [
+          79,
+          8808
+        ],
+        [
+          79,
+          8809
+        ],
+        [
+          79,
+          8866
+        ],
+        [
+          112,
+          14233
+        ],
+        [
+          112,
+          14290
+        ],
+        [
+          112,
+          14293
+        ],
+        [
+          112,
+          14294
+        ]
+      ],
+      "replacements": 6,
+      "reverse_set_equal": true,
+      "reverse_order_equal": true,
+      "historical_answer_claims": 11,
+      "old_supported": 7,
+      "new_supported": 10,
+      "old_supported_spans": [
+        [
+          3,
+          15
+        ],
+        [
+          650,
+          683
+        ],
+        [
+          873,
+          884
+        ],
+        [
+          1371,
+          1401
+        ],
+        [
+          1601,
+          1622
+        ],
+        [
+          1707,
+          1723
+        ],
+        [
+          2604,
+          2611
+        ]
+      ],
+      "new_supported_spans": [
+        [
+          3,
+          15
+        ],
+        [
+          133,
+          159
+        ],
+        [
+          272,
+          289
+        ],
+        [
+          650,
+          683
+        ],
+        [
+          873,
+          884
+        ],
+        [
+          1105,
+          1129
+        ],
+        [
+          1371,
+          1401
+        ],
+        [
+          1601,
+          1622
+        ],
+        [
+          1707,
+          1723
+        ],
+        [
+          2604,
+          2611
+        ]
+      ]
+    },
+    {
+      "case_id": "c2-012",
+      "candidate_unique": 20,
+      "anchors_total": 2,
+      "old_anchor_hits": 0,
+      "new_anchor_hits": 1,
+      "old_docs": 1,
+      "new_docs": 2,
+      "old_ids": [
+        [
+          71,
+          7557
+        ],
+        [
+          71,
+          7558
+        ],
+        [
+          71,
+          7559
+        ],
+        [
+          71,
+          7560
+        ],
+        [
+          71,
+          7561
+        ],
+        [
+          71,
+          7572
+        ],
+        [
+          71,
+          7581
+        ],
+        [
+          71,
+          7589
+        ],
+        [
+          71,
+          7634
+        ],
+        [
+          71,
+          7635
+        ]
+      ],
+      "new_ids": [
+        [
+          71,
+          7556
+        ],
+        [
+          71,
+          7557
+        ],
+        [
+          71,
+          7558
+        ],
+        [
+          71,
+          7559
+        ],
+        [
+          71,
+          7560
+        ],
+        [
+          71,
+          7561
+        ],
+        [
+          71,
+          7572
+        ],
+        [
+          71,
+          7634
+        ],
+        [
+          72,
+          7713
+        ],
+        [
+          72,
+          7732
+        ]
+      ],
+      "replacements": 3,
+      "reverse_set_equal": true,
+      "reverse_order_equal": true,
+      "historical_answer_claims": 12,
+      "old_supported": 2,
+      "new_supported": 3,
+      "old_supported_spans": [
+        [
+          1774,
+          1785
+        ],
+        [
+          2309,
+          2333
+        ]
+      ],
+      "new_supported_spans": [
+        [
+          3,
+          14
+        ],
+        [
+          1774,
+          1785
+        ],
+        [
+          2075,
+          2100
+        ]
+      ]
+    },
+    {
+      "case_id": "c3-001",
+      "candidate_unique": 16,
+      "anchors_total": 2,
+      "old_anchor_hits": 0,
+      "new_anchor_hits": 1,
+      "old_docs": 1,
+      "new_docs": 1,
+      "old_ids": [
+        [
+          39,
+          532
+        ],
+        [
+          39,
+          533
+        ],
+        [
+          39,
+          534
+        ],
+        [
+          39,
+          535
+        ],
+        [
+          39,
+          536
+        ],
+        [
+          39,
+          538
+        ],
+        [
+          39,
+          573
+        ],
+        [
+          39,
+          587
+        ],
+        [
+          39,
+          595
+        ],
+        [
+          39,
+          596
+        ]
+      ],
+      "new_ids": [
+        [
+          39,
+          530
+        ],
+        [
+          39,
+          532
+        ],
+        [
+          39,
+          533
+        ],
+        [
+          39,
+          534
+        ],
+        [
+          39,
+          535
+        ],
+        [
+          39,
+          565
+        ],
+        [
+          39,
+          573
+        ],
+        [
+          39,
+          595
+        ],
+        [
+          39,
+          630
+        ],
+        [
+          39,
+          915
+        ]
+      ],
+      "replacements": 4,
+      "reverse_set_equal": true,
+      "reverse_order_equal": true,
+      "historical_answer_claims": 11,
+      "old_supported": 5,
+      "new_supported": 3,
+      "old_supported_spans": [
+        [
+          3,
+          14
+        ],
+        [
+          326,
+          349
+        ],
+        [
+          821,
+          838
+        ],
+        [
+          843,
+          858
+        ],
+        [
+          1251,
+          1266
+        ]
+      ],
+      "new_supported_spans": [
+        [
+          3,
+          14
+        ],
+        [
+          326,
+          349
+        ],
+        [
+          821,
+          838
+        ]
+      ]
+    },
+    {
+      "case_id": "c3-002",
+      "candidate_unique": 9,
+      "anchors_total": 1,
+      "old_anchor_hits": 1,
+      "new_anchor_hits": 1,
+      "old_docs": 1,
+      "new_docs": 1,
+      "old_ids": [
+        [
+          68,
+          7044
+        ],
+        [
+          68,
+          7045
+        ],
+        [
+          68,
+          7049
+        ],
+        [
+          68,
+          7050
+        ],
+        [
+          68,
+          7051
+        ],
+        [
+          68,
+          7053
+        ],
+        [
+          68,
+          7054
+        ],
+        [
+          68,
+          7059
+        ],
+        [
+          68,
+          7064
+        ]
+      ],
+      "new_ids": [
+        [
+          68,
+          7044
+        ],
+        [
+          68,
+          7045
+        ],
+        [
+          68,
+          7049
+        ],
+        [
+          68,
+          7050
+        ],
+        [
+          68,
+          7051
+        ],
+        [
+          68,
+          7053
+        ],
+        [
+          68,
+          7054
+        ],
+        [
+          68,
+          7059
+        ],
+        [
+          68,
+          7064
+        ]
+      ],
+      "replacements": 0,
+      "reverse_set_equal": true,
+      "reverse_order_equal": false,
+      "historical_answer_claims": 9,
+      "old_supported": 2,
+      "new_supported": 2,
+      "old_supported_spans": [
+        [
+          2,
+          13
+        ],
+        [
+          1027,
+          1061
+        ]
+      ],
+      "new_supported_spans": [
+        [
+          2,
+          13
+        ],
+        [
+          1027,
+          1061
+        ]
+      ]
+    },
+    {
+      "case_id": "c3-003",
+      "candidate_unique": 8,
+      "anchors_total": 2,
+      "old_anchor_hits": 2,
+      "new_anchor_hits": 2,
+      "old_docs": 1,
+      "new_docs": 1,
+      "old_ids": [
+        [
+          41,
+          1043
+        ],
+        [
+          41,
+          1044
+        ],
+        [
+          41,
+          1045
+        ],
+        [
+          41,
+          1046
+        ],
+        [
+          41,
+          1047
+        ],
+        [
+          41,
+          1048
+        ],
+        [
+          41,
+          1049
+        ],
+        [
+          41,
+          1094
+        ]
+      ],
+      "new_ids": [
+        [
+          41,
+          1043
+        ],
+        [
+          41,
+          1044
+        ],
+        [
+          41,
+          1045
+        ],
+        [
+          41,
+          1046
+        ],
+        [
+          41,
+          1047
+        ],
+        [
+          41,
+          1048
+        ],
+        [
+          41,
+          1049
+        ],
+        [
+          41,
+          1094
+        ]
+      ],
+      "replacements": 0,
+      "reverse_set_equal": true,
+      "reverse_order_equal": false,
+      "historical_answer_claims": 4,
+      "old_supported": 4,
+      "new_supported": 4,
+      "old_supported_spans": [
+        [
+          56,
+          67
+        ],
+        [
+          378,
+          402
+        ],
+        [
+          1028,
+          1058
+        ],
+        [
+          2170,
+          2177
+        ]
+      ],
+      "new_supported_spans": [
+        [
+          56,
+          67
+        ],
+        [
+          378,
+          402
+        ],
+        [
+          1028,
+          1058
+        ],
+        [
+          2170,
+          2177
+        ]
+      ]
+    },
+    {
+      "case_id": "c3-004",
+      "candidate_unique": 12,
+      "anchors_total": 2,
+      "old_anchor_hits": 1,
+      "new_anchor_hits": 2,
+      "old_docs": 1,
+      "new_docs": 1,
+      "old_ids": [
+        [
+          115,
+          14656
+        ],
+        [
+          115,
+          14657
+        ],
+        [
+          115,
+          14658
+        ],
+        [
+          115,
+          14659
+        ],
+        [
+          115,
+          14660
+        ],
+        [
+          115,
+          14661
+        ],
+        [
+          115,
+          14662
+        ],
+        [
+          115,
+          14665
+        ],
+        [
+          115,
+          14668
+        ],
+        [
+          115,
+          14672
+        ]
+      ],
+      "new_ids": [
+        [
+          115,
+          14655
+        ],
+        [
+          115,
+          14656
+        ],
+        [
+          115,
+          14657
+        ],
+        [
+          115,
+          14658
+        ],
+        [
+          115,
+          14659
+        ],
+        [
+          115,
+          14660
+        ],
+        [
+          115,
+          14661
+        ],
+        [
+          115,
+          14662
+        ],
+        [
+          115,
+          14665
+        ],
+        [
+          115,
+          14700
+        ]
+      ],
+      "replacements": 2,
+      "reverse_set_equal": true,
+      "reverse_order_equal": true,
+      "historical_answer_claims": 12,
+      "old_supported": 2,
+      "new_supported": 3,
+      "old_supported_spans": [
+        [
+          3,
+          15
+        ],
+        [
+          1448,
+          1452
+        ]
+      ],
+      "new_supported_spans": [
+        [
+          3,
+          15
+        ],
+        [
+          845,
+          849
+        ],
+        [
+          1448,
+          1452
+        ]
+      ]
+    },
+    {
+      "case_id": "c3-005",
+      "candidate_unique": 11,
+      "anchors_total": 1,
+      "old_anchor_hits": 1,
+      "new_anchor_hits": 1,
+      "old_docs": 1,
+      "new_docs": 1,
+      "old_ids": [
+        [
+          56,
+          4313
+        ],
+        [
+          56,
+          4314
+        ],
+        [
+          56,
+          4315
+        ],
+        [
+          56,
+          4316
+        ],
+        [
+          56,
+          4317
+        ],
+        [
+          56,
+          4319
+        ],
+        [
+          56,
+          4320
+        ],
+        [
+          56,
+          4322
+        ],
+        [
+          56,
+          4338
+        ],
+        [
+          56,
+          4339
+        ]
+      ],
+      "new_ids": [
+        [
+          56,
+          4313
+        ],
+        [
+          56,
+          4314
+        ],
+        [
+          56,
+          4315
+        ],
+        [
+          56,
+          4316
+        ],
+        [
+          56,
+          4317
+        ],
+        [
+          56,
+          4319
+        ],
+        [
+          56,
+          4320
+        ],
+        [
+          56,
+          4322
+        ],
+        [
+          56,
+          4338
+        ],
+        [
+          56,
+          4339
+        ]
+      ],
+      "replacements": 0,
+      "reverse_set_equal": true,
+      "reverse_order_equal": true,
+      "historical_answer_claims": 11,
+      "old_supported": 1,
+      "new_supported": 1,
+      "old_supported_spans": [
+        [
+          455,
+          464
+        ]
+      ],
+      "new_supported_spans": [
+        [
+          455,
+          464
+        ]
+      ]
+    },
+    {
+      "case_id": "c3-006",
+      "candidate_unique": 10,
+      "anchors_total": 2,
+      "old_anchor_hits": 2,
+      "new_anchor_hits": 2,
+      "old_docs": 1,
+      "new_docs": 1,
+      "old_ids": [
+        [
+          40,
+          947
+        ],
+        [
+          40,
+          948
+        ],
+        [
+          40,
+          949
+        ],
+        [
+          40,
+          950
+        ],
+        [
+          40,
+          951
+        ],
+        [
+          40,
+          954
+        ],
+        [
+          40,
+          955
+        ],
+        [
+          40,
+          956
+        ],
+        [
+          40,
+          957
+        ],
+        [
+          40,
+          987
+        ]
+      ],
+      "new_ids": [
+        [
+          40,
+          947
+        ],
+        [
+          40,
+          948
+        ],
+        [
+          40,
+          949
+        ],
+        [
+          40,
+          950
+        ],
+        [
+          40,
+          951
+        ],
+        [
+          40,
+          954
+        ],
+        [
+          40,
+          955
+        ],
+        [
+          40,
+          956
+        ],
+        [
+          40,
+          957
+        ],
+        [
+          40,
+          987
+        ]
+      ],
+      "replacements": 0,
+      "reverse_set_equal": true,
+      "reverse_order_equal": false,
+      "historical_answer_claims": 11,
+      "old_supported": 5,
+      "new_supported": 5,
+      "old_supported_spans": [
+        [
+          3,
+          14
+        ],
+        [
+          981,
+          986
+        ],
+        [
+          1802,
+          1830
+        ],
+        [
+          2573,
+          2588
+        ],
+        [
+          2606,
+          2621
+        ]
+      ],
+      "new_supported_spans": [
+        [
+          3,
+          14
+        ],
+        [
+          981,
+          986
+        ],
+        [
+          1802,
+          1830
+        ],
+        [
+          2573,
+          2588
+        ],
+        [
+          2606,
+          2621
+        ]
+      ]
+    },
+    {
+      "case_id": "c3-007",
+      "candidate_unique": 12,
+      "anchors_total": 2,
+      "old_anchor_hits": 2,
+      "new_anchor_hits": 2,
+      "old_docs": 1,
+      "new_docs": 1,
+      "old_ids": [
+        [
+          62,
+          5825
+        ],
+        [
+          62,
+          5827
+        ],
+        [
+          62,
+          5828
+        ],
+        [
+          62,
+          5829
+        ],
+        [
+          62,
+          5830
+        ],
+        [
+          62,
+          5832
+        ],
+        [
+          62,
+          5833
+        ],
+        [
+          62,
+          5834
+        ],
+        [
+          62,
+          5839
+        ],
+        [
+          62,
+          5895
+        ]
+      ],
+      "new_ids": [
+        [
+          62,
+          5825
+        ],
+        [
+          62,
+          5827
+        ],
+        [
+          62,
+          5828
+        ],
+        [
+          62,
+          5829
+        ],
+        [
+          62,
+          5830
+        ],
+        [
+          62,
+          5832
+        ],
+        [
+          62,
+          5833
+        ],
+        [
+          62,
+          5834
+        ],
+        [
+          62,
+          5881
+        ],
+        [
+          62,
+          5912
+        ]
+      ],
+      "replacements": 2,
+      "reverse_set_equal": true,
+      "reverse_order_equal": true,
+      "historical_answer_claims": 5,
+      "old_supported": 2,
+      "new_supported": 2,
+      "old_supported_spans": [
+        [
+          455,
+          484
+        ],
+        [
+          486,
+          502
+        ]
+      ],
+      "new_supported_spans": [
+        [
+          455,
+          484
+        ],
+        [
+          486,
+          502
+        ]
+      ]
+    },
+    {
+      "case_id": "c3-008",
+      "candidate_unique": 8,
+      "anchors_total": 2,
+      "old_anchor_hits": 2,
+      "new_anchor_hits": 2,
+      "old_docs": 1,
+      "new_docs": 1,
+      "old_ids": [
+        [
+          70,
+          7449
+        ],
+        [
+          70,
+          7450
+        ],
+        [
+          70,
+          7451
+        ],
+        [
+          70,
+          7452
+        ],
+        [
+          70,
+          7453
+        ],
+        [
+          70,
+          7455
+        ],
+        [
+          70,
+          7456
+        ],
+        [
+          70,
+          7457
+        ]
+      ],
+      "new_ids": [
+        [
+          70,
+          7449
+        ],
+        [
+          70,
+          7450
+        ],
+        [
+          70,
+          7451
+        ],
+        [
+          70,
+          7452
+        ],
+        [
+          70,
+          7453
+        ],
+        [
+          70,
+          7455
+        ],
+        [
+          70,
+          7456
+        ],
+        [
+          70,
+          7457
+        ]
+      ],
+      "replacements": 0,
+      "reverse_set_equal": true,
+      "reverse_order_equal": false,
+      "historical_answer_claims": 7,
+      "old_supported": 2,
+      "new_supported": 2,
+      "old_supported_spans": [
+        [
+          2,
+          13
+        ],
+        [
+          993,
+          1009
+        ]
+      ],
+      "new_supported_spans": [
+        [
+          2,
+          13
+        ],
+        [
+          993,
+          1009
+        ]
+      ]
+    },
+    {
+      "case_id": "c3-009",
+      "candidate_unique": 8,
+      "anchors_total": 2,
+      "old_anchor_hits": 2,
+      "new_anchor_hits": 2,
+      "old_docs": 1,
+      "new_docs": 1,
+      "old_ids": [
+        [
+          89,
+          11066
+        ],
+        [
+          89,
+          11067
+        ],
+        [
+          89,
+          11068
+        ],
+        [
+          89,
+          11069
+        ],
+        [
+          89,
+          11070
+        ],
+        [
+          89,
+          11071
+        ],
+        [
+          89,
+          11072
+        ],
+        [
+          89,
+          11073
+        ]
+      ],
+      "new_ids": [
+        [
+          89,
+          11066
+        ],
+        [
+          89,
+          11067
+        ],
+        [
+          89,
+          11068
+        ],
+        [
+          89,
+          11069
+        ],
+        [
+          89,
+          11070
+        ],
+        [
+          89,
+          11071
+        ],
+        [
+          89,
+          11072
+        ],
+        [
+          89,
+          11073
+        ]
+      ],
+      "replacements": 0,
+      "reverse_set_equal": true,
+      "reverse_order_equal": false,
+      "historical_answer_claims": 10,
+      "old_supported": 6,
+      "new_supported": 6,
+      "old_supported_spans": [
+        [
+          13,
+          24
+        ],
+        [
+          169,
+          194
+        ],
+        [
+          468,
+          493
+        ],
+        [
+          495,
+          512
+        ],
+        [
+          841,
+          866
+        ],
+        [
+          1195,
+          1220
+        ]
+      ],
+      "new_supported_spans": [
+        [
+          13,
+          24
+        ],
+        [
+          169,
+          194
+        ],
+        [
+          468,
+          493
+        ],
+        [
+          495,
+          512
+        ],
+        [
+          841,
+          866
+        ],
+        [
+          1195,
+          1220
+        ]
+      ]
+    },
+    {
+      "case_id": "c3-010",
+      "candidate_unique": 12,
+      "anchors_total": 2,
+      "old_anchor_hits": 0,
+      "new_anchor_hits": 2,
+      "old_docs": 1,
+      "new_docs": 1,
+      "old_ids": [
+        [
+          110,
+          13748
+        ],
+        [
+          110,
+          13750
+        ],
+        [
+          110,
+          13751
+        ],
+        [
+          110,
+          13752
+        ],
+        [
+          110,
+          13753
+        ],
+        [
+          110,
+          13771
+        ],
+        [
+          110,
+          13784
+        ],
+        [
+          110,
+          13791
+        ],
+        [
+          110,
+          13802
+        ],
+        [
+          110,
+          13805
+        ]
+      ],
+      "new_ids": [
+        [
+          110,
+          13748
+        ],
+        [
+          110,
+          13750
+        ],
+        [
+          110,
+          13751
+        ],
+        [
+          110,
+          13752
+        ],
+        [
+          110,
+          13753
+        ],
+        [
+          110,
+          13757
+        ],
+        [
+          110,
+          13771
+        ],
+        [
+          110,
+          13784
+        ],
+        [
+          110,
+          13785
+        ],
+        [
+          110,
+          13802
+        ]
+      ],
+      "replacements": 2,
+      "reverse_set_equal": true,
+      "reverse_order_equal": true,
+      "historical_answer_claims": 9,
+      "old_supported": 1,
+      "new_supported": 1,
+      "old_supported_spans": [
+        [
+          3,
+          15
+        ]
+      ],
+      "new_supported_spans": [
+        [
+          3,
+          15
+        ]
+      ]
+    },
+    {
+      "case_id": "c3-011",
+      "candidate_unique": 13,
+      "anchors_total": 2,
+      "old_anchor_hits": 2,
+      "new_anchor_hits": 2,
+      "old_docs": 1,
+      "new_docs": 1,
+      "old_ids": [
+        [
+          137,
+          18106
+        ],
+        [
+          137,
+          18107
+        ],
+        [
+          137,
+          18108
+        ],
+        [
+          137,
+          18109
+        ],
+        [
+          137,
+          18110
+        ],
+        [
+          137,
+          18111
+        ],
+        [
+          137,
+          18113
+        ],
+        [
+          137,
+          18122
+        ],
+        [
+          137,
+          18144
+        ],
+        [
+          137,
+          18218
+        ]
+      ],
+      "new_ids": [
+        [
+          137,
+          18106
+        ],
+        [
+          137,
+          18107
+        ],
+        [
+          137,
+          18108
+        ],
+        [
+          137,
+          18109
+        ],
+        [
+          137,
+          18110
+        ],
+        [
+          137,
+          18111
+        ],
+        [
+          137,
+          18112
+        ],
+        [
+          137,
+          18126
+        ],
+        [
+          137,
+          18144
+        ],
+        [
+          137,
+          18218
+        ]
+      ],
+      "replacements": 2,
+      "reverse_set_equal": true,
+      "reverse_order_equal": true,
+      "historical_answer_claims": 4,
+      "old_supported": 4,
+      "new_supported": 4,
+      "old_supported_spans": [
+        [
+          25,
+          37
+        ],
+        [
+          228,
+          232
+        ],
+        [
+          582,
+          586
+        ],
+        [
+          734,
+          738
+        ]
+      ],
+      "new_supported_spans": [
+        [
+          25,
+          37
+        ],
+        [
+          228,
+          232
+        ],
+        [
+          582,
+          586
+        ],
+        [
+          734,
+          738
+        ]
+      ]
+    },
+    {
+      "case_id": "c4-015",
+      "candidate_unique": 14,
+      "anchors_total": 1,
+      "old_anchor_hits": 1,
+      "new_anchor_hits": 1,
+      "old_docs": 1,
+      "new_docs": 1,
+      "old_ids": [
+        [
+          31,
+          41
+        ],
+        [
+          31,
+          43
+        ],
+        [
+          31,
+          44
+        ],
+        [
+          31,
+          45
+        ],
+        [
+          31,
+          46
+        ],
+        [
+          31,
+          47
+        ],
+        [
+          31,
+          48
+        ],
+        [
+          31,
+          49
+        ],
+        [
+          31,
+          50
+        ],
+        [
+          31,
+          79
+        ]
+      ],
+      "new_ids": [
+        [
+          31,
+          41
+        ],
+        [
+          31,
+          43
+        ],
+        [
+          31,
+          44
+        ],
+        [
+          31,
+          45
+        ],
+        [
+          31,
+          46
+        ],
+        [
+          31,
+          78
+        ],
+        [
+          31,
+          79
+        ],
+        [
+          31,
+          142
+        ],
+        [
+          31,
+          264
+        ],
+        [
+          31,
+          294
+        ]
+      ],
+      "replacements": 4,
+      "reverse_set_equal": true,
+      "reverse_order_equal": true,
+      "historical_answer_claims": 5,
+      "old_supported": 3,
+      "new_supported": 3,
+      "old_supported_spans": [
+        [
+          15,
+          26
+        ],
+        [
+          757,
+          783
+        ],
+        [
+          1806,
+          1811
+        ]
+      ],
+      "new_supported_spans": [
+        [
+          15,
+          26
+        ],
+        [
+          757,
+          783
+        ],
+        [
+          1806,
+          1811
+        ]
+      ]
+    },
+    {
+      "case_id": "c4-018",
+      "candidate_unique": 19,
+      "anchors_total": 2,
+      "old_anchor_hits": 1,
+      "new_anchor_hits": 1,
+      "old_docs": 1,
+      "new_docs": 2,
+      "old_ids": [
+        [
+          61,
+          5500
+        ],
+        [
+          61,
+          5501
+        ],
+        [
+          61,
+          5502
+        ],
+        [
+          61,
+          5503
+        ],
+        [
+          61,
+          5504
+        ],
+        [
+          61,
+          5532
+        ],
+        [
+          61,
+          5533
+        ],
+        [
+          61,
+          5535
+        ],
+        [
+          61,
+          5536
+        ],
+        [
+          61,
+          5540
+        ]
+      ],
+      "new_ids": [
+        [
+          61,
+          5500
+        ],
+        [
+          61,
+          5501
+        ],
+        [
+          61,
+          5502
+        ],
+        [
+          61,
+          5503
+        ],
+        [
+          61,
+          5504
+        ],
+        [
+          61,
+          5532
+        ],
+        [
+          61,
+          5533
+        ],
+        [
+          61,
+          5535
+        ],
+        [
+          130,
+          16959
+        ],
+        [
+          130,
+          16990
+        ]
+      ],
+      "replacements": 2,
+      "reverse_set_equal": true,
+      "reverse_order_equal": true,
+      "historical_answer_claims": 14,
+      "old_supported": 3,
+      "new_supported": 5,
+      "old_supported_spans": [
+        [
+          29,
+          40
+        ],
+        [
+          1884,
+          1891
+        ],
+        [
+          3049,
+          3072
+        ]
+      ],
+      "new_supported_spans": [
+        [
+          29,
+          40
+        ],
+        [
+          1099,
+          1111
+        ],
+        [
+          1884,
+          1891
+        ],
+        [
+          3049,
+          3072
+        ],
+        [
+          3086,
+          3108
+        ]
+      ]
+    },
+    {
+      "case_id": "c5-001",
+      "candidate_unique": 19,
+      "anchors_total": 2,
+      "old_anchor_hits": 1,
+      "new_anchor_hits": 1,
+      "old_docs": 1,
+      "new_docs": 2,
+      "old_ids": [
+        [
+          61,
+          5500
+        ],
+        [
+          61,
+          5501
+        ],
+        [
+          61,
+          5502
+        ],
+        [
+          61,
+          5503
+        ],
+        [
+          61,
+          5504
+        ],
+        [
+          61,
+          5532
+        ],
+        [
+          61,
+          5533
+        ],
+        [
+          61,
+          5535
+        ],
+        [
+          61,
+          5536
+        ],
+        [
+          61,
+          5540
+        ]
+      ],
+      "new_ids": [
+        [
+          61,
+          5500
+        ],
+        [
+          61,
+          5501
+        ],
+        [
+          61,
+          5502
+        ],
+        [
+          61,
+          5503
+        ],
+        [
+          61,
+          5504
+        ],
+        [
+          61,
+          5532
+        ],
+        [
+          61,
+          5533
+        ],
+        [
+          61,
+          5535
+        ],
+        [
+          130,
+          16959
+        ],
+        [
+          130,
+          16990
+        ]
+      ],
+      "replacements": 2,
+      "reverse_set_equal": true,
+      "reverse_order_equal": true,
+      "historical_answer_claims": 11,
+      "old_supported": 3,
+      "new_supported": 4,
+      "old_supported_spans": [
+        [
+          1056,
+          1067
+        ],
+        [
+          1504,
+          1528
+        ],
+        [
+          2640,
+          2656
+        ]
+      ],
+      "new_supported_spans": [
+        [
+          12,
+          24
+        ],
+        [
+          1056,
+          1067
+        ],
+        [
+          1504,
+          1528
+        ],
+        [
+          2640,
+          2656
+        ]
+      ]
+    },
+    {
+      "case_id": "c5-002",
+      "candidate_unique": 22,
+      "anchors_total": 2,
+      "old_anchor_hits": 0,
+      "new_anchor_hits": 0,
+      "old_docs": 1,
+      "new_docs": 2,
+      "old_ids": [
+        [
+          99,
+          12322
+        ],
+        [
+          99,
+          12323
+        ],
+        [
+          99,
+          12324
+        ],
+        [
+          99,
+          12325
+        ],
+        [
+          99,
+          12326
+        ],
+        [
+          99,
+          12329
+        ],
+        [
+          99,
+          12330
+        ],
+        [
+          99,
+          12331
+        ],
+        [
+          99,
+          12334
+        ],
+        [
+          99,
+          12335
+        ]
+      ],
+      "new_ids": [
+        [
+          99,
+          12322
+        ],
+        [
+          99,
+          12323
+        ],
+        [
+          99,
+          12324
+        ],
+        [
+          99,
+          12325
+        ],
+        [
+          99,
+          12326
+        ],
+        [
+          99,
+          12329
+        ],
+        [
+          99,
+          12330
+        ],
+        [
+          124,
+          15980
+        ],
+        [
+          124,
+          15996
+        ],
+        [
+          124,
+          16004
+        ]
+      ],
+      "replacements": 3,
+      "reverse_set_equal": true,
+      "reverse_order_equal": true,
+      "historical_answer_claims": 10,
+      "old_supported": 3,
+      "new_supported": 5,
+      "old_supported_spans": [
+        [
+          443,
+          454
+        ],
+        [
+          730,
+          755
+        ],
+        [
+          916,
+          941
+        ]
+      ],
+      "new_supported_spans": [
+        [
+          149,
+          161
+        ],
+        [
+          443,
+          454
+        ],
+        [
+          730,
+          755
+        ],
+        [
+          916,
+          941
+        ],
+        [
+          1598,
+          1631
+        ]
+      ]
+    },
+    {
+      "case_id": "c5-003",
+      "candidate_unique": 18,
+      "anchors_total": 2,
+      "old_anchor_hits": 1,
+      "new_anchor_hits": 2,
+      "old_docs": 1,
+      "new_docs": 2,
+      "old_ids": [
+        [
+          103,
+          12733
+        ],
+        [
+          103,
+          12734
+        ],
+        [
+          103,
+          12735
+        ],
+        [
+          103,
+          12736
+        ],
+        [
+          103,
+          12737
+        ],
+        [
+          103,
+          12747
+        ],
+        [
+          103,
+          12748
+        ],
+        [
+          103,
+          12749
+        ],
+        [
+          103,
+          12750
+        ],
+        [
+          103,
+          12756
+        ]
+      ],
+      "new_ids": [
+        [
+          103,
+          12733
+        ],
+        [
+          103,
+          12734
+        ],
+        [
+          103,
+          12735
+        ],
+        [
+          103,
+          12736
+        ],
+        [
+          103,
+          12737
+        ],
+        [
+          103,
+          12747
+        ],
+        [
+          103,
+          12748
+        ],
+        [
+          103,
+          12756
+        ],
+        [
+          132,
+          17489
+        ],
+        [
+          132,
+          17530
+        ]
+      ],
+      "replacements": 2,
+      "reverse_set_equal": true,
+      "reverse_order_equal": true,
+      "historical_answer_claims": 14,
+      "old_supported": 6,
+      "new_supported": 8,
+      "old_supported_spans": [
+        [
+          108,
+          120
+        ],
+        [
+          1112,
+          1129
+        ],
+        [
+          1285,
+          1302
+        ],
+        [
+          1471,
+          1475
+        ],
+        [
+          3073,
+          3077
+        ],
+        [
+          3086,
+          3090
+        ]
+      ],
+      "new_supported_spans": [
+        [
+          108,
+          120
+        ],
+        [
+          346,
+          358
+        ],
+        [
+          1112,
+          1129
+        ],
+        [
+          1285,
+          1302
+        ],
+        [
+          1471,
+          1475
+        ],
+        [
+          1968,
+          1985
+        ],
+        [
+          3073,
+          3077
+        ],
+        [
+          3086,
+          3090
+        ]
+      ]
+    },
+    {
+      "case_id": "c5-004",
+      "candidate_unique": 15,
+      "anchors_total": 2,
+      "old_anchor_hits": 1,
+      "new_anchor_hits": 2,
+      "old_docs": 2,
+      "new_docs": 2,
+      "old_ids": [
+        [
+          41,
+          1043
+        ],
+        [
+          41,
+          1044
+        ],
+        [
+          41,
+          1045
+        ],
+        [
+          41,
+          1046
+        ],
+        [
+          41,
+          1047
+        ],
+        [
+          41,
+          1048
+        ],
+        [
+          41,
+          1049
+        ],
+        [
+          65,
+          6246
+        ],
+        [
+          65,
+          6249
+        ],
+        [
+          65,
+          6250
+        ]
+      ],
+      "new_ids": [
+        [
+          41,
+          1043
+        ],
+        [
+          41,
+          1044
+        ],
+        [
+          41,
+          1045
+        ],
+        [
+          41,
+          1046
+        ],
+        [
+          41,
+          1047
+        ],
+        [
+          41,
+          1048
+        ],
+        [
+          41,
+          1049
+        ],
+        [
+          65,
+          6246
+        ],
+        [
+          65,
+          6247
+        ],
+        [
+          65,
+          6248
+        ]
+      ],
+      "replacements": 2,
+      "reverse_set_equal": true,
+      "reverse_order_equal": true,
+      "historical_answer_claims": 10,
+      "old_supported": 4,
+      "new_supported": 3,
+      "old_supported_spans": [
+        [
+          165,
+          176
+        ],
+        [
+          346,
+          362
+        ],
+        [
+          859,
+          924
+        ],
+        [
+          1824,
+          1835
+        ]
+      ],
+      "new_supported_spans": [
+        [
+          165,
+          176
+        ],
+        [
+          859,
+          924
+        ],
+        [
+          1824,
+          1835
+        ]
+      ]
+    },
+    {
+      "case_id": "c5-005",
+      "candidate_unique": 19,
+      "anchors_total": 2,
+      "old_anchor_hits": 1,
+      "new_anchor_hits": 1,
+      "old_docs": 1,
+      "new_docs": 2,
+      "old_ids": [
+        [
+          61,
+          5500
+        ],
+        [
+          61,
+          5501
+        ],
+        [
+          61,
+          5502
+        ],
+        [
+          61,
+          5503
+        ],
+        [
+          61,
+          5504
+        ],
+        [
+          61,
+          5532
+        ],
+        [
+          61,
+          5533
+        ],
+        [
+          61,
+          5535
+        ],
+        [
+          61,
+          5536
+        ],
+        [
+          61,
+          5540
+        ]
+      ],
+      "new_ids": [
+        [
+          61,
+          5500
+        ],
+        [
+          61,
+          5501
+        ],
+        [
+          61,
+          5502
+        ],
+        [
+          61,
+          5503
+        ],
+        [
+          61,
+          5504
+        ],
+        [
+          61,
+          5532
+        ],
+        [
+          61,
+          5533
+        ],
+        [
+          61,
+          5535
+        ],
+        [
+          61,
+          5536
+        ],
+        [
+          81,
+          9248
+        ]
+      ],
+      "replacements": 1,
+      "reverse_set_equal": true,
+      "reverse_order_equal": true,
+      "historical_answer_claims": 9,
+      "old_supported": 2,
+      "new_supported": 3,
+      "old_supported_spans": [
+        [
+          236,
+          247
+        ],
+        [
+          536,
+          560
+        ]
+      ],
+      "new_supported_spans": [
+        [
+          236,
+          247
+        ],
+        [
+          268,
+          279
+        ],
+        [
+          536,
+          560
+        ]
+      ]
+    },
+    {
+      "case_id": "c5-006",
+      "candidate_unique": 18,
+      "anchors_total": 2,
+      "old_anchor_hits": 1,
+      "new_anchor_hits": 1,
+      "old_docs": 2,
+      "new_docs": 2,
+      "old_ids": [
+        [
+          100,
+          12426
+        ],
+        [
+          100,
+          12427
+        ],
+        [
+          100,
+          12428
+        ],
+        [
+          100,
+          12429
+        ],
+        [
+          100,
+          12430
+        ],
+        [
+          100,
+          12431
+        ],
+        [
+          100,
+          12432
+        ],
+        [
+          103,
+          12733
+        ],
+        [
+          103,
+          12734
+        ],
+        [
+          103,
+          12735
+        ]
+      ],
+      "new_ids": [
+        [
+          100,
+          12426
+        ],
+        [
+          100,
+          12427
+        ],
+        [
+          100,
+          12428
+        ],
+        [
+          100,
+          12429
+        ],
+        [
+          100,
+          12430
+        ],
+        [
+          100,
+          12431
+        ],
+        [
+          100,
+          12432
+        ],
+        [
+          100,
+          12440
+        ],
+        [
+          103,
+          12733
+        ],
+        [
+          103,
+          12756
+        ]
+      ],
+      "replacements": 2,
+      "reverse_set_equal": true,
+      "reverse_order_equal": true,
+      "historical_answer_claims": 7,
+      "old_supported": 4,
+      "new_supported": 4,
+      "old_supported_spans": [
+        [
+          161,
+          173
+        ],
+        [
+          579,
+          591
+        ],
+        [
+          716,
+          742
+        ],
+        [
+          835,
+          868
+        ]
+      ],
+      "new_supported_spans": [
+        [
+          161,
+          173
+        ],
+        [
+          579,
+          591
+        ],
+        [
+          716,
+          742
+        ],
+        [
+          835,
+          868
+        ]
+      ]
+    },
+    {
+      "case_id": "c5-007",
+      "candidate_unique": 19,
+      "anchors_total": 2,
+      "old_anchor_hits": 1,
+      "new_anchor_hits": 1,
+      "old_docs": 1,
+      "new_docs": 2,
+      "old_ids": [
+        [
+          113,
+          14341
+        ],
+        [
+          113,
+          14343
+        ],
+        [
+          113,
+          14344
+        ],
+        [
+          113,
+          14345
+        ],
+        [
+          113,
+          14346
+        ],
+        [
+          113,
+          14347
+        ],
+        [
+          113,
+          14353
+        ],
+        [
+          113,
+          14354
+        ],
+        [
+          113,
+          14365
+        ],
+        [
+          113,
+          14368
+        ]
+      ],
+      "new_ids": [
+        [
+          113,
+          14341
+        ],
+        [
+          113,
+          14343
+        ],
+        [
+          113,
+          14344
+        ],
+        [
+          113,
+          14345
+        ],
+        [
+          113,
+          14346
+        ],
+        [
+          113,
+          14347
+        ],
+        [
+          113,
+          14353
+        ],
+        [
+          113,
+          14365
+        ],
+        [
+          122,
+          15435
+        ],
+        [
+          122,
+          15461
+        ]
+      ],
+      "replacements": 2,
+      "reverse_set_equal": true,
+      "reverse_order_equal": true,
+      "historical_answer_claims": 4,
+      "old_supported": 3,
+      "new_supported": 4,
+      "old_supported_spans": [
+        [
+          355,
+          367
+        ],
+        [
+          464,
+          468
+        ],
+        [
+          1124,
+          1128
+        ]
+      ],
+      "new_supported_spans": [
+        [
+          355,
+          367
+        ],
+        [
+          464,
+          468
+        ],
+        [
+          1018,
+          1030
+        ],
+        [
+          1124,
+          1128
+        ]
+      ]
+    },
+    {
+      "case_id": "c5-008",
+      "candidate_unique": 18,
+      "anchors_total": 2,
+      "old_anchor_hits": 0,
+      "new_anchor_hits": 1,
+      "old_docs": 1,
+      "new_docs": 2,
+      "old_ids": [
+        [
+          63,
+          5967
+        ],
+        [
+          63,
+          5969
+        ],
+        [
+          63,
+          5970
+        ],
+        [
+          63,
+          5971
+        ],
+        [
+          63,
+          5972
+        ],
+        [
+          63,
+          5980
+        ],
+        [
+          63,
+          6042
+        ],
+        [
+          63,
+          6043
+        ],
+        [
+          63,
+          6044
+        ],
+        [
+          63,
+          6046
+        ]
+      ],
+      "new_ids": [
+        [
+          63,
+          5967
+        ],
+        [
+          63,
+          5969
+        ],
+        [
+          63,
+          5970
+        ],
+        [
+          63,
+          5971
+        ],
+        [
+          63,
+          5972
+        ],
+        [
+          63,
+          5980
+        ],
+        [
+          63,
+          5994
+        ],
+        [
+          63,
+          6042
+        ],
+        [
+          63,
+          6043
+        ],
+        [
+          98,
+          12210
+        ]
+      ],
+      "replacements": 2,
+      "reverse_set_equal": true,
+      "reverse_order_equal": true,
+      "historical_answer_claims": 12,
+      "old_supported": 1,
+      "new_supported": 2,
+      "old_supported_spans": [
+        [
+          1060,
+          1071
+        ]
+      ],
+      "new_supported_spans": [
+        [
+          118,
+          129
+        ],
+        [
+          1060,
+          1071
+        ]
+      ]
+    },
+    {
+      "case_id": "c6-001",
+      "candidate_unique": 10,
+      "anchors_total": 2,
+      "old_anchor_hits": 2,
+      "new_anchor_hits": 2,
+      "old_docs": 1,
+      "new_docs": 1,
+      "old_ids": [
+        [
+          58,
+          4740
+        ],
+        [
+          58,
+          4741
+        ],
+        [
+          58,
+          4742
+        ],
+        [
+          58,
+          4743
+        ],
+        [
+          58,
+          4744
+        ],
+        [
+          58,
+          4746
+        ],
+        [
+          58,
+          4748
+        ],
+        [
+          58,
+          4752
+        ],
+        [
+          58,
+          4756
+        ],
+        [
+          58,
+          4972
+        ]
+      ],
+      "new_ids": [
+        [
+          58,
+          4740
+        ],
+        [
+          58,
+          4741
+        ],
+        [
+          58,
+          4742
+        ],
+        [
+          58,
+          4743
+        ],
+        [
+          58,
+          4744
+        ],
+        [
+          58,
+          4746
+        ],
+        [
+          58,
+          4748
+        ],
+        [
+          58,
+          4752
+        ],
+        [
+          58,
+          4756
+        ],
+        [
+          58,
+          4972
+        ]
+      ],
+      "replacements": 0,
+      "reverse_set_equal": true,
+      "reverse_order_equal": false,
+      "historical_answer_claims": 10,
+      "old_supported": 1,
+      "new_supported": 1,
+      "old_supported_spans": [
+        [
+          2668,
+          2679
+        ]
+      ],
+      "new_supported_spans": [
+        [
+          2668,
+          2679
+        ]
+      ]
+    },
+    {
+      "case_id": "c6-002",
+      "candidate_unique": 10,
+      "anchors_total": 2,
+      "old_anchor_hits": 2,
+      "new_anchor_hits": 2,
+      "old_docs": 1,
+      "new_docs": 1,
+      "old_ids": [
+        [
+          88,
+          10957
+        ],
+        [
+          88,
+          10958
+        ],
+        [
+          88,
+          10959
+        ],
+        [
+          88,
+          10960
+        ],
+        [
+          88,
+          10961
+        ],
+        [
+          88,
+          10962
+        ],
+        [
+          88,
+          10963
+        ],
+        [
+          88,
+          10985
+        ],
+        [
+          88,
+          10986
+        ],
+        [
+          88,
+          10987
+        ]
+      ],
+      "new_ids": [
+        [
+          88,
+          10957
+        ],
+        [
+          88,
+          10958
+        ],
+        [
+          88,
+          10959
+        ],
+        [
+          88,
+          10960
+        ],
+        [
+          88,
+          10961
+        ],
+        [
+          88,
+          10962
+        ],
+        [
+          88,
+          10963
+        ],
+        [
+          88,
+          10985
+        ],
+        [
+          88,
+          10986
+        ],
+        [
+          88,
+          10987
+        ]
+      ],
+      "replacements": 0,
+      "reverse_set_equal": true,
+      "reverse_order_equal": false,
+      "historical_answer_claims": 8,
+      "old_supported": 4,
+      "new_supported": 4,
+      "old_supported_spans": [
+        [
+          262,
+          313
+        ],
+        [
+          549,
+          574
+        ],
+        [
+          2106,
+          2117
+        ],
+        [
+          2163,
+          2168
+        ]
+      ],
+      "new_supported_spans": [
+        [
+          262,
+          313
+        ],
+        [
+          549,
+          574
+        ],
+        [
+          2106,
+          2117
+        ],
+        [
+          2163,
+          2168
+        ]
+      ]
+    },
+    {
+      "case_id": "c6-003",
+      "candidate_unique": 9,
+      "anchors_total": 1,
+      "old_anchor_hits": 1,
+      "new_anchor_hits": 1,
+      "old_docs": 1,
+      "new_docs": 1,
+      "old_ids": [
+        [
+          68,
+          7044
+        ],
+        [
+          68,
+          7045
+        ],
+        [
+          68,
+          7049
+        ],
+        [
+          68,
+          7050
+        ],
+        [
+          68,
+          7051
+        ],
+        [
+          68,
+          7053
+        ],
+        [
+          68,
+          7054
+        ],
+        [
+          68,
+          7059
+        ],
+        [
+          68,
+          7064
+        ]
+      ],
+      "new_ids": [
+        [
+          68,
+          7044
+        ],
+        [
+          68,
+          7045
+        ],
+        [
+          68,
+          7049
+        ],
+        [
+          68,
+          7050
+        ],
+        [
+          68,
+          7051
+        ],
+        [
+          68,
+          7053
+        ],
+        [
+          68,
+          7054
+        ],
+        [
+          68,
+          7059
+        ],
+        [
+          68,
+          7064
+        ]
+      ],
+      "replacements": 0,
+      "reverse_set_equal": true,
+      "reverse_order_equal": false,
+      "historical_answer_claims": 13,
+      "old_supported": 2,
+      "new_supported": 2,
+      "old_supported_spans": [
+        [
+          20,
+          31
+        ],
+        [
+          1253,
+          1283
+        ]
+      ],
+      "new_supported_spans": [
+        [
+          20,
+          31
+        ],
+        [
+          1253,
+          1283
+        ]
+      ]
+    },
+    {
+      "case_id": "c6-004",
+      "candidate_unique": 20,
+      "anchors_total": 2,
+      "old_anchor_hits": 1,
+      "new_anchor_hits": 1,
+      "old_docs": 1,
+      "new_docs": 2,
+      "old_ids": [
+        [
+          94,
+          11637
+        ],
+        [
+          94,
+          11639
+        ],
+        [
+          94,
+          11640
+        ],
+        [
+          94,
+          11641
+        ],
+        [
+          94,
+          11642
+        ],
+        [
+          94,
+          11648
+        ],
+        [
+          94,
+          11649
+        ],
+        [
+          94,
+          11660
+        ],
+        [
+          94,
+          11662
+        ],
+        [
+          94,
+          11665
+        ]
+      ],
+      "new_ids": [
+        [
+          94,
+          11637
+        ],
+        [
+          94,
+          11639
+        ],
+        [
+          94,
+          11640
+        ],
+        [
+          94,
+          11641
+        ],
+        [
+          94,
+          11642
+        ],
+        [
+          94,
+          11648
+        ],
+        [
+          94,
+          11660
+        ],
+        [
+          111,
+          13915
+        ],
+        [
+          111,
+          13983
+        ],
+        [
+          111,
+          14141
+        ]
+      ],
+      "replacements": 3,
+      "reverse_set_equal": true,
+      "reverse_order_equal": true,
+      "historical_answer_claims": 7,
+      "old_supported": 0,
+      "new_supported": 0,
+      "old_supported_spans": [],
+      "new_supported_spans": []
+    },
+    {
+      "case_id": "c6-005",
+      "candidate_unique": 20,
+      "anchors_total": 2,
+      "old_anchor_hits": 0,
+      "new_anchor_hits": 1,
+      "old_docs": 1,
+      "new_docs": 2,
+      "old_ids": [
+        [
+          71,
+          7557
+        ],
+        [
+          71,
+          7558
+        ],
+        [
+          71,
+          7559
+        ],
+        [
+          71,
+          7560
+        ],
+        [
+          71,
+          7561
+        ],
+        [
+          71,
+          7572
+        ],
+        [
+          71,
+          7581
+        ],
+        [
+          71,
+          7589
+        ],
+        [
+          71,
+          7634
+        ],
+        [
+          71,
+          7635
+        ]
+      ],
+      "new_ids": [
+        [
+          71,
+          7556
+        ],
+        [
+          71,
+          7557
+        ],
+        [
+          71,
+          7558
+        ],
+        [
+          71,
+          7559
+        ],
+        [
+          71,
+          7560
+        ],
+        [
+          71,
+          7561
+        ],
+        [
+          71,
+          7572
+        ],
+        [
+          71,
+          7634
+        ],
+        [
+          72,
+          7713
+        ],
+        [
+          72,
+          7732
+        ]
+      ],
+      "replacements": 3,
+      "reverse_set_equal": true,
+      "reverse_order_equal": true,
+      "historical_answer_claims": 14,
+      "old_supported": 3,
+      "new_supported": 4,
+      "old_supported_spans": [
+        [
+          1040,
+          1064
+        ],
+        [
+          4117,
+          4123
+        ],
+        [
+          5074,
+          5082
+        ]
+      ],
+      "new_supported_spans": [
+        [
+          729,
+          753
+        ],
+        [
+          4117,
+          4123
+        ],
+        [
+          4350,
+          4356
+        ],
+        [
+          5074,
+          5082
+        ]
+      ]
+    },
+    {
+      "case_id": "c6-006",
+      "candidate_unique": 13,
+      "anchors_total": 2,
+      "old_anchor_hits": 2,
+      "new_anchor_hits": 2,
+      "old_docs": 1,
+      "new_docs": 1,
+      "old_ids": [
+        [
+          137,
+          18106
+        ],
+        [
+          137,
+          18107
+        ],
+        [
+          137,
+          18108
+        ],
+        [
+          137,
+          18109
+        ],
+        [
+          137,
+          18110
+        ],
+        [
+          137,
+          18111
+        ],
+        [
+          137,
+          18113
+        ],
+        [
+          137,
+          18122
+        ],
+        [
+          137,
+          18144
+        ],
+        [
+          137,
+          18218
+        ]
+      ],
+      "new_ids": [
+        [
+          137,
+          18106
+        ],
+        [
+          137,
+          18107
+        ],
+        [
+          137,
+          18108
+        ],
+        [
+          137,
+          18109
+        ],
+        [
+          137,
+          18110
+        ],
+        [
+          137,
+          18111
+        ],
+        [
+          137,
+          18112
+        ],
+        [
+          137,
+          18126
+        ],
+        [
+          137,
+          18144
+        ],
+        [
+          137,
+          18218
+        ]
+      ],
+      "replacements": 2,
+      "reverse_set_equal": true,
+      "reverse_order_equal": true,
+      "historical_answer_claims": 2,
+      "old_supported": 2,
+      "new_supported": 2,
+      "old_supported_spans": [
+        [
+          746,
+          750
+        ],
+        [
+          1353,
+          1357
+        ]
+      ],
+      "new_supported_spans": [
+        [
+          746,
+          750
+        ],
+        [
+          1353,
+          1357
+        ]
+      ]
+    },
+    {
+      "case_id": "c6-007",
+      "candidate_unique": 27,
+      "anchors_total": 2,
+      "old_anchor_hits": 1,
+      "new_anchor_hits": 1,
+      "old_docs": 1,
+      "new_docs": 2,
+      "old_ids": [
+        [
+          45,
+          2424
+        ],
+        [
+          45,
+          2425
+        ],
+        [
+          45,
+          2426
+        ],
+        [
+          45,
+          2427
+        ],
+        [
+          45,
+          2428
+        ],
+        [
+          45,
+          2504
+        ],
+        [
+          45,
+          2510
+        ],
+        [
+          45,
+          2511
+        ],
+        [
+          45,
+          2658
+        ],
+        [
+          45,
+          2680
+        ]
+      ],
+      "new_ids": [
+        [
+          45,
+          2424
+        ],
+        [
+          45,
+          2469
+        ],
+        [
+          45,
+          2504
+        ],
+        [
+          45,
+          2511
+        ],
+        [
+          45,
+          2658
+        ],
+        [
+          82,
+          9496
+        ],
+        [
+          82,
+          9521
+        ],
+        [
+          82,
+          9566
+        ],
+        [
+          82,
+          9592
+        ],
+        [
+          82,
+          9634
+        ]
+      ],
+      "replacements": 6,
+      "reverse_set_equal": true,
+      "reverse_order_equal": true,
+      "historical_answer_claims": 5,
+      "old_supported": 2,
+      "new_supported": 3,
+      "old_supported_spans": [
+        [
+          99,
+          113
+        ],
+        [
+          642,
+          673
+        ]
+      ],
+      "new_supported_spans": [
+        [
+          99,
+          113
+        ],
+        [
+          868,
+          882
+        ],
+        [
+          1264,
+          1296
+        ]
+      ]
+    },
+    {
+      "case_id": "c7-001",
+      "candidate_unique": 14,
+      "anchors_total": 1,
+      "old_anchor_hits": 1,
+      "new_anchor_hits": 1,
+      "old_docs": 1,
+      "new_docs": 1,
+      "old_ids": [
+        [
+          58,
+          4739
+        ],
+        [
+          58,
+          4740
+        ],
+        [
+          58,
+          4741
+        ],
+        [
+          58,
+          4742
+        ],
+        [
+          58,
+          4743
+        ],
+        [
+          58,
+          4744
+        ],
+        [
+          58,
+          4746
+        ],
+        [
+          58,
+          4748
+        ],
+        [
+          58,
+          4752
+        ],
+        [
+          58,
+          4756
+        ]
+      ],
+      "new_ids": [
+        [
+          58,
+          4739
+        ],
+        [
+          58,
+          4740
+        ],
+        [
+          58,
+          4741
+        ],
+        [
+          58,
+          4742
+        ],
+        [
+          58,
+          4743
+        ],
+        [
+          58,
+          4744
+        ],
+        [
+          58,
+          4765
+        ],
+        [
+          58,
+          4818
+        ],
+        [
+          58,
+          4847
+        ],
+        [
+          58,
+          4889
+        ]
+      ],
+      "replacements": 4,
+      "reverse_set_equal": true,
+      "reverse_order_equal": true,
+      "historical_answer_claims": 14,
+      "old_supported": 6,
+      "new_supported": 9,
+      "old_supported_spans": [
+        [
+          69,
+          80
+        ],
+        [
+          354,
+          378
+        ],
+        [
+          592,
+          616
+        ],
+        [
+          780,
+          810
+        ],
+        [
+          1271,
+          1296
+        ],
+        [
+          1809,
+          1813
+        ]
+      ],
+      "new_supported_spans": [
+        [
+          69,
+          80
+        ],
+        [
+          354,
+          378
+        ],
+        [
+          592,
+          616
+        ],
+        [
+          780,
+          810
+        ],
+        [
+          1271,
+          1296
+        ],
+        [
+          1797,
+          1801
+        ],
+        [
+          1809,
+          1813
+        ],
+        [
+          2277,
+          2302
+        ],
+        [
+          2834,
+          2842
+        ]
+      ]
+    },
+    {
+      "case_id": "c7-004",
+      "candidate_unique": 15,
+      "anchors_total": 1,
+      "old_anchor_hits": 0,
+      "new_anchor_hits": 1,
+      "old_docs": 1,
+      "new_docs": 1,
+      "old_ids": [
+        [
+          71,
+          7557
+        ],
+        [
+          71,
+          7558
+        ],
+        [
+          71,
+          7559
+        ],
+        [
+          71,
+          7560
+        ],
+        [
+          71,
+          7561
+        ],
+        [
+          71,
+          7572
+        ],
+        [
+          71,
+          7581
+        ],
+        [
+          71,
+          7589
+        ],
+        [
+          71,
+          7634
+        ],
+        [
+          71,
+          7635
+        ]
+      ],
+      "new_ids": [
+        [
+          71,
+          7554
+        ],
+        [
+          71,
+          7557
+        ],
+        [
+          71,
+          7558
+        ],
+        [
+          71,
+          7559
+        ],
+        [
+          71,
+          7569
+        ],
+        [
+          71,
+          7572
+        ],
+        [
+          71,
+          7611
+        ],
+        [
+          71,
+          7634
+        ],
+        [
+          71,
+          7641
+        ],
+        [
+          71,
+          7668
+        ]
+      ],
+      "replacements": 5,
+      "reverse_set_equal": true,
+      "reverse_order_equal": true,
+      "historical_answer_claims": 13,
+      "old_supported": 2,
+      "new_supported": 6,
+      "old_supported_spans": [
+        [
+          3,
+          14
+        ],
+        [
+          1173,
+          1197
+        ]
+      ],
+      "new_supported_spans": [
+        [
+          3,
+          14
+        ],
+        [
+          310,
+          334
+        ],
+        [
+          1173,
+          1197
+        ],
+        [
+          1873,
+          1907
+        ],
+        [
+          2293,
+          2320
+        ],
+        [
+          2657,
+          2684
+        ]
+      ]
+    },
+    {
+      "case_id": "c7-005",
+      "candidate_unique": 7,
+      "anchors_total": 1,
+      "old_anchor_hits": 1,
+      "new_anchor_hits": 1,
+      "old_docs": 1,
+      "new_docs": 1,
+      "old_ids": [
+        [
+          106,
+          13138
+        ],
+        [
+          106,
+          13141
+        ],
+        [
+          106,
+          13142
+        ],
+        [
+          106,
+          13143
+        ],
+        [
+          106,
+          13144
+        ],
+        [
+          106,
+          13145
+        ],
+        [
+          106,
+          13146
+        ]
+      ],
+      "new_ids": [
+        [
+          106,
+          13138
+        ],
+        [
+          106,
+          13141
+        ],
+        [
+          106,
+          13142
+        ],
+        [
+          106,
+          13143
+        ],
+        [
+          106,
+          13144
+        ],
+        [
+          106,
+          13145
+        ],
+        [
+          106,
+          13146
+        ]
+      ],
+      "replacements": 0,
+      "reverse_set_equal": true,
+      "reverse_order_equal": false,
+      "historical_answer_claims": 6,
+      "old_supported": 4,
+      "new_supported": 4,
+      "old_supported_spans": [
+        [
+          410,
+          422
+        ],
+        [
+          871,
+          897
+        ],
+        [
+          1086,
+          1119
+        ],
+        [
+          1339,
+          1366
+        ]
+      ],
+      "new_supported_spans": [
+        [
+          410,
+          422
+        ],
+        [
+          871,
+          897
+        ],
+        [
+          1086,
+          1119
+        ],
+        [
+          1339,
+          1366
+        ]
+      ]
+    }
+  ]
+}

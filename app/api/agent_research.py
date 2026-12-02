@@ -100,7 +100,7 @@ def get_research_runner(
 
     executor = ToolExecutor(
         registry,
-        max_calls=5,
+        max_calls=get_settings().AGENT_MAX_TOOL_CALLS,
         max_output_chars=10000,
     )
 

@@ -1,0 +1,215 @@
+{
+ "run_id": "aq-20261123-192908",
+ "dataset_sha256": "080d38b499b2408d6a498140d8643fe9947cae7c9cb02d60996dac8a8be8c04b",
+ "generated_at": "2026-11-23T12:23:42.310621+00:00",
+ "human_review_completion": {
+  "total": 90,
+  "reviewed": 0,
+  "unreviewed_not_evaluated": 90,
+  "needs_revision": 0,
+  "reviewed_rate": {
+   "numerator": 0,
+   "denominator": 90,
+   "rate": 0.0,
+   "reportable": true
+  },
+  "completion_note": "0/90 已审核；语义基线未冻结，不得宣称完成"
+ },
+ "auto_metrics_frozen": {
+  "n_runs": 90,
+  "n_evaluable": 90,
+  "retrieval": {
+   "questions": 90,
+   "questions_with_anchors": 63,
+   "anchors_expected": 118,
+   "anchors_hit": 64,
+   "evidence_recall_macro": 0.5317460317460317,
+   "evidence_recall_micro": 0.5423728813559322,
+   "evidence_hit_rate": 0.31746031746031744,
+   "evidence_count_mean": 8.344444444444445,
+   "unique_chunk_count_mean": 8.344444444444445,
+   "retrieval_latency_p50_ms": 111.38919950462878,
+   "retrieval_latency_p95_ms": 181.41089985147119,
+   "reportable": true
+  },
+  "citation": {
+   "answers_with_audit": 90,
+   "answers_with_citations": 90,
+   "total_claims": 764,
+   "supported_claims": 651,
+   "unsupported_claims": 101,
+   "page_mismatched_claims": 12,
+   "citation_validity": {
+    "numerator": 651,
+    "denominator": 764,
+    "rate": 0.8520942408376964,
+    "reportable": true
+   },
+   "citation_source_accuracy": {
+    "numerator": 663,
+    "denominator": 764,
+    "rate": 0.8678010471204188,
+    "reportable": true
+   },
+   "page_accuracy": {
+    "numerator": 752,
+    "denominator": 764,
+    "rate": 0.9842931937172775,
+    "reportable": true
+   },
+   "verification": {
+    "quote_verified": 0,
+    "page_mismatch": 0,
+    "quote_mismatch": 0,
+    "evidence_not_found": 0,
+    "quote_verified_rate": {
+     "numerator": 0,
+     "denominator": 0,
+     "rate": null,
+     "reportable": false
+    }
+   }
+  },
+  "answer_auto": {
+   "claim_support_rate": null,
+   "answer_completeness": {
+    "numerator": 31.916666666666668,
+    "denominator": 62,
+    "rate": 0.5147849462365591,
+    "reportable": true
+   },
+   "behavior_accuracy_auto": {
+    "numerator": 66,
+    "denominator": 73,
+    "rate": 0.9041095890410958,
+    "reportable": true
+   },
+   "false_abstention_rate": {
+    "numerator": 0,
+    "denominator": 50,
+    "rate": 0.0,
+    "reportable": true
+   },
+   "abstention_rate_on_unanswerable": {
+    "numerator": 16,
+    "denominator": 23,
+    "rate": 0.6956521739130435,
+    "reportable": true
+   },
+   "unsupported_answer_rate": {
+    "numerator": 32,
+    "denominator": 67,
+    "rate": 0.47761194029850745,
+    "reportable": true
+   },
+   "by_expected_behavior": {
+    "answer": {
+     "questions": 50,
+     "auto_scored": 50,
+     "auto_correct": 50
+    },
+    "abstain": {
+     "questions": 23,
+     "auto_scored": 23,
+     "auto_correct": 16
+    },
+    "partial_answer_with_correction": {
+     "questions": 9,
+     "auto_scored": 0,
+     "auto_correct": 0
+    },
+    "surface_conflict": {
+     "questions": 8,
+     "auto_scored": 0,
+     "auto_correct": 0
+    }
+   }
+  },
+  "engineering": {
+   "n_runs": 90,
+   "n_evaluable": 90,
+   "n_engineering_failure": 0,
+   "tool_calls_total": 1016,
+   "tool_calls_per_run": 11.28888888888889,
+   "tool_success_rate": {
+    "numerator": 851,
+    "denominator": 1016,
+    "rate": 0.8375984251968503,
+    "reportable": true
+   },
+   "llm_calls_total": 521,
+   "llm_calls_per_run": 5.788888888888889,
+   "input_tokens_total": 1373559,
+   "output_tokens_total": 178028,
+   "total_tokens": 1551587,
+   "total_tokens_per_run": 17239.855555555554,
+   "latency_p50_ms": 12380.10870013386,
+   "latency_p95_ms": 17598.950499901548,
+   "status_counts": {
+    "completed": 8,
+    "forced_answer": 38,
+    "partial_evidence": 44
+   },
+   "error_type_counts": {}
+  }
+ },
+ "auto_diagnostics": {
+  "counts_by_primary": {
+   "engineering": 0,
+   "retrieval": 43,
+   "citation": 29,
+   "semantic": 0,
+   "none": 0,
+   "not_evaluated": 18
+  }
+ },
+ "human_metrics": {
+  "semantic_quality": {
+   "n_records": 90,
+   "denominator_definition": "reviewed cases with decidable judgment (supported + unsupported) per field",
+   "claim_support": {
+    "supported": 0,
+    "unsupported": 0,
+    "n_decidable": 0,
+    "numerator": 0,
+    "denominator": 0,
+    "rate": null,
+    "reportable": false
+   },
+   "answer_completeness": {
+    "supported": 0,
+    "unsupported": 0,
+    "n_decidable": 0,
+    "numerator": 0,
+    "denominator": 0,
+    "rate": null,
+    "reportable": false
+   },
+   "refusal_correctness": {
+    "supported": 0,
+    "unsupported": 0,
+    "n_decidable": 0,
+    "numerator": 0,
+    "denominator": 0,
+    "rate": null,
+    "reportable": false
+   },
+   "limitations": [
+    "uncertain / not_applicable / unreviewed / disputed 记录不进入分母；",
+    "n < 10 时只报计数（reportable=False），不报百分比；",
+    "0 个可判定样本时 rate=None，报告写 n/a，不写 0.0。"
+   ]
+  },
+  "status": "not_evaluated",
+  "note": "人工语义指标不可用：0 个可判定样本，rate=None (n/a)。未审核样本不计入任何正确/错误分母。"
+ },
+ "snapshot_byte_unchanged": true,
+ "snapshot_hashes": {
+  "text_normalized": "f28a979a4ae3d30deb1fe42d54cca82112f9e41eee2be19a5c992162c37dd9ed",
+  "byte_level": "00ed2cdbac5a3314ff38a921066a9a5f14d2ac5453d5346717595de61aff9d09"
+ },
+ "separated_reporting": {
+  "automatic": "全部为弱代理/自动判定，见 auto_metrics_frozen",
+  "human": "待人工逐题填写后经 --recompute-from 生成，本阶段不产出正式语义指标"
+ }
+}

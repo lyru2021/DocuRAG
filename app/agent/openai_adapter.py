@@ -321,9 +321,12 @@ class OpenAIAdapter:
     def generate(
         self,
         messages: list[LLMMessage],
-        tools: list[dict],
+        tools: list[dict] | None,
     ) -> LLMResponse:
         """调用真实模型并解析文本、工具请求及用量。
+
+        ``tools=None`` 表示不向 Provider 提供任何工具（收尾作答场景）；
+        SDK 对 ``tools=None`` 的处理与缺省一致，模型无法发起工具调用。
 
         成功与失败都会写一条 `llm_usage` 流水：失败的调用同样消耗额度
         （限流重试、超时、截断都会计入 provider 账单），只记成功会导致

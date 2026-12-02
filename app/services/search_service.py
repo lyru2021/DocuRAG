@@ -13,10 +13,15 @@ from app.services.paper_search_repository import PaperSearchRepository
 class SearchService:
     """为 API 和内部工具提供统一检索入口。"""
 
-    def __init__(self, db: Session):
+    def __init__(self, db: Session, *, fts_or_enabled: bool = False):
+        """``fts_or_enabled`` 默认关闭，透传给 ``ChunkSearchRepository``。
+
+        B-2 实验开关：所有现有调用点（API / Agent / 测试）不传该参数时
+        行为与改动前完全一致；只有离线对照基准显式开启。
+        """
         self.db = db
         self.papers = PaperSearchRepository(db)
-        self.chunks = ChunkSearchRepository(db)
+        self.chunks = ChunkSearchRepository(db, fts_or_enabled=fts_or_enabled)
 
     def search_papers(
         self,

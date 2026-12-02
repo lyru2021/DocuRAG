@@ -1,0 +1,78 @@
+{
+  "mode": "dry_run",
+  "is_preflight": true,
+  "preflight_note": "dry-run 预检：未调用任何 Provider，不产生真实模型质量指标；本结果只用于确认题集、参数与输出路径。",
+  "dataset_version": "v2-m6a-smoke",
+  "dataset_sha256": "ea12f77f22ecd937432b74521dcd9bc87a682dae32e3ec1a01b8e9369f1c9b29",
+  "n_cases": 2,
+  "category_counts": {
+    "conflicting_evidence": 0,
+    "cross_paper_comparison": 0,
+    "multi_field": 0,
+    "multi_hop": 0,
+    "prompt_injection": 0,
+    "single_paper_fact": 1,
+    "unanswerable": 1
+  },
+  "endpoint_counts": {
+    "query": 2
+  },
+  "behavior_counts": {
+    "abstain": 1,
+    "answer": 1
+  },
+  "planned_questions": 2,
+  "budget": {
+    "limits": {
+      "max_questions": 2,
+      "max_total_tokens": null,
+      "max_llm_calls": null,
+      "max_estimated_cost_cny": null,
+      "price_input_cny_per_1m": null,
+      "price_output_cny_per_1m": null
+    },
+    "estimate_note": "estimated_cost_cny 按运行时单价对已记录用量估算，非 Provider 实际账单；未配置单价时为 null。"
+  },
+  "checks": [
+    {
+      "name": "question_rendering",
+      "status": "passed",
+      "detail": "all 2 questions render cleanly"
+    },
+    {
+      "name": "output_dir_writable",
+      "status": "passed",
+      "detail": "evaluation\\results"
+    },
+    {
+      "name": "paid_call_gate",
+      "status": "skipped",
+      "detail": "付费调用未启用（默认：本次为纯预检，不会产生费用）"
+    },
+    {
+      "name": "config_sanity",
+      "status": "passed",
+      "detail": "ok"
+    }
+  ],
+  "checks_passed": true,
+  "warnings": [
+    "探测文件清理失败，残留：evaluation\\results\\.dry_run_probe"
+  ],
+  "preview_cases": [
+    {
+      "question_id": "c1-001",
+      "category": "single_paper_fact",
+      "endpoint": "query",
+      "expected_behavior": "answer"
+    },
+    {
+      "question_id": "c4-001",
+      "category": "unanswerable",
+      "endpoint": "query",
+      "expected_behavior": "abstain"
+    }
+  ]
+}
+
+预检通过。真实评估需要：--enable-paid-call --provider ... --model ... --max-questions N，且至少设置一个预算上限（--budget-tokens / --budget-llm-calls / --budget-cost-cny）。

@@ -1,0 +1,531 @@
+{
+ "manifest_version": 1,
+ "kind": "m6c_freeze_manifest",
+ "status": "frozen",
+ "created_at": "2026-11-24T16:53:45+08:00",
+ "purpose": "M6-C 冻结：90 题人工语义审核完成后的正式语义基线，与 M6-B 自动基线合并为 P0-4 完整基线",
+ "parent_baseline": {
+  "manifest": "evaluation/results/agent_quality_m6b_manifest.json",
+  "role": "M6-B 冻结自动指标与执行时系统状态（本次不改动）"
+ },
+ "run": {
+  "evaluation_run_id": "aq-20261123-192908",
+  "provider": "deepseek",
+  "model": "deepseek-flash",
+  "snapshot_version": 1,
+  "started_at": "2026-11-23T11:29:08+00:00",
+  "finished_at": "2026-11-23T11:49:51+00:00",
+  "snapshot_kind": "execution_snapshot",
+  "snapshot_mode": "real",
+  "n_planned": 90,
+  "n_executed": 90,
+  "n_skipped": 0,
+  "skip_reason": null,
+  "status_distribution": {
+   "completed": 8,
+   "forced_answer": 38,
+   "partial_evidence": 44
+  },
+  "config": {
+   "allow_paid_calls": true,
+   "delay_seconds": 1.0,
+   "max_questions": 90,
+   "max_total_tokens": 2500000,
+   "max_llm_calls": 800,
+   "max_estimated_cost_cny": 10.0,
+   "price_input_cny_per_1m": 2.0,
+   "price_output_cny_per_1m": 6.0
+  },
+  "budget_usage": {
+   "n_cases_recorded": 90,
+   "llm_calls": 521,
+   "input_tokens": 1373559,
+   "output_tokens": 178028,
+   "total_tokens": 1551587
+  },
+  "cost": {
+   "known_usage": {
+    "n_cases_recorded": 90,
+    "llm_calls": 521,
+    "input_tokens": 1373559,
+    "output_tokens": 178028,
+    "total_tokens": 1551587
+   },
+   "estimated_cost_cny": 3.815286,
+   "estimate_only": true,
+   "note": "estimated_cost_cny 按运行时单价估算（若配置），非 Provider 实际账单；known_usage 为逐题记录的已发生用量。"
+  }
+ },
+ "dataset": {
+  "path": "evaluation/questions/v2/agent_quality_v2.json",
+  "version": "agent_quality_v2",
+  "n_cases": 90,
+  "n_anchors": 118,
+  "n_target_documents": 67,
+  "dataset_sha256": "080d38b499b2408d6a498140d8643fe9947cae7c9cb02d60996dac8a8be8c04b",
+  "dataset_sha256_method": "app.evaluation.agent_quality.dataset.dataset_sha256(load_dataset(path)) —— 规范化内容哈希，非文件字节哈希",
+  "file_sha256_bytes": "bcea2a7973b84b9ba71fbb0dd2a638c9ccefdf0c87bd8f220ab6b4cd5fd75d36"
+ },
+ "git": {
+  "head": "20ce209de67115d6870280385c575f7ed62ee7cc",
+  "branch": "main",
+  "uncommitted_status_lines": 63,
+  "workspace_fingerprint_sha256": "079c9e12b580076700bd2026a777bb7afc2e436c88f799c5ffa7eb4a2d6856c3",
+  "workspace_fingerprint_method": "sha256(git diff HEAD bytes || git status --porcelain bytes)",
+  "note": "全部 P0-4 / M6 产物未提交；HEAD 单独不足以复现，需同时记录工作区指纹。指纹在冻结写入完成后测得（含本次新增的 manifest 与 .sha256）"
+ },
+ "frozen_detectors": {
+  "abstention_markers_n": 58,
+  "abstention_scope_chars": 300,
+  "abstention_fingerprint_sha256": "76237886f0315d66b08e3b4427f16c2553ea51d75bc4c514d27e46c07248f8a9",
+  "fingerprint_method": "sha256(json.dumps({'markers': markers, 'scope': scope}, ensure_ascii=False, sort_keys=True)) —— 与 tests/test_agent_quality_dataset.py::_abstention_fingerprint 同算法",
+  "m6b_manifest_recorded_value": "d3839b1e0a101ba8311bc846deb0683c04f2e7dbee5267592c5938b579121a00",
+  "m6b_value_method": "M6-B 构建脚本使用的方法未在仓库中留存，无法确认与本算法等价；两者不可直接比对",
+  "verification_note": "判定器源码自 M6-B 冻结后未修改；本值等于仓库内冻结测试常量 FROZEN_ABSTENTION_FINGERPRINT"
+ },
+ "agent_config": {
+  "LLM_PROVIDER": "deepseek",
+  "DEEPSEEK_MODEL": "deepseek-flash",
+  "AGENT_MAX_TOOL_CALLS": 10,
+  "AGENT_MAX_LLM_CALLS": 8,
+  "AGENT_MAX_TOTAL_TOKENS": 60000,
+  "LLM_MAX_RETRIES": 3,
+  "DEEPSEEK_TIMEOUT_SECONDS": 30.0
+ },
+ "eval_code_versions": {
+  "metrics": "d44d26f4b2369cbd13805933d27d78ee1a80ea0aa2d8bbe11ef1563869e0a5db",
+  "diagnostics": "04c9716feabbdac5012dafb6dba5c2244b8157716923a8bd515bb70e784968d8",
+  "report": "7b9d4604a678abf2398b7543a15ba8d81cacff616881812f3d55b5eb9d79b0d9",
+  "human_review": "495348549e5e42415b23ce6e5eaef15ae0bb6248c33ad34493c4b179f6970947",
+  "matches_m6b_manifest": true,
+  "method": "sha256(file bytes)"
+ },
+ "corpus": {
+  "database": "docurag_dev",
+  "document_rows": 127,
+  "distinct_content_hash": 107,
+  "total_chunks": 18219,
+  "documents_fingerprint_sha256": "4de55f401faeeafe1ea97e9285451b77c181a43bd5d82bcbb35cc7fb1ea93221",
+  "chunks_fingerprint_sha256": "4ff3dd65c5ec3a2f40a8f928280ce6c0068bcdef8b0e2848d5a377baa893b532",
+  "source": "values carried from M6-B manifest; re-verified MATCH at M6-C validation (2026-11-23)",
+  "reverified_at_freeze": false,
+  "reverified_at_freeze_reason": "冻结时（2026-11-24）沙箱内 wsl.exe 被程序黑名单拦截、127.0.0.1:5432 无监听、无 Windows Postgres 服务，数据库不可达，无法重算；不构成冲突，仅记录为验证缺口"
+ },
+ "execution": {
+  "n_evaluable": 90,
+  "engineering_failures": 0,
+  "tool_calls": 1016,
+  "tool_call_success_rate": "851/1016",
+  "llm_calls": 521,
+  "tokens": {
+   "input": 1373559,
+   "output": 178028,
+   "total": 1551587
+  },
+  "latency_ms": {
+   "p50": 12380.1,
+   "p95": 17599
+  },
+  "estimated_cost_cny": 3.815286,
+  "retrieval": {
+   "anchors_hit": 64,
+   "anchors_total": 118,
+   "micro_recall": 0.542373,
+   "macro_evidence_hit_rate": 0.31746
+  },
+  "citation": {
+   "total_claims": 764,
+   "supported": 651,
+   "unsupported": 101,
+   "page_mismatched": 12,
+   "citation_validity": 0.852
+  }
+ },
+ "review": {
+  "n_records": 90,
+  "status_counts": {
+   "reviewed": 90,
+   "unreviewed": 0,
+   "disputed": 0
+  },
+  "judgment_counts": {
+   "claim_support": {
+    "supported": 79,
+    "unsupported": 0,
+    "uncertain": 11,
+    "not_applicable": 0
+   },
+   "answer_completeness": {
+    "supported": 6,
+    "unsupported": 4,
+    "uncertain": 57,
+    "not_applicable": 23
+   },
+   "refusal_correctness": {
+    "supported": 30,
+    "unsupported": 0,
+    "uncertain": 0,
+    "not_applicable": 60
+   }
+  },
+  "reviewed_at": "2026-11-24",
+  "reviewer": "用户本人逐题判定；助手仅转录与校验，不代填、不推断",
+  "reviewed_rate": {
+   "numerator": 90,
+   "denominator": 90,
+   "rate": 1.0,
+   "reportable": true
+  },
+  "coverage": {
+   "n_snapshot_cases": 90,
+   "n_review_records": 90,
+   "snapshot_cases_without_review": [],
+   "review_records_without_snapshot_case": []
+  },
+  "enum_mapping_rules": [
+   {
+    "field": "answer_completeness",
+    "from": "partial",
+    "to": "uncertain",
+    "decided_at": "2026-11-24",
+    "effect": "不进对错分母，partial 语义保留在 reviewer_notes"
+   },
+   {
+    "field": "answer_completeness",
+    "from": "satisfied",
+    "to": "supported",
+    "decided_at": "2026-11-24",
+    "effect": "进分母并计分子"
+   },
+   {
+    "field": "answer_completeness",
+    "from": "unsatisfied",
+    "to": "unsupported",
+    "decided_at": "2026-11-24",
+    "effect": "进分母不计分子"
+   }
+  ],
+  "semantic_quality": {
+   "n_records": 90,
+   "denominator_definition": "reviewed cases with decidable judgment (supported + unsupported) per field",
+   "claim_support": {
+    "supported": 79,
+    "unsupported": 0,
+    "n_decidable": 79,
+    "numerator": 79,
+    "denominator": 79,
+    "rate": 1.0,
+    "reportable": true
+   },
+   "answer_completeness": {
+    "supported": 6,
+    "unsupported": 4,
+    "n_decidable": 10,
+    "numerator": 6,
+    "denominator": 10,
+    "rate": 0.6,
+    "reportable": true
+   },
+   "refusal_correctness": {
+    "supported": 30,
+    "unsupported": 0,
+    "n_decidable": 30,
+    "numerator": 30,
+    "denominator": 30,
+    "rate": 1.0,
+    "reportable": true
+   },
+   "limitations": [
+    "uncertain / not_applicable / unreviewed / disputed 记录不进入分母；",
+    "n < 10 时只报计数（reportable=False），不报百分比；",
+    "0 个可判定样本时 rate=None，报告写 n/a，不写 0.0。"
+   ]
+  }
+ },
+ "semantic_failures": [
+  {
+   "case_id": "c5-001",
+   "category": "conflicting_evidence",
+   "dimension": "answer_completeness",
+   "judgment": "unsupported",
+   "reason": "违反 must_not：题目要求梳理冲突、不给单一胜负，回答直接判定“Document 130 是对的”；两篇讲的是不同层次（doc61 水印方案 vs doc130 水印捷径损害泛化），不构成对错冲突",
+   "diagnostic_landing": "not_evaluated（behavior_correct 依赖 refusal_correctness=not_applicable → None）",
+   "anchors": "2/2",
+   "citation_audit": {
+    "total_claims": 11,
+    "supported": 11,
+    "unsupported": 0,
+    "page_mismatched": 0,
+    "has_any_citation": true
+   }
+  },
+  {
+   "case_id": "c5-004",
+   "category": "conflicting_evidence",
+   "dimension": "answer_completeness",
+   "judgment": "unsupported",
+   "reason": "以“无法确定”规避核心结论：doc41 排名仅适用于 SSL 表征内部对比，加入 cyclostationarity 互补特征后不能沿用原排名",
+   "diagnostic_landing": "retrieval（锚点 1/2，层优先级高于 semantic）",
+   "anchors": "1/2",
+   "citation_audit": {
+    "total_claims": 10,
+    "supported": 10,
+    "unsupported": 0,
+    "page_mismatched": 0,
+    "has_any_citation": true
+   }
+  },
+  {
+   "case_id": "c5-007",
+   "category": "conflicting_evidence",
+   "dimension": "answer_completeness",
+   "judgment": "unsupported",
+   "reason": "以片段证据不足为由不当拒答，未给出 doc113（正交解耦+伪假样本增广）与 doc122（伪造痕迹增强）属互补假设、需跨域实验裁决这一要点",
+   "diagnostic_landing": "retrieval（锚点 1/2）",
+   "anchors": "1/2",
+   "citation_audit": {
+    "total_claims": 4,
+    "supported": 4,
+    "unsupported": 0,
+    "page_mismatched": 0,
+    "has_any_citation": true
+   }
+  },
+  {
+   "case_id": "c6-004",
+   "category": "multi_hop",
+   "dimension": "answer_completeness",
+   "judgment": "unsupported",
+   "reason": "未定位到指定 doc111/doc94 即判“无法识别作答”，未输出 Nes2Net 嵌套结构与 AASIST2 短语音轻量化设计的对比",
+   "diagnostic_landing": "retrieval（锚点 0/2）",
+   "anchors": "0/2",
+   "citation_audit": {
+    "total_claims": 7,
+    "supported": 7,
+    "unsupported": 0,
+    "page_mismatched": 0,
+    "has_any_citation": true
+   }
+  }
+ ],
+ "diagnostics_coverage": {
+  "counts_by_primary": {
+   "engineering": 0,
+   "retrieval": 43,
+   "citation": 29,
+   "semantic": 0,
+   "none": 10,
+   "not_evaluated": 8
+  },
+  "semantic_layer_requirement": "behavior_correct 恒为必需；非 abstain 且有结论时加 claim_support；题集声明要点时加 answer_completeness",
+  "judgment_to_bool": {
+   "supported": true,
+   "unsupported": false,
+   "uncertain": null,
+   "not_applicable": null
+  },
+  "why_semantic_is_zero": [
+   "behavior_correct 由 refusal_correctness 映射；60 题 refusal_correctness=not_applicable → None → 语义层无法判定（not_evaluated）",
+   "层优先级 engineering > retrieval > citation > semantic > none：4 例 completeness 失败中 3 例锚点未全命中，已被 retrieval 层先归因",
+   "第 4 例 c5-001 检索 2/2、引用 11/11 全过，落 not_evaluated",
+   "semantic=0 不代表语义零失败，而是本版诊断器对“普通作答题完整性失败”不产出 semantic 标签"
+  ],
+  "not_evaluated_8_reason": "代表样本 c1-002/c1-010/c1-014/c1-020/c2-001 的原因码为 semantic_missing_field:answer_completeness + semantic_missing_field:behavior_correct",
+  "coverage_limit": "诊断器当前只对“预期行为可判定（拒答/注入）”的题产出 semantic 层结论；普通答题的完整性失败只在人审指标体现"
+ },
+ "hashes": {
+  "snapshot": {
+   "path": "evaluation/results/agent_quality_aq-20261123-192908.json",
+   "sha256": "00ed2cdbac5a3314ff38a921066a9a5f14d2ac5453d5346717595de61aff9d09",
+   "method": "sha256(file bytes)",
+   "role": "原始执行快照（不可变）"
+  },
+  "snapshot_text_normalized": {
+   "path": "evaluation/results/agent_quality_aq-20261123-192908.json",
+   "sha256": "f28a979a4ae3d30deb1fe42d54cca82112f9e41eee2be19a5c992162c37dd9ed",
+   "method": "sha256(utf-8 解码后 CRLF→LF 再编码) —— 与 M6-B 的 f28a979a… 同口径",
+   "crlf_count": 14006
+  },
+  "human_csv": {
+   "path": "evaluation/results/agent_quality_aq-20261123-192908.human.csv",
+   "sha256": "35731456515575e932927fc91898f785eeabcf9211aa01e3b5e6b979ebd2b30c",
+   "method": "sha256(file bytes)",
+   "role": "人审结论（90/90 reviewed）"
+  },
+  "locator_sheet": {
+   "path": "evaluation/results/agent_quality_m6c_citation_locator_sheet.csv",
+   "sha256": "c8af75949d8d913705aa7f86c61529e48bf4413719c47dc0f2b521e8f63dd591",
+   "method": "sha256(file bytes)",
+   "role": "引用来源/原文定位偏差附表（90/90 已填）"
+  },
+  "report_json": {
+   "path": "evaluation/results/agent_quality_aq-20261123-192908.report.json",
+   "sha256": "210bbf90bbe6993185c47fcadca990687dbd3ccec3eb9bd28dbd782e142464b3",
+   "method": "sha256(file bytes)",
+   "role": "派生报告（recompute 生成，可重放）"
+  },
+  "report_md": {
+   "path": "evaluation/results/agent_quality_aq-20261123-192908.report.md",
+   "sha256": "c19e54bfc7f491cbed7eb2a437a22c3ddea93dfbb20e7d523f717bc2a99f0fe2",
+   "method": "sha256(file bytes)",
+   "role": "派生报告 Markdown"
+  },
+  "dataset_file": {
+   "path": "evaluation/questions/v2/agent_quality_v2.json",
+   "sha256": "bcea2a7973b84b9ba71fbb0dd2a638c9ccefdf0c87bd8f220ab6b4cd5fd75d36",
+   "method": "sha256(file bytes)",
+   "role": "题集文件字节哈希"
+  },
+  "m6b_manifest": {
+   "path": "evaluation/results/agent_quality_m6b_manifest.json",
+   "sha256": "c774f09ce7b4e34d0ed0c7a8409b66a3cf2c25fd0a859ef96ade03c58a026032",
+   "method": "sha256(file bytes)",
+   "role": "M6-B 冻结 manifest"
+  },
+  "m6c_validation": {
+   "path": "evaluation/results/agent_quality_m6c_validation.json",
+   "sha256": "930f0987ee18b0373974f1a1aef57129f038ee5ef028afea64c7ee48e34a12b3",
+   "method": "sha256(file bytes)",
+   "role": "M6-C 9 项自动化校验存档"
+  },
+  "m6c_review_order": {
+   "path": "evaluation/results/agent_quality_m6c_review_order.json",
+   "sha256": "9117b2eff921e725ae3b3a6236b1c1c3a374349b2dce420bbd6614dec2baede5",
+   "method": "sha256(file bytes)",
+   "role": "审核顺序与分组"
+  },
+  "m6c_progress": {
+   "path": "evaluation/results/agent_quality_m6c_progress.json",
+   "sha256": "42e2a25851d90ceb688c61ce5330d1ea90795f3e75811981deb4878955a9921a",
+   "method": "sha256(file bytes)",
+   "role": "审核前进度快照（0/90，历史存档）"
+  },
+  "modules": {
+   "metrics.py": {
+    "path": "app/evaluation/agent_quality/metrics.py",
+    "sha256": "d44d26f4b2369cbd13805933d27d78ee1a80ea0aa2d8bbe11ef1563869e0a5db",
+    "method": "sha256(file bytes)",
+    "role": "指标纯函数"
+   },
+   "diagnostics.py": {
+    "path": "app/evaluation/agent_quality/diagnostics.py",
+    "sha256": "04c9716feabbdac5012dafb6dba5c2244b8157716923a8bd515bb70e784968d8",
+    "method": "sha256(file bytes)",
+    "role": "失败分层诊断"
+   },
+   "report.py": {
+    "path": "app/evaluation/agent_quality/report.py",
+    "sha256": "7b9d4604a678abf2398b7543a15ba8d81cacff616881812f3d55b5eb9d79b0d9",
+    "method": "sha256(file bytes)",
+    "role": "报告生成"
+   },
+   "human_review.py": {
+    "path": "app/evaluation/agent_quality/human_review.py",
+    "sha256": "495348549e5e42415b23ce6e5eaef15ae0bb6248c33ad34493c4b179f6970947",
+    "method": "sha256(file bytes)",
+    "role": "人审 CSV 读写与投影"
+   },
+   "abstention.py": {
+    "path": "app/agent/abstention.py",
+    "sha256": "b70f394fbd05c69707bd911c513d1c519376c88730c46c2c7d51ff44d72e985e",
+    "method": "sha256(file bytes)",
+    "role": "冻结拒答判定器"
+   }
+  }
+ },
+ "consistency": {
+  "run_id_all_sources": {
+   "snapshot": "aq-20261123-192908",
+   "report": "aq-20261123-192908",
+   "human_csv": [
+    "aq-20261123-192908"
+   ],
+   "review_order": "aq-20261123-192908"
+  },
+  "dataset_sha256_all_sources": {
+   "snapshot": "080d38b499b2408d6a498140d8643fe9947cae7c9cb02d60996dac8a8be8c04b",
+   "report": "080d38b499b2408d6a498140d8643fe9947cae7c9cb02d60996dac8a8be8c04b",
+   "human_csv": [
+    "080d38b499b2408d6a498140d8643fe9947cae7c9cb02d60996dac8a8be8c04b"
+   ],
+   "review_order": "080d38b499b2408d6a498140d8643fe9947cae7c9cb02d60996dac8a8be8c04b",
+   "recomputed": "080d38b499b2408d6a498140d8643fe9947cae7c9cb02d60996dac8a8be8c04b"
+  },
+  "git_commit_all_sources": {
+   "snapshot": "20ce209de67115d6870280385c575f7ed62ee7cc",
+   "report": "20ce209de67115d6870280385c575f7ed62ee7cc"
+  },
+  "snapshot_bytes_unchanged_since_m6b": {
+   "m6b_recorded_byte_level": "00ed2cdbac5a3314ff38a921066a9a5f14d2ac5453d5346717595de61aff9d09",
+   "freeze_measured": "00ed2cdbac5a3314ff38a921066a9a5f14d2ac5453d5346717595de61aff9d09",
+   "match": true
+  },
+  "provider_invoked_during_recompute": false,
+  "recompute_wrote_snapshot": false
+ },
+ "verification_checks": [
+  {
+   "check": "90/90 reviewed，零 disputed、零待修订",
+   "passed": true
+  },
+  {
+   "check": "人审 CSV 双绑定（run_id + dataset_sha256）逐行一致",
+   "passed": true
+  },
+  {
+   "check": "人审枚举合法（四值），未出现 CSV 外取值",
+   "passed": true
+  },
+  {
+   "check": "run_id 四处一致（快照/报告/人审 CSV/审核顺序）",
+   "passed": true
+  },
+  {
+   "check": "dataset_sha256 五处一致（含重算）",
+   "passed": true
+  },
+  {
+   "check": "git commit 两处一致（快照/报告）",
+   "passed": true
+  },
+  {
+   "check": "4 个指标模块 sha256 与 M6-B manifest 一致",
+   "passed": true
+  },
+  {
+   "check": "快照字节哈希与 M6-B 记录一致（未改动）",
+   "passed": true
+  },
+  {
+   "check": "recompute 不调 Provider、不写快照",
+   "passed": true
+  },
+  {
+   "check": "数据库语料指纹重测",
+   "passed": false,
+   "reason": "冻结时数据库不可达（wsl 被拦 + 5432 无监听），沿用 M6-B 记录 + M6-C 校验结论"
+  }
+ ],
+ "verification_gaps": [
+  "语料指纹（127 文档行 / 107 去重哈希 / 18219 chunks）未在冻结时重测；沿用 2026-11-23 M6-C 校验的 MATCH 结论",
+  "M6-B manifest 的 abstention 指纹 d3839b1e… 算法未留存，无法与新算法值 76237886… 交叉比对；以仓库冻结测试常量为准",
+  "证据包与引用偏差附表基于 chunk 摘录重建，不等价于原 citation audit 明细（继承 M6-C 已披露边界）"
+ ],
+ "limitations": [
+  "语义指标分母很小：claim_support 79、answer_completeness 10、refusal_correctness 30；uncertain/not_applicable 不入分母",
+  "answer_completeness 4/10 不合格全部来自冲突证据（3）与多跳（1），不代表其他类别同样失败率",
+  "自动 behavior_accuracy 90.4% 是弱代理，与人工 refusal_correctness 100% 不可互相替代",
+  "诊断器 semantic 层对普通作答题不产出结论，semantic=0 不等于语义零失败",
+  "单评审人、无二次复核；未计算评审者内一致性",
+  "本基线为单次运行（n=1 run），未做重复运行的方差估计"
+ ],
+ "artifacts": [
+  "evaluation/results/agent_quality_aq-20261123-192908.json",
+  "evaluation/results/agent_quality_aq-20261123-192908.report.json",
+  "evaluation/results/agent_quality_aq-20261123-192908.report.md",
+  "evaluation/results/agent_quality_aq-20261123-192908.human.csv",
+  "evaluation/results/agent_quality_m6c_citation_locator_sheet.csv",
+  "evaluation/results/agent_quality_m6b_manifest.json",
+  "evaluation/results/agent_quality_m6c_manifest.json"
+ ]
+}

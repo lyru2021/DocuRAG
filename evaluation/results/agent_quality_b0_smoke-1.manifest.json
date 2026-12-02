@@ -1,0 +1,28 @@
+{
+  "kind": "b0_retrieval_benchmark_manifest",
+  "run_id": "smoke-1",
+  "evaluation_kind": "Retrieval Offline Evaluation",
+  "agent_quality_claim": false,
+  "generated_at": "2026-11-25T07:45:04.448259+00:00",
+  "from_rows_recompute": false,
+  "database": "docurag_dev",
+  "read_only_enforced": true,
+  "sql_guard_enforced": true,
+  "query_set_sha256": "566379ee1ffbe2e8977aa2e65ed454b1574e0ece6f11b867be075bd87fec7e33",
+  "dataset_sha256": "080d38b499b2408d6a498140d8643fe9947cae7c9cb02d60996dac8a8be8c04b",
+  "m6b_snapshot_sha256": "00ed2cdbac5a3314ff38a921066a9a5f14d2ac5453d5346717595de61aff9d09",
+  "m6b_snapshot_unmodified": true,
+  "frozen_p0_4_artifacts_modified": false,
+  "n_rows": 15,
+  "report_status": "measured",
+  "environment": {
+    "python_version": "3.11.17 (main, Oct  1 2026, 20:17:42) [GCC 14.3.0]",
+    "platform": "Linux-6.6.114.1-microsoft-standard-WSL2-x86_64-with-glibc2.43"
+  },
+  "boundaries": [
+    "A 组是锚点原文上界，不是真实用户查询召回率。",
+    "PostgreSQL Retrieval Recall 与 Agent Collected Evidence Recall 分母不同，禁止作为同一指标比较。",
+    "离线基准不调用 LLM，不能据此宣称完整 Agent 质量提高。",
+    "docurag_dev 全程只读；写入型测试只允许 docurag_test。"
+  ]
+}
